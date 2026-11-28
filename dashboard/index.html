@@ -651,6 +651,13 @@ html { scroll-behavior: smooth; }
 .net.tk, .netkey.tk { --nc: var(--tk); --nw: var(--tk-wash); --ni: var(--tk-ink); }
 .net.yt, .netkey.yt { --nc: var(--yt); --nw: var(--yt-wash); --ni: var(--yt-ink); }
 .net.gbiz, .netkey.gbiz { --nc: var(--gbiz); --nw: var(--gbiz-wash); --ni: var(--gbiz-ink); }
+.net.ads, .adgrp.ads { --nc: var(--ads); --nw: var(--ads-wash); --ni: var(--ads-ink); }
+.net.fba, .adgrp.fba { --nc: var(--fba); --nw: var(--fba-wash); --ni: var(--fba-ink); }
+.net.kdp, .adgrp.kdp { --nc: var(--kdp); --nw: var(--kdp-wash); --ni: var(--kdp-ink); }
+.adgrp { display: flex; align-items: center; gap: 7px; margin: 16px 0 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ni); }
+.adgrp:first-child { margin-top: 0; }
+.adgrp::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--nc); }
+.adgrp small { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 12.5px; }
 .netkey { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-weight: 600; color: var(--ni); }
 .netkey::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nc); }
 /* finances */
@@ -668,6 +675,7 @@ html { scroll-behavior: smooth; }
   .cgrid > .s7 { grid-column: span 7; } .cgrid > .s5 { grid-column: span 5; } .cgrid > .s6 { grid-column: span 6; } .cgrid > .s8 { grid-column: span 8; } .cgrid > .s4 { grid-column: span 4; }
   .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .kgrid.k4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kgrid.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #kpWebLists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
   #kpWebLists > .funnel { grid-column: 1 / -1; }
   .chap h2 { font-size: 28px; }
@@ -881,11 +889,11 @@ html { scroll-behavior: smooth; }
     <section class="chapter" id="kp-mkt">
       <header class="chap"><span class="ico ads lg"><svg aria-hidden="true"><use href="#i-ads"/></svg></span><div><div class="kicker">03</div><h2>Marketing</h2></div><span class="cmeta num" id="kpMktMeta"></span></header>
       <div class="cgrid">
-        <section class="panel s6">
+        <section class="panel">
           <h2 class="sec"><span class="ico ads sm"><svg aria-hidden="true"><use href="#i-ads"/></svg></span>Ad spend and return</h2>
-          <div class="kgrid" id="kpAds"></div>
+          <div id="kpAds"></div>
         </section>
-        <section class="panel s6">
+        <section class="panel">
           <h2 class="sec"><span class="ico tot sm"><svg aria-hidden="true"><use href="#i-web"/></svg></span>mazomoon.com</h2>
           <div class="kgrid" id="kpWeb"></div>
           <div id="kpWebLists"></div>
@@ -1567,15 +1575,25 @@ html { scroll-behavior: smooth; }
       if (rg && Number.isFinite(rg[0])) { d.classList.add('hasring'); d.append(ring(rg[0], rg[1], { size: 44, sw: 5, tick: rg[2], title: rg[3] })); } el.append(d); return d; };
     const r2 = (x, y) => (y > 0 ? (x / y).toFixed(2) : '–'), pr = (x, y) => (y > 0 ? pc1.format(x / y) : '–');
     const ad = $('kpAds'); ad.replaceChildren();
-    tile(ad, 'FBA ROAS', r2(s.fsl, s.fs), 'ad sales ÷ FBA ad spend', s.fs > 0 && s.fsl < s.fs);
-    tile(ad, 'FBA TACoS', pr(s.fs, s.fba), 'FBA ad spend ÷ all FBA sales', false, s.fba > 0 ? [s.fs / s.fba, 'var(--ads-ink)'] : null);
-    tile(ad, 'FBA ACoS', pr(s.fs, s.fsl), `breaks even below ${pct.format(1 - FBA_COST)}`, s.fsl > 0 && s.fs / s.fsl > 1 - FBA_COST,
-      s.fsl > 0 ? [s.fs / s.fsl, s.fs / s.fsl > 1 - FBA_COST ? 'var(--warn)' : 'var(--total)', 1 - FBA_COST, 'Tick marks break-even at ' + pct.format(1 - FBA_COST)] : null);
-    tile(ad, 'FBA cost per click', s.fc > 0 ? gbp.format(s.fs / s.fc) : '–', `${intf.format(s.fc)} clicks · ${s.fi > 0 ? pc1.format(s.fc / s.fi) : '–'} CTR`);
-    tile(ad, 'FBA ad conversion', pr(s.fso, s.fc), `${intf.format(s.fso)} ad orders`, false, s.fc > 0 ? [s.fso / s.fc, 'var(--fba-ink)'] : null);
-    tile(ad, 'Total ad spend', gbp.format(s.spend), `FBA ${gbp0.format(s.fs)} · KDP ${gbp0.format(s.ks)}`);
-    tile(ad, 'KDP ROAS', r2(s.ksl, s.ks), 'ad sales ÷ KDP ad spend', s.ks > 0 && s.ksl < s.ks);
-    tile(ad, 'KDP TACoS', pr(s.ks, s.kdp), 'KDP ad spend ÷ royalties', false, s.kdp > 0 ? [s.ks / s.kdp, s.ks > s.kdp ? 'var(--warn)' : 'var(--kdp-ink)'] : null);
+    // break-even ACoS: FBA keeps 75% of a sale after costs; KDP keeps the royalty per book out of the average ad sale price
+    const fbe = 1 - FBA_COST;
+    const kbe = s.ku > 0 && s.kso > 0 && s.ksl > 0 ? Math.min(1, (s.kdp / s.ku) / (s.ksl / s.kso)) : null;
+    const abe = s.fsl + s.ksl > 0 && (kbe != null || s.ksl === 0) ? (s.fsl * fbe + s.ksl * (kbe || 0)) / (s.fsl + s.ksl) : null;
+    const group = (cls, name, note, o) => {
+      const t = h('div', 'adgrp ' + cls, name); if (note) t.append(h('small', null, ' · ' + note)); const g = h('div', 'kgrid k3'); ad.append(t, g);
+      const T = (...x) => { const d = tile(g, ...x); d.classList.add('net', cls); return d; };
+      T('Ad spend', gbp.format(o.sp), o.spSub);
+      T('ROAS', r2(o.sl, o.sp), 'ad sales ÷ ad spend', o.sp > 0 && o.sl < o.sp);
+      T('TACoS', pr(o.sp, o.inc), 'ad spend ÷ ' + o.incName, false, o.inc > 0 ? [o.sp / o.inc, o.sp > o.inc ? 'var(--warn)' : 'var(--' + cls + '-ink)'] : null);
+      const ac = o.sl > 0 ? o.sp / o.sl : null;
+      T('ACoS', pr(o.sp, o.sl), o.be == null ? 'ad spend ÷ ad sales' : `breaks even below ${pct.format(o.be)}`, ac != null && o.be != null && ac > o.be,
+        ac != null ? [ac, o.be != null && ac > o.be ? 'var(--warn)' : 'var(--total)', o.be, o.be != null ? 'Tick marks break-even at ' + pct.format(o.be) : 'ACoS'] : null);
+      T('Cost per click', o.c > 0 ? gbp.format(o.sp / o.c) : '–', `${intf.format(o.c)} clicks · ${o.i > 0 ? pc1.format(o.c / o.i) : '–'} CTR`);
+      T('Ad conversion', pr(o.o, o.c), `${intf.format(o.o)} ad orders`, false, o.c > 0 ? [o.o / o.c, 'var(--' + cls + '-ink)'] : null);
+    };
+    group('ads', 'All ads', 'FBA and KDP together', { sp: s.fs + s.ks, sl: s.fsl + s.ksl, inc: s.fba + s.kdp, incName: 'FBA sales + KDP royalties', be: abe, c: s.fc + s.kc, i: s.fi + s.ki, o: s.fso + s.kso, spSub: `FBA ${gbp0.format(s.fs)} · KDP ${gbp0.format(s.ks)}` });
+    group('fba', 'Amazon FBA', null, { sp: s.fs, sl: s.fsl, inc: s.fba, incName: 'all FBA sales', be: fbe, c: s.fc, i: s.fi, o: s.fso, spSub: `${pc1.format(s.fs + s.ks > 0 ? s.fs / (s.fs + s.ks) : 0)} of all ad spend` });
+    group('kdp', 'KDP', kbe == null ? null : 'break-even uses royalty per book ÷ average ad sale price', { sp: s.ks, sl: s.ksl, inc: s.kdp, incName: 'KDP royalties', be: kbe, c: s.kc, i: s.ki, o: s.kso, spSub: `${pc1.format(s.fs + s.ks > 0 ? s.ks / (s.fs + s.ks) : 0)} of all ad spend` });
     const bk = $('kpBook'); bk.replaceChildren();
     const per = s.ku > 0 ? s.kdp / s.ku : null;
     tile(bk, 'Royalty per book', per == null ? '–' : gbp.format(per), `${intf.format(s.ku)} books sold`);
