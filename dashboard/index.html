@@ -651,11 +651,13 @@ html { scroll-behavior: smooth; }
 .net.tk, .netkey.tk { --nc: var(--tk); --nw: var(--tk-wash); --ni: var(--tk-ink); }
 .net.yt, .netkey.yt { --nc: var(--yt); --nw: var(--yt-wash); --ni: var(--yt-ink); }
 .net.gbiz, .netkey.gbiz { --nc: var(--gbiz); --nw: var(--gbiz-wash); --ni: var(--gbiz-ink); }
+.net.tot, .adgrp.tot { --nc: var(--total); --nw: var(--total-wash); --ni: var(--total-ink); }
 .net.ads, .adgrp.ads { --nc: var(--ads); --nw: var(--ads-wash); --ni: var(--ads-ink); }
 .net.fba, .adgrp.fba { --nc: var(--fba); --nw: var(--fba-wash); --ni: var(--fba-ink); }
 .net.kdp, .adgrp.kdp { --nc: var(--kdp); --nw: var(--kdp-wash); --ni: var(--kdp-ink); }
 .adgrp { display: flex; align-items: center; gap: 7px; margin: 16px 0 8px; font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ni); }
 .adgrp:first-child { margin-top: 0; }
+#kpAttr .adgrp { margin-top: 20px; } #kpAttr .funnel { margin-bottom: 10px; }
 .adgrp::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--nc); }
 .adgrp small { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--muted); font-size: 12.5px; }
 .netkey { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-weight: 600; color: var(--ni); }
@@ -897,6 +899,7 @@ html { scroll-behavior: smooth; }
           <h2 class="sec"><span class="ico tot sm"><svg aria-hidden="true"><use href="#i-web"/></svg></span>mazomoon.com</h2>
           <div class="kgrid" id="kpWeb"></div>
           <div id="kpWebLists"></div>
+          <div id="kpAttr"></div>
           <details class="why"><summary>About these figures</summary><p id="kpWebSub"></p></details>
         </section>
         <section class="panel">
@@ -1040,14 +1043,15 @@ html { scroll-behavior: smooth; }
   const span = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY) + 1;
   const num = (r, k) => { const x = Number(r && r[k]); return Number.isFinite(x) ? x : 0; };
   const asDate = (d) => new Date(d + 'T00:00:00Z');
-  let days = {}, first = {}, soc = {}, web = {}, gsc = {}, kbk = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
+  let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
   function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0 }; }
   function index() {
-    days = {}; first = {}; soc = {}; web = {}; gsc = {}; kbk = {}; stock = null;
+    days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; stock = null;
     for (const r of data.daily || []) {
       if (!r || typeof r.date !== 'string') continue;
       if (r.source === 'social') { soc[r.date] = r; continue; }
       if (r.source === 'web') { web[r.date] = r; continue; }
+      if (r.source === 'attr') { att[r.date] = r; continue; }
       if (r.source === 'search') { gsc[r.date] = r; continue; }
       if (r.source === 'stock') { stock = r; continue; }
       const x = days[r.date] || (days[r.date] = blank(r.date));
@@ -1604,7 +1608,6 @@ html { scroll-behavior: smooth; }
     social(a, b); website(a, b); titles(a, b); stockPanel();
     const td = $('kpTodo'); td.replaceChildren();
     for (const [n, w, d] of [
-      ['Amazon Attribution', 'Later', 'Shows which mazomoon.com clicks turned into Amazon sales. Google Analytics only sees the click.'],
       ['Amazon fees, refunds and payouts', 'Needs permission', 'Real Amazon fees instead of the 25% estimate, refunds and payouts. Your Amazon app needs the Finance and Accounting role first.'],
     ]) { const x = h('div'); x.append(icon(n.startsWith('Amazon fees') ? 'cash' : 'search', 'sm ' + (n.startsWith('Amazon fees') ? 'kdp' : 'fba')), h('span', 'n', n), h('span', 'w', w), h('span', 'd', d)); td.append(x); }
     monthly();
@@ -1724,6 +1727,31 @@ html { scroll-behavior: smooth; }
   // ---------- website (Google Analytics; only visitors who accepted cookies) ----------
   const NICE_SRC = { 'Organic Social': 'Social', 'Organic Search': 'Google and other search', Direct: 'Direct or typed in', Referral: 'Other websites', Unassigned: 'Unknown', 'Organic Shopping': 'Shopping search', 'Cross-network': 'Google ads', 'Paid Social': 'Paid social', Email: 'Email' };
   const NICE_PAGE = { '/': 'Home (desk)', '/journals/': 'Journals', '/reading/': 'Reading corner', '/links/': 'Links page', '/shop/': 'Shop', '/create/': 'Create your own', '/blog/': 'Blog' };
+  function attribution(a, b) {   // Amazon Attribution: what tagged mazomoon.com clicks did on Amazon
+    const el = $('kpAttr'); el.replaceChildren();
+    if (!Object.keys(att).length) return;
+    const t = { clicks: 0, views: 0, carts: 0, orders: 0, units: 0, sales: 0, bonus: 0 };
+    for (const d in att) if (d >= a && d <= b) for (const k in t) t[k] += num(att[d], k);
+    const hd = h('div', 'adgrp tot', 'Amazon Attribution'); hd.append(h('small', null, ' · what clicks from mazomoon.com did on Amazon, within 14 days'));
+    el.append(hd);
+    if (t.clicks > 0) {
+      const fn = h('div', 'funnel num');
+      for (const [k, v, c] of [['Clicks to Amazon', t.clicks, 'var(--fba)'], ['Product page views', t.views, 'var(--kdp)'], ['Added to basket', t.carts, 'var(--ads)'], ['Purchases', t.orders, 'var(--total)']]) {
+        const r = h('div'), i = h('i'); i.style.background = `color-mix(in srgb, ${c} 26%, transparent)`; i.style.width = '0%'; const sp = h('span', null, k);
+        if (k !== 'Clicks to Amazon') sp.append(h('em', null, pc1.format(v / t.clicks)));
+        r.append(i, sp, h('b', null, intf.format(v))); fn.append(r); grow(i, Math.max(.04, v / t.clicks));
+      }
+      el.append(fn);
+    }
+    const g = h('div', 'kgrid k3'); el.append(g);
+    const tile = (k, v, sTxt) => { const d = h('div', 'net tot'); d.append(h('div', 'eyebrow', k), h('div', 'v num', v)); if (sTxt) d.append(h('div', 's', sTxt)); g.append(d); };
+    tile('Tracked clicks', intf.format(t.clicks), 'from tagged links on mazomoon.com');
+    tile('Product page views', intf.format(t.views), t.clicks > 0 ? pc1.format(t.views / t.clicks) + ' of clicks' : '');
+    tile('Added to basket', intf.format(t.carts), t.views > 0 ? pc1.format(t.carts / t.views) + ' of page views' : '');
+    tile('Purchases', intf.format(t.orders), `${intf.format(t.units)} units`);
+    tile('Attributed sales', gbp.format(t.sales), t.clicks > 0 ? gbp.format(t.sales / t.clicks) + ' per click' : '');
+    tile('Brand Referral Bonus', gbp.format(t.bonus), 'bonus Amazon pays you on these sales');
+  }
   function website(a, b) {
     const el = $('kpWeb'), sub = $('kpWebSub'), ls = $('kpWebLists'); el.replaceChildren(); ls.replaceChildren();
     const t = { sessions: 0, users: 0, newUsers: 0, pageViews: 0, engaged: 0, amazonClicks: 0, signUps: 0 }, src = {}, pages = {}, prods = {};
@@ -1767,6 +1795,7 @@ html { scroll-behavior: smooth; }
     list('Top pages', pages, (k) => NICE_PAGE[k] || (k.split('/').filter(Boolean).pop() || k).replace(/-/g, ' ').replace(/^storymakers /, 'Storymaker\u2019s ').replace(/^./, (c) => c.toUpperCase()), 6);
     list('Most clicked to Amazon', prods, null, 5);
     if (!gNone) list('Google searches showing your site', terms, null, 6);
+    attribution(a, b);
   }
 
   // ---------- monthly figures (saved on this device) ----------
@@ -1823,10 +1852,11 @@ html { scroll-behavior: smooth; }
       'ads-kdp': ['14-day attribution', 'If someone clicks a book ad and buys within 14 days, Amazon can still count that sale as coming from the ad.'],
       stock: ['Daily snapshot', 'Stock is what Amazon can ship right now; +N is on its way in. Sales are the last 30 and 7 full days, from the Sales and Traffic report.'],
       search: ['2–3 days behind', 'Google Search Console publishes search clicks and impressions a few days late, and counts every searcher, cookies or not.'],
+      attr: ['14-day window', 'Amazon counts a purchase for up to 14 days after someone clicks a tagged mazomoon.com link, so recent days can still go up.'],
       web: ['Cookie consent', 'Google Analytics only counts visitors who accept the cookie banner, so real visits are higher than shown.'],
       social: ['A day behind', 'Metricool updates Instagram, Facebook and Pinterest once a day, so the newest figures are usually from yesterday.'],
     };
-    for (const [id, name] of [['fba', 'Amazon FBA sales'], ['kdp', 'KDP royalties'], ['ads-fba', 'FBA ads'], ['ads-kdp', 'Book ads'], ['social', 'Social (Metricool)'], ['web', 'mazomoon.com (Google Analytics)'], ['search', 'Google Search Console'], ['stock', 'FBA stock and bestsellers']]) {
+    for (const [id, name] of [['fba', 'Amazon FBA sales'], ['kdp', 'KDP royalties'], ['ads-fba', 'FBA ads'], ['ads-kdp', 'Book ads'], ['social', 'Social (Metricool)'], ['web', 'mazomoon.com (Google Analytics)'], ['search', 'Google Search Console'], ['attr', 'Amazon Attribution'], ['stock', 'FBA stock and bestsellers']]) {
       const r = rows.find((x) => x && x.id === id) || {};
       const d = h('div', 'conn');
       const dot = h('span', 'dot' + (r.state === 'ok' ? '' : r.state === 'error' ? ' stale' : ' wait'));
