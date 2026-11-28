@@ -637,6 +637,22 @@ html { scroll-behavior: smooth; }
 .pcard .ring .rt { stroke: var(--line); }
 .kgrid .ring .rt { stroke: var(--line); }
 .cgrid { align-items: start; }
+/* social profiles: one tint each */
+:root { --ig: #D9719E; --ig-wash: #fbeef4; --ig-ink: #a8366a; --fb: #6F8FEA; --fb-wash: #eef2fd; --fb-ink: #3756b5; --pin: #E06A6A; --pin-wash: #fdeeee; --pin-ink: #b03a3a; --th: #8A85A0; --th-wash: #f2f1f6; --th-ink: #4f4a66; --tk: #3FB8C4; --tk-wash: #e9f7f9; --tk-ink: #1d7a84; --yt: #F08A4B; --yt-wash: #fdf1e9; --yt-ink: #a9531c; --gbiz: #5DB37E; --gbiz-wash: #ecf7f0; --gbiz-ink: #2e7a4c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ig-wash: #3a2231; --ig-ink: #f2b3cf; --fb-wash: #1f2744; --fb-ink: #b8c8fb; --pin-wash: #3a2024; --pin-ink: #f5b1b1; --th-wash: #2a2834; --th-ink: #cfcbe0; --tk-wash: #17323a; --tk-ink: #9fe3ea; --yt-wash: #3a2a1e; --yt-ink: #f8c29f; --gbiz-wash: #1d3326; --gbiz-ink: #a8e0bd; } }
+:root[data-theme="dark"] { --ig-wash: #3a2231; --ig-ink: #f2b3cf; --fb-wash: #1f2744; --fb-ink: #b8c8fb; --pin-wash: #3a2024; --pin-ink: #f5b1b1; --th-wash: #2a2834; --th-ink: #cfcbe0; --tk-wash: #17323a; --tk-ink: #9fe3ea; --yt-wash: #3a2a1e; --yt-ink: #f8c29f; --gbiz-wash: #1d3326; --gbiz-ink: #a8e0bd; }
+.kgrid > div.net { background: var(--nw); box-shadow: inset 3px 0 0 var(--nc); }
+.kgrid > div.net .eyebrow { color: var(--ni); display: flex; align-items: center; gap: 6px; }
+.kgrid > div.net .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--nc); flex: none; }
+.net.ig, .netkey.ig { --nc: var(--ig); --nw: var(--ig-wash); --ni: var(--ig-ink); }
+.net.fb, .netkey.fb { --nc: var(--fb); --nw: var(--fb-wash); --ni: var(--fb-ink); }
+.net.pin, .netkey.pin { --nc: var(--pin); --nw: var(--pin-wash); --ni: var(--pin-ink); }
+.net.th, .netkey.th { --nc: var(--th); --nw: var(--th-wash); --ni: var(--th-ink); }
+.net.tk, .netkey.tk { --nc: var(--tk); --nw: var(--tk-wash); --ni: var(--tk-ink); }
+.net.yt, .netkey.yt { --nc: var(--yt); --nw: var(--yt-wash); --ni: var(--yt-ink); }
+.net.gbiz, .netkey.gbiz { --nc: var(--gbiz); --nw: var(--gbiz-wash); --ni: var(--gbiz-ink); }
+.netkey { display: inline-flex; align-items: center; gap: 5px; margin-right: 10px; font-weight: 600; color: var(--ni); }
+.netkey::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nc); }
 /* finances */
 .cash { margin-top: 16px; }
 .todos > div { grid-template-columns: auto 1fr auto; align-items: start; }
@@ -1577,7 +1593,7 @@ html { scroll-behavior: smooth; }
   }
 
   // ---------- social (Metricool, a day behind) ----------
-  const SOC_FLOW = ['igGained', 'igLost', 'igReach', 'igInteractions', 'pinImpressions', 'pinOutbound', 'pinSaves', 'fbViews'];
+  const SOC_FLOW = ['igGained', 'igLost', 'igReach', 'igInteractions', 'pinImpressions', 'pinOutbound', 'pinSaves', 'fbViews', 'thViews', 'tkViews', 'ytViews', 'gbpSearch', 'gbpMaps', 'gbpWeb'];
   function latest(k, upto) {   // last running total on or before a date
     let best = null; for (const d in soc) if (d <= upto && soc[d][k] != null && (!best || d > best)) best = d;
     return best ? num(soc[best], k) : null;
@@ -1593,7 +1609,9 @@ html { scroll-behavior: smooth; }
     }
     const t = {}; for (const k of SOC_FLOW) t[k] = 0;
     for (const d of dates) if (d >= a && d <= b) for (const k of SOC_FLOW) t[k] += num(soc[d], k);
-    sub.textContent = note || 'Instagram, Facebook and Pinterest. Metricool updates once a day.';
+    sub.replaceChildren(); if (note) sub.append(note + ' ');
+    for (const [n, k] of [['ig', 'Instagram'], ['fb', 'Facebook'], ['pin', 'Pinterest'], ['th', 'Threads'], ['tk', 'TikTok'], ['yt', 'YouTube'], ['gbiz', 'Google Business']]) sub.append(h('span', 'netkey ' + n, k));
+    sub.append(h('span', 'muted', ' · updates once a day'));
     const tile = (k, v, sTxt, neg) => { const d = h('div'); d.append(h('div', 'eyebrow', k), h('div', 'v num' + (neg ? ' neg' : ''), v)); if (sTxt) d.append(h('div', 's', sTxt)); el.append(d); return d; };
     const inr = dates.filter((d) => d >= a && d <= b);
     const trend = (d, k, c) => { if (inr.length > 1) d.append(spark(inr.map((x) => num(soc[x], k)), c, { h: 26 })); };
@@ -1601,16 +1619,26 @@ html { scroll-behavior: smooth; }
     const fol = (k, name) => {
       const now = latest(k, b); let was = latest(k, shift(a, -1));
       if (was == null) { const d0 = dates.find((d) => d >= a && d <= b && soc[d][k] != null); if (d0) was = num(soc[d0], k); }   // no figure before the range: compare with its first day
-      tile(name, now == null ? '–' : intf.format(now), now != null && was != null ? sign(now - was) + ' in this period' : 'followers', now != null && was != null && now < was);
+      return tile(name, now == null ? '–' : intf.format(now), now != null && was != null ? sign(now - was) + ' in this period' : 'followers', now != null && was != null && now < was);
     };
-    fol('igFollowers', 'Instagram followers');
-    trend(tile('Instagram reach', intf.format(t.igReach), 'accounts reached, daily totals added up'), 'igReach', 'var(--kdp)');
-    trend(tile('Instagram interactions', intf.format(t.igInteractions), 'likes, comments, saves and shares'), 'igInteractions', 'var(--kdp)');
-    tile('Instagram new vs lost', '+' + intf.format(t.igGained) + ' / −' + intf.format(t.igLost), 'followers gained and lost');
-    trend(tile('Pinterest outbound clicks', intf.format(t.pinOutbound), 'clicks from pins to your site or Amazon'), 'pinOutbound', 'var(--warn)');
-    trend(tile('Pinterest impressions', intf.format(t.pinImpressions), intf.format(t.pinSaves) + ' saves'), 'pinImpressions', 'var(--warn)');
-    fol('fbFollowers', 'Facebook followers');
-    trend(tile('Facebook views', intf.format(t.fbViews), 'page and post views'), 'fbViews', 'var(--fba)');
+    const net = (d, n) => { d.classList.add('net', n); return d; };   // each profile keeps its own tint
+    net(fol('igFollowers', 'Instagram followers'), 'ig');
+    trend(net(tile('Instagram reach', intf.format(t.igReach), 'accounts reached, daily totals added up'), 'ig'), 'igReach', 'var(--ig)');
+    trend(net(tile('Instagram interactions', intf.format(t.igInteractions), 'likes, comments, saves and shares'), 'ig'), 'igInteractions', 'var(--ig)');
+    net(tile('Instagram new vs lost', '+' + intf.format(t.igGained) + ' / −' + intf.format(t.igLost), 'followers gained and lost'), 'ig');
+    net(fol('fbFollowers', 'Facebook followers'), 'fb');
+    trend(net(tile('Facebook views', intf.format(t.fbViews), 'page and post views'), 'fb'), 'fbViews', 'var(--fb)');
+    trend(net(tile('Pinterest outbound clicks', intf.format(t.pinOutbound), 'clicks from pins to your site or Amazon'), 'pin'), 'pinOutbound', 'var(--pin)');
+    trend(net(tile('Pinterest impressions', intf.format(t.pinImpressions), intf.format(t.pinSaves) + ' saves'), 'pin'), 'pinImpressions', 'var(--pin)');
+    net(fol('thFollowers', 'Threads followers'), 'th');
+    trend(net(tile('Threads views', intf.format(t.thViews), 'post views'), 'th'), 'thViews', 'var(--th)');
+    net(fol('tkFollowers', 'TikTok followers'), 'tk');
+    trend(net(tile('TikTok views', intf.format(t.tkViews), 'video views'), 'tk'), 'tkViews', 'var(--tk)');
+    net(fol('ytSubs', 'YouTube subscribers'), 'yt');
+    trend(net(tile('YouTube views', intf.format(t.ytViews), 'video views'), 'yt'), 'ytViews', 'var(--yt)');
+    const gv = net(tile('Google Business views', intf.format(t.gbpSearch + t.gbpMaps), intf.format(t.gbpSearch) + ' on Search, ' + intf.format(t.gbpMaps) + ' on Maps'), 'gbiz');
+    if (inr.length > 1) gv.append(spark(inr.map((x) => num(soc[x], 'gbpSearch') + num(soc[x], 'gbpMaps')), 'var(--gbiz)', { h: 26 }));
+    net(tile('Google Business website clicks', intf.format(t.gbpWeb), 'clicks from your profile to mazomoon.com'), 'gbiz');
   }
 
   // ---------- KDP by title (from the KDP report) and FBA stock ----------
