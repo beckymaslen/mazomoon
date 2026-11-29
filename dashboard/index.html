@@ -1549,15 +1549,19 @@ html { scroll-behavior: smooth; }
   // Amazon only knows its own fees, so product cost comes from the 'costs' settings: cost per unit by ASIN, or a % of sales.
   const costSet = () => (data.status || []).find((x) => x && x.id === 'costs') || {};
   const realFees = (a) => !!(first.fin && first.fin <= a);
-  function productCost(a, b, s) {
-    const c = costSet(), per = c.perUnit && typeof c.perUnit === 'object' ? c.perUnit : null;
-    if (per && Object.keys(per).length) {
-      let v = 0, miss = 0;
-      for (let d = a; d <= b; d = shift(d, 1)) { const u = fin[d] && fin[d].asinUnits; if (u && typeof u === 'object') for (const k in u) { const x = Number(per[k]); if (Number.isFinite(x)) v += x * num(u, k); else miss += num(u, k); } }
-      return { v, note: miss > 0 ? intf.format(miss) + ' units have no cost set' : 'cost per unit you set' };
+  function productCost(a, b, s) {   // cost per unit where set; the rest at c.pct of their sales
+    const c = costSet(), per = c.perUnit && typeof c.perUnit === 'object' ? c.perUnit : {}, rp = Number(c.pct) > 0 ? Number(c.pct) : 0;
+    let v = 0, restSales = 0, restUnits = 0, units = 0;
+    for (let d = a; d <= b; d = shift(d, 1)) {
+      const u = fin[d] && fin[d].asinUnits, sl = (fin[d] && fin[d].asinSales) || {};
+      if (u && typeof u === 'object') for (const k in u) { const x = Number(per[k]), q = num(u, k); units += q;
+        if (Number.isFinite(x) && x > 0) v += x * q; else { restUnits += q; restSales += num(sl, k); } }
     }
-    if (Number(c.pct) > 0) return { v: s.fba * Number(c.pct), note: pct.format(Number(c.pct)) + ' of sales, your figure' };
-    return { v: 0, note: 'product cost not counted yet' };
+    if (!units && rp) return { v: s.fba * rp, note: pct.format(rp) + ' of sales' };
+    v += restSales * rp;
+    const notes = []; if (Object.keys(per).length) notes.push('cost per unit you set');
+    if (restUnits) notes.push(rp ? pct.format(rp) + ' of sales for ' + intf.format(restUnits) + ' other units' : intf.format(restUnits) + ' units have no cost set');
+    return { v, note: notes.join(', ') || 'product cost not counted yet' };
   }
   function fbaCost(a, b, s) {   // {v, real, parts:[[label, value]], note}
     if (!realFees(a)) return { v: s.fba * FBA_COST, real: false, parts: [['Est. costs (' + pct.format(FBA_COST) + ')', s.fba * FBA_COST]], note: 'est. ' + pct.format(FBA_COST) };
