@@ -1047,7 +1047,7 @@ html { scroll-behavior: smooth; }
   const num = (r, k) => { const x = Number(r && r[k]); return Number.isFinite(x) ? x : 0; };
   const asDate = (d) => new Date(d + 'T00:00:00Z');
   let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, fin = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
-  function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, ff: 0, fr: 0, frn: 0, fp: 0, fn: 0, fsa: 0, fot: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0 }; }
+  function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, ff: 0, fv: 0, fpr: 0, fr: 0, frn: 0, fp: 0, fn: 0, fsa: 0, fot: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0 }; }
   function index() {
     days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; fin = {}; stock = null;
     for (const r of data.daily || []) {
@@ -1061,7 +1061,7 @@ html { scroll-behavior: smooth; }
       if (!first[r.source] || r.date < first[r.source]) first[r.source] = r.date;
       if (r.source === 'fba') { x.fba += num(r, 'sales'); x.fu += num(r, 'units'); x.fo += num(r, 'orders'); }
       else if (r.source === 'kdp') { x.kdp += num(r, 'royalties'); x.ku += num(r, 'units'); x.kp += num(r, 'pages'); if (r.books && typeof r.books === 'object') kbk[r.date] = r.books; }
-      else if (r.source === 'fin') { fin[r.date] = r; x.ff += num(r, 'fees'); x.fr += num(r, 'refunds'); x.frn += num(r, 'refundUnits'); x.fp += num(r, 'payouts'); x.fn += num(r, 'net'); x.fsa += num(r, 'sales'); x.fot += num(r, 'other'); }
+      else if (r.source === 'fin') { fin[r.date] = r; x.ff += num(r, 'fees'); x.fv += num(r, 'feeVat'); x.fpr += num(r, 'promos'); x.fr += num(r, 'refunds'); x.frn += num(r, 'refundUnits'); x.fp += num(r, 'payouts'); x.fn += num(r, 'net'); x.fsa += num(r, 'sales'); x.fot += num(r, 'other'); }
       else if (r.source === 'ads-fba') { x.fs += num(r, 'spend'); x.fsl += num(r, 'sales'); x.fso += num(r, 'orders'); x.fc += num(r, 'clicks'); x.fi += num(r, 'impressions'); }
       else if (r.source === 'ads-kdp') { x.ks += num(r, 'spend'); x.ksl += num(r, 'sales'); x.kso += num(r, 'orders'); x.kc += num(r, 'clicks'); x.ki += num(r, 'impressions'); }
     }
@@ -1566,7 +1566,9 @@ html { scroll-behavior: smooth; }
   function fbaCost(a, b, s) {   // {v, real, parts:[[label, value]], note}
     if (!realFees(a)) return { v: s.fba * FBA_COST, real: false, parts: [['Est. costs (' + pct.format(FBA_COST) + ')', s.fba * FBA_COST]], note: 'est. ' + pct.format(FBA_COST) };
     const p = productCost(a, b, s);
-    return { v: s.ff + s.fr + p.v, real: true, parts: [['Amazon fees', s.ff], ['Refunds', s.fr], ['Product cost', p.v]], note: 'real Amazon fees', pnote: p.note };
+    const parts = [['Amazon fees', s.ff]]; if (s.fv) parts.push(['VAT on fees', s.fv]); if (s.fpr) parts.push(['Promotions', s.fpr]);
+    parts.push(['Refunds', s.fr], ['Product cost', p.v]);
+    return { v: s.ff + s.fv + s.fpr + s.fr + p.v, real: true, parts, note: 'real Amazon fees', pnote: p.note };
   }
   const pc1 = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDigits: 1 });
   function kpi(a, b, s, lab) {
@@ -1588,7 +1590,7 @@ html { scroll-behavior: smooth; }
       fl.append(cap2, ob);
     } else fl.append(h('div', 'empty', 'No sales or ad spend in this period.'));
     $('kpAssume').textContent = (fc.real
-      ? `FBA costs are Amazon's real fees (selling, FBA fulfilment, storage and subscription) plus refunds, by the day Amazon posted them, plus product cost (${fc.pnote}).`
+      ? `FBA costs are Amazon's real fees (selling, FBA fulfilment, storage and subscription, with the VAT Amazon charges on them), coupons you funded and refunds, by the day Amazon posted them, plus product cost (${fc.pnote}).`
       : `FBA costs are estimated at ${pct.format(FBA_COST)} of FBA sales (Amazon fees, FBA fulfilment and product cost) because real Amazon fees don't go back this far.`)
       + ` FBA sales are ordered sales. KDP royalties already have printing and Amazon's share taken off.`;
     const ch = $('kpChannels'); ch.replaceChildren();
@@ -1646,11 +1648,12 @@ html { scroll-behavior: smooth; }
     if (!first.fin) { el.append(h('div', 'empty', 'Waiting for the first Amazon finance refresh.')); $('kpAmzSub').textContent = ''; return; }
     const g = h('div', 'kgrid'); el.append(g);
     const tile = (k, v, sTxt, neg) => { const d = h('div'); d.append(h('div', 'eyebrow', k), h('div', 'v num' + (neg ? ' neg' : ''), v)); if (sTxt) d.append(h('div', 's', sTxt)); g.append(d); };
-    tile('Amazon fees', gbp.format(s.ff), s.fsa > 0 ? pc1.format(s.ff / s.fsa) + ' of posted sales' : 'selling, FBA, storage');
+    tile('Amazon fees', gbp.format(s.ff + s.fv), (s.fsa > 0 ? pc1.format((s.ff + s.fv) / s.fsa) + ' of posted sales' : 'selling, FBA, storage') + (s.fv ? ' · incl. ' + gbp.format(s.fv) + ' VAT' : ''));
     tile('Refunds', gbp.format(s.fr), intf.format(s.frn) + (s.frn === 1 ? ' unit' : ' units') + ' returned', s.fr > 0 && s.fsa > 0 && s.fr / s.fsa > 0.1);
     tile('Paid to your bank', gbp.format(s.fp), s.fp > 0 ? 'Amazon payouts in this period' : 'no payout in this period');
     tile('Amazon owes you', gbp.format(s.fn), 'sales minus fees and refunds, as posted', s.fn < 0);
     tile('Posted sales', gbp.format(s.fsa), 'ex. VAT Amazon collects');
+    if (Math.abs(s.fpr) >= 0.01) tile('Promotions', gbp.format(s.fpr), 'coupons and deals you funded');
     if (Math.abs(s.fot) >= 0.01) tile('Other', gbp.format(s.fot), 'reimbursements and adjustments', s.fot < 0);
     const ft = {};   // fee types, biggest first
     for (let d = a; d <= b; d = shift(d, 1)) { const t = fin[d] && fin[d].feeTypes; if (t && typeof t === 'object') for (const k in t) ft[k] = (ft[k] || 0) + num(t, k); }
