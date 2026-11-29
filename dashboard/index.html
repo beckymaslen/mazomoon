@@ -1563,12 +1563,19 @@ html { scroll-behavior: smooth; }
     if (restUnits) notes.push(rp ? pct.format(rp) + ' of sales for ' + intf.format(restUnits) + ' other units' : intf.format(restUnits) + ' units have no cost set');
     return { v, note: notes.join(', ') || 'product cost not counted yet' };
   }
+  // Amazon posts fees when an order SHIPS, so a single day's posted fees belong to other days' orders.
+  // So costs are real RATES (per £ of sales) from the last 30 days of posted money, applied to this period's ordered sales.
   function fbaCost(a, b, s) {   // {v, real, parts:[[label, value]], note}
     if (!realFees(a)) return { v: s.fba * FBA_COST, real: false, parts: [['Est. costs (' + pct.format(FBA_COST) + ')', s.fba * FBA_COST]], note: 'est. ' + pct.format(FBA_COST) };
-    const p = productCost(a, b, s);
-    const parts = [['Amazon fees', s.ff]]; if (s.fv) parts.push(['VAT on fees', s.fv]); if (s.fpr) parts.push(['Promotions', s.fpr]);
-    parts.push(['Refunds', s.fr], ['Product cost', p.v]);
-    return { v: s.ff + s.fv + s.fpr + s.fr + p.v, real: true, parts, note: 'real Amazon fees', pnote: p.note };
+    let w0 = a < shift(b, -29) ? a : shift(b, -29); if (w0 < first.fin) w0 = first.fin;
+    const ws = sum(w0, b), base = ws.fsa > 0 ? ws.fsa : 0;
+    if (!base) return { v: s.fba * FBA_COST, real: false, parts: [['Est. costs (' + pct.format(FBA_COST) + ')', s.fba * FBA_COST]], note: 'est. ' + pct.format(FBA_COST) };
+    const p = productCost(w0, b, ws), r = (x) => s.fba * x / base;
+    const fee = r(ws.ff), vat = r(ws.fv), pro = r(ws.fpr), ref = r(ws.fr), prod = r(p.v);
+    const parts = [['Amazon fees', fee]]; if (vat) parts.push(['VAT on fees', vat]); if (pro) parts.push(['Promotions', pro]);
+    parts.push(['Refunds', ref], ['Product cost', prod]);
+    return { v: fee + vat + pro + ref + prod, real: true, parts, note: 'real Amazon rates', rate: (fee + vat + pro + ref + prod) / (s.fba || 1),
+      pnote: p.note + '; all at your real rates over ' + intf.format(span(w0, b)) + ' days, applied to this period\u2019s sales' };
   }
   const pc1 = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDigits: 1 });
   function kpi(a, b, s, lab) {
@@ -1590,7 +1597,7 @@ html { scroll-behavior: smooth; }
       fl.append(cap2, ob);
     } else fl.append(h('div', 'empty', 'No sales or ad spend in this period.'));
     $('kpAssume').textContent = (fc.real
-      ? `FBA costs are Amazon's real fees (selling, FBA fulfilment, storage and subscription, with the VAT Amazon charges on them), coupons you funded and refunds, by the day Amazon posted them, plus product cost (${fc.pnote}).`
+      ? `FBA costs use your real Amazon fees (selling, FBA fulfilment, storage and subscription, with the VAT on them), coupons you funded, refunds and product cost (${fc.pnote}). Amazon charges fees when an order ships, often a day or two after it's placed, so a single day's charges belong to other days' orders.`
       : `FBA costs are estimated at ${pct.format(FBA_COST)} of FBA sales (Amazon fees, FBA fulfilment and product cost) because real Amazon fees don't go back this far.`)
       + ` FBA sales are ordered sales. KDP royalties already have printing and Amazon's share taken off.`;
     const ch = $('kpChannels'); ch.replaceChildren();
