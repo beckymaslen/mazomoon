@@ -30,6 +30,8 @@ PAGES = {
                  'Waterproof vinyl stickers from Mazo Moon: affirmations, vintage quotes, cats, witches and flowers. Delivered by Amazon.'),
     'pens': ('Pens and highlighters | Mazo Moon',
              'Gel pens, metallic brush pens, pattern line pens and stationery from Mazo Moon. Delivered by Amazon.'),
+    'printables': ('Printable treasure hunts and escape rooms for kids | Mazo Moon',
+                   'Printable Christmas treasure hunts and family escape room games designed by Rebecca at Mazo Moon. Instant PDF downloads from Etsy: print at home and play tonight.'),
     'colouring': ('Colouring books for adults | Mazo Moon',
                         'Cosy colouring books for grown-ups: little cafés, everyday magic and bookish corners to colour. Made in Yorkshire, delivered by Amazon.'),
     'create': ('Create your own comic, football club, video game, theme park and video channel books | Mazo Moon',
@@ -176,7 +178,8 @@ def write_desk(posts):
     org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Mazo Moon', 'legalName': 'Mazo Moon Ltd',
            'url': SITE + '/', 'logo': SITE + '/img/favicon.png', 'email': 'hello@mazomoon.com',
            'sameAs': ['https://www.instagram.com/mazomoon', 'https://uk.pinterest.com/mazomoon',
-                      'https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0']}
+                      'https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0',
+                      'https://www.etsy.com/uk/shop/MazoMoon']}
     head = f'''<!doctype html>
 <html lang="en-GB">
 <head>
