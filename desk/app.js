@@ -1087,7 +1087,7 @@ function openMenu(){
     <div class="mhead"><span class="eyebrow" tabindex="-1" autofocus>Menu</span>
       <button class="mx" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button></div>
     <nav class="mgrp mshop" aria-label="Shop Mazo Moon"><h3 class="eyebrow">Shop Mazo Moon</h3><ul>
-      ${[['/shop/','Shop All'], ['/stickers/','Stickers'], ['/pens/','Pens & Highlighters'], ['/journals/','Journals'], ['/colouring/','Colouring Books'], ['/create/','Create Your Own']].map(link).join('')}</ul></nav>
+      ${[['/shop/','Shop All'], ['/stickers/','Stickers'], ['/pens/','Pens & Highlighters'], ['/journals/','Journals'], ['/colouring/','Colouring Books'], ['/create/','Create Your Own'], ['/printables/','Printables']].map(link).join('')}</ul></nav>
     <nav class="mgrp mread" aria-label="Read and discover"><h3 class="eyebrow">Read &amp; Discover</h3><ul>
       ${link(['/reading/','The Reading Corner'])}<li><button type="button" class="row-btn" data-k="mug">What’s on Becky’s Desk</button></li></ul></nav>
     <section class="mgrp mplay" aria-label="Take a little break"><h3 class="eyebrow">Take a Little Break</h3><ul>

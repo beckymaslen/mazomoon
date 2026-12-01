@@ -331,13 +331,13 @@ button.pill:hover{border-color:var(--border-strong)}
   .chip{flex:none}
 }
 @media (max-width:520px){
-  #shopGrid,#bookGrid,#journalGrid,#colourGrid,#createGrid,#stickerGrid,#penGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t,#createGrid .card .t,#stickerGrid .card .t,#penGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
-  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small,#createGrid .card .small,#stickerGrid .card .small,#penGrid .card .small{display:none}
-  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s,#createGrid .card .strong-s,#stickerGrid .card .strong-s,#penGrid .card .strong-s{font-size:13px}
-  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn,#createGrid .card .btn,#stickerGrid .card .btn,#penGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
-  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta,#createGrid .card .meta,#stickerGrid .card .meta,#penGrid .card .meta{flex-wrap:wrap;gap:4px}
-  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek,#createGrid .peek,#stickerGrid .peek,#penGrid .peek{display:none}
+  #shopGrid,#bookGrid,#journalGrid,#colourGrid,#createGrid,#stickerGrid,#penGrid,#huntGrid,#escapeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t,#createGrid .card .t,#stickerGrid .card .t,#penGrid .card .t,#huntGrid .card .t,#escapeGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
+  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small,#createGrid .card .small,#stickerGrid .card .small,#penGrid .card .small,#huntGrid .card .small,#escapeGrid .card .small{display:none}
+  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s,#createGrid .card .strong-s,#stickerGrid .card .strong-s,#penGrid .card .strong-s,#huntGrid .card .strong-s,#escapeGrid .card .strong-s{font-size:13px}
+  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn,#createGrid .card .btn,#stickerGrid .card .btn,#penGrid .card .btn,#huntGrid .card .btn,#escapeGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
+  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta,#createGrid .card .meta,#stickerGrid .card .meta,#penGrid .card .meta,#huntGrid .card .meta,#escapeGrid .card .meta{flex-wrap:wrap;gap:4px}
+  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek,#createGrid .peek,#stickerGrid .peek,#penGrid .peek,#huntGrid .peek,#escapeGrid .peek{display:none}
 }
 
 
@@ -727,6 +727,25 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   </div>
 </section>
 
+<!-- PRINTABLES (sold on Etsy as instant downloads) -->
+<section class="page" data-page="printables" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Printables</span>
+    <h1 class="d-xl">Print it, hide it, play it tonight.</h1>
+    <p class="lead">Treasure hunts and escape room games I design for families. They're instant PDF downloads from my Etsy shop, so you can print them at home and play the same evening.</p>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Christmas treasure hunts</span><h2 class="h">A trail of clues to their Christmas surprise.</h2></div>
+    <div class="grid g3" id="huntGrid"></div>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Escape rooms</span><h2 class="h">One story, a pile of puzzles and about an hour on the clock.</h2></div>
+    <div class="grid g3" id="escapeGrid"></div>
+    <p class="note" style="margin-top:32px">These are digital downloads, so nothing is posted. You buy them on Etsy, which always shows the latest price.</p>
+    <div class="btn-row" style="margin-top:16px"><a class="btn btn-secondary" href="https://www.etsy.com/uk/shop/MazoMoon" target="_blank" rel="noopener">Visit my Etsy shop</a></div>
+  </div>
+</section>
+
 <!-- CREATE YOUR OWN -->
 <section class="page" data-page="create" hidden>
   <div class="wrap page-hero rise">
@@ -800,7 +819,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
     <div class="floaty" data-k=".1" style="right:2%;top:190px;width:150px"><img src="img/cut/aff21.webp" alt="" style="animation-delay:-4s"></div>
     <span class="label">Shop Mazo Moon</span>
     <h1 class="d-xl">Everything I make, in one place.</h1>
-    <p class="lead">Shop securely on Amazon, where you'll find the latest prices, delivery options and returns information. Tap "Buy on Amazon" and you'll go straight to the listing.</p>
+    <p class="lead">Shop securely on Amazon, where you'll find the latest prices, delivery options and returns information. Tap "Buy on Amazon" and you'll go straight to the listing. My printable games are instant downloads from my Etsy shop.</p>
   </div>
   <div class="wrap sec-tight" style="padding-top:0">
     <div class="chips" role="group" aria-label="Filter products">
@@ -811,9 +830,10 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <button class="chip" aria-pressed="false" data-f="journals">Journals</button>
       <button class="chip" aria-pressed="false" data-f="create">Create your own</button>
       <button class="chip" aria-pressed="false" data-f="colouring">Colouring books</button>
+      <button class="chip" aria-pressed="false" data-f="printables">Printables</button>
     </div>
     <div class="grid g4" id="shopGrid"></div>
-    <p class="note" style="margin-top:40px">Prices are our usual Amazon prices. Amazon always shows the latest price and delivery.</p>
+    <p class="note" style="margin-top:40px">Prices are our usual Amazon and Etsy prices. Amazon and Etsy always show the latest price and delivery.</p>
   </div>
 </section>
 
@@ -945,6 +965,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
         <li><a href="/create/" data-nav="create">Create Your Own</a></li>
         <li><a href="/stickers/" data-nav="stickers">Stickers</a></li>
         <li><a href="/pens/" data-nav="pens">Pens &amp; Highlighters</a></li>
+        <li><a href="/printables/" data-nav="printables">Printables</a></li>
         <li><a href="/shop/" data-nav="shop">Shop Mazo Moon</a></li>
         <li><a href="/reading/" data-nav="reading">The Reading Corner</a></li>
         <li><a href="/little-things/" data-nav="little-things">Little Things I Love</a></li>
@@ -955,6 +976,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <h4>Find us</h4>
       <ul>
         <li><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Mazo Moon on Amazon</a></li>
+        <li><a href="https://www.etsy.com/uk/shop/MazoMoon" target="_blank" rel="noopener">Mazo Moon on Etsy</a></li>
         <li><a href="https://www.instagram.com/mazomoon/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://uk.pinterest.com/mazomoon/" target="_blank" rel="noopener">Pinterest</a></li>
         <li><a href="#contact" data-goto="our-story">Contact us</a></li>
@@ -1038,6 +1060,19 @@ const books = [
   {p:9.99,n:'A Little Everyday Magic',a:'B0HR61HP7C',colour:1,l:'Ordinary things, misbehaving.',d:'Forty cosy village corners, each with a small piece of magic to find and colour.',spec:'84 pages · 8.5 × 11 in',img:'little-everyday-magic'},
   {p:9.99,n:'Just One More Chapter',a:'B0HR61TKFL',colour:1,l:'Cosy colouring for book lovers.',d:'Forty bookish places to colour, each with its own little story.',spec:'84 pages · 8.5 × 11 in',img:'just-one-more-chapter'},
 ];
+/* printable games sold on Etsy (instant downloads). e = the Etsy listing number; picture in img/etsy/<e>.jpg */
+const ETSY = e => 'https://www.etsy.com/uk/listing/' + e;
+const printables = [
+  {e:'4629703944',k:'hunt',p:3.99,age:'Ages 3–5',n:'Christmas Picture Treasure Hunt',l:'No reading needed.',d:'15 bright picture clues of places around the house. Each one leads to the next, and the last leads to their surprise.'},
+  {e:'4629694051',k:'hunt',p:3.99,age:'Ages 5–8',n:'Christmas Rhyming Clue Treasure Hunt',l:'Twenty rhymes to the tree.',d:'Each little rhyme describes a hiding spot at home. Read it, work it out, find the next card.'},
+  {e:'4629712428',k:'hunt',p:3.99,age:'Ages 8–12',n:'Christmas Code Breaker Treasure Hunt',l:'Sixteen secret codes to crack.',d:'It starts with a letter from Santa. Ciphers, Morse code and riddles each point to the next hiding place.'},
+  {e:'4629677826',k:'escape',p:8.99,age:'Ages 7–12',n:'The Missing Christmas Star',l:'Bring the star home before midnight.',d:'A cosy Christmas escape room in a snowy village. Collect the star’s nine golden letters to save Christmas.'},
+  {e:'4629677496',k:'escape',p:8.99,age:'Ages 6–11',n:'The Great Gingerbread Escape',l:'Picture puzzles, very little reading.',d:'Find nine missing ingredients and bake the magical Homeward Biscuit to send a royal baker home.'},
+  {e:'4629666801',k:'escape',p:8.99,age:'Ages 8–14',n:'The Christmas Elf Rescue',l:'Free the elves. Start the sleigh.',d:'Six elves are locked in the toy factory and Santa’s list has blown away. Your family is the rescue team.'},
+  {e:'4629675376',k:'escape',p:8.99,age:'Ages 8–14',n:'The Enchanted Academy',l:'The magic is broken.',d:'Solve 12 linked puzzles to rebuild a shattered spell and escape the magic school before the final bell.'},
+  {e:'4629665835',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Dragon’s Castle',l:'One castle. One dragon. One way out.',d:'Solve 11 puzzles and rebuild the Royal Escape Key before the dragon wakes. Great for a knight party.'},
+  {e:'4629676750',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Haunted Manor',l:'Spooky, never scary.',d:'Help a forgetful ghost remember her family secret and get out of Hollowmere Manor before the clock strikes one.'},
+];
 const posts = [
   {t:'Five books for a slow Sunday',d:'Short, gentle reads you can finish before the roast is ready.',date:'28 Sep 2026',m:'4 min read',c:'sage',r:'4/5'},
   {t:'Why I keep a reading journal',d:'Notes, quotes and cosy ratings, and how it changed the way I read.',date:'14 Sep 2026',m:'5 min read',c:'honey',r:'Tips'},
@@ -1108,6 +1143,15 @@ document.getElementById('bookGrid').innerHTML = books.filter(x=>!x.colour&&!x.cr
     ${bookBtns(x)}
   </article>`).join('');
 document.getElementById('colourGrid').innerHTML = books.filter(x=>x.colour).map(bookCard).join('');
+const printCard = x=>`<article class="card" data-cat="printables">
+    <a class="art shopimg" href="${ETSY(x.e)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="m" src="img/etsy/${x.e}.jpg" alt="" loading="lazy"><span class="tag">${x.age}</span></a>
+    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>
+    <div class="meta"><span class="price">${price(x.p)}</span><span class="caption">Instant download</span></div>
+    <a class="btn btn-primary" href="${ETSY(x.e)}" target="_blank" rel="noopener">Buy on Etsy</a>
+  </article>`;
+document.getElementById('huntGrid').innerHTML = printables.filter(x=>x.k==='hunt').map(printCard).join('');
+document.getElementById('escapeGrid').innerHTML = printables.filter(x=>x.k==='escape').map(printCard).join('');
+document.getElementById('shopGrid').insertAdjacentHTML('beforeend', printables.map(printCard).join(''));
 document.getElementById('ltList').innerHTML = little.map(x=>`<article class="libt">
     ${x.pic?`<div class="art"><img src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>`:x.img?`<div class="art"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy"></div>`:`<div class="art" data-art="${x.art}" data-c="${x.c}">${x.ours&&x.a?amzImg(x.a,x.n):''}</div>`}
     <div class="lt-body">
@@ -1135,6 +1179,7 @@ const META={
   'journals':['/journals/','Journals and planners | Mazo Moon'],
   'stickers':['/stickers/','Stickers | Mazo Moon'],
   'pens':['/pens/','Pens and highlighters | Mazo Moon'],
+  'printables':['/printables/','Printable treasure hunts and escape rooms | Mazo Moon'],
   'colouring':['/colouring/','Colouring books for adults | Mazo Moon'],
   'create':['/create/','Create your own comic, football club, video game, theme park and video channel books | Mazo Moon'],
   'shop':['/shop/','Shop stickers, pens, journals and more | Mazo Moon'],
