@@ -21,6 +21,7 @@
   --bg: #F7F6FA; --raise: #ffffff; --ink: #211D35; --ink-2: #57526b; --muted: #8a85a0; --line: #e7e4ef; --line-2: #f0eef5;
   --fba: #A58BFA; --fba-ink: #6a4ddb; --fba-wash: #f2eeff;
   --kdp: #DF8DAE; --kdp-ink: #b2416f; --kdp-wash: #fcedf3;
+  --etsy: #F2A36B; --etsy-ink: #a8531a; --etsy-wash: #fdf0e6;
   --total: #51B89D; --total-ink: #1f7f65; --total-wash: #e6f5f0;
   --ads: #EBC477; --ads-ink: #8f6312; --ads-wash: #fdf5e4;
   --up: #1f7f65; --warn: #d9536a; --warn-wash: #fde9ec; --stone: #8a85a0;
@@ -36,6 +37,7 @@
     --bg: #14111f; --raise: #1e1a2e; --ink: #f3f1f9; --ink-2: #c6c1d8; --muted: #8f89a8; --line: #2e2943; --line-2: #262138;
     --fba: #A58BFA; --fba-ink: #c9bbff; --fba-wash: #2a2346;
     --kdp: #DF8DAE; --kdp-ink: #f3b6cd; --kdp-wash: #3a2232;
+    --etsy: #F2A36B; --etsy-ink: #f7c49d; --etsy-wash: #3a281c;
     --total: #51B89D; --total-ink: #8ee0c8; --total-wash: #18302a;
     --ads: #EBC477; --ads-ink: #f3d89c; --ads-wash: #33291a;
     --up: #74d6b8; --warn: #f28b98; --warn-wash: #3d2028; --stone: #8f89a8;
@@ -47,6 +49,7 @@
   --bg: #14111f; --raise: #1e1a2e; --ink: #f3f1f9; --ink-2: #c6c1d8; --muted: #8f89a8; --line: #2e2943; --line-2: #262138;
   --fba: #A58BFA; --fba-ink: #c9bbff; --fba-wash: #2a2346;
   --kdp: #DF8DAE; --kdp-ink: #f3b6cd; --kdp-wash: #3a2232;
+    --etsy: #F2A36B; --etsy-ink: #f7c49d; --etsy-wash: #3a281c;
   --total: #51B89D; --total-ink: #8ee0c8; --total-wash: #18302a;
   --ads: #EBC477; --ads-ink: #f3d89c; --ads-wash: #33291a;
   --up: #74d6b8; --warn: #f28b98; --warn-wash: #3d2028; --stone: #8f89a8;
@@ -129,6 +132,7 @@ h2.sec { margin: 0 0 12px; font: 400 21px/1.15 var(--serif); }
 @media (hover: hover) { .chan:hover { transform: translateY(-2px); box-shadow: var(--shadow); } }
 .chan.fba { --c: var(--fba); --w: var(--fba-wash); --i: var(--fba-ink); }
 .chan.kdp { --c: var(--kdp); --w: var(--kdp-wash); --i: var(--kdp-ink); }
+.chan.etsy { --c: var(--etsy); --w: var(--etsy-wash); --i: var(--etsy-ink); }
 .chan.adf, .chan.adk { --c: var(--ads); --w: var(--ads-wash); --i: var(--ads-ink); }
 .chan.adf .eyebrow::before { background: var(--fba); } .chan.adk .eyebrow::before { background: var(--kdp); }
 .chan .roas { margin-top: 8px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ads) 40%, transparent); font-size: 12.5px; color: var(--ink-2); line-height: 1.35; }
@@ -240,6 +244,7 @@ table.dt { display: none; width: 100%; border-collapse: collapse; font-variant-n
 .kc dd { margin: 0; text-align: right; color: var(--ink-2); }
 .kc.fba { --c: var(--fba); --i: var(--fba-ink); }
 .kc.kdp { --c: var(--kdp); --i: var(--kdp-ink); }
+.kc.etsy { --c: var(--etsy); --i: var(--etsy-ink); }
 .kc.ads { --c: var(--ads); --i: var(--ads-ink); }
 .kc.tot { --c: var(--total); --i: var(--total-ink); }
 .kc.todo { background: none; box-shadow: none; border-style: dashed; }
@@ -366,7 +371,7 @@ input[type=checkbox] { accent-color: var(--fba-ink); }
 /* overview bento */
 .bento { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
 .bento > * { margin-top: 0 !important; min-width: 0; }
-.bento .hero, .bento .wide, .bento .profit, .bento .side2 { grid-column: 1 / -1; }
+.bento .hero, .bento .wide, .bento .profit, .bento .side2, .bento .chan.etsy { grid-column: 1 / -1; }
 .brand h1 small { display: none; }
 @media (min-width: 600px) { .brand h1 small { display: inline; } }
 .profit { border-radius: 24px; padding: 18px 20px; background: var(--total-wash); border: 1px solid color-mix(in srgb, var(--total) 45%, transparent); }
@@ -431,7 +436,8 @@ input[type=checkbox] { accent-color: var(--fba-ink); }
   .bento { grid-template-columns: repeat(12, 1fr); gap: 16px; }
   .bento .hero { grid-column: span 8; }
   .bento .profit { grid-column: span 4; display: flex; flex-direction: column; justify-content: center; }
-  .bento .chan { grid-column: span 3; }
+  .bento .chan, .bento .chan.etsy { grid-column: span 4; }
+  .bento .chan.adf, .bento .chan.adk { grid-column: span 6; }
   .bento .wide { grid-column: span 8; }
   .bento .side2 { grid-column: span 4; }
   .hero { padding: 28px 30px 24px; }
@@ -481,6 +487,7 @@ html { scroll-behavior: smooth; }
 .ico.lg { width: 44px; height: 44px; border-radius: 14px; } .ico.lg svg { width: 26px; height: 26px; }
 .ico.fba { --c: var(--fba); --w: var(--fba-wash); --i: var(--fba-ink); }
 .ico.kdp { --c: var(--kdp); --w: var(--kdp-wash); --i: var(--kdp-ink); }
+.ico.etsy { --c: var(--etsy); --w: var(--etsy-wash); --i: var(--etsy-ink); }
 .ico.ads { --c: var(--ads); --w: var(--ads-wash); --i: var(--ads-ink); }
 .ico.tot { --c: var(--total); --w: var(--total-wash); --i: var(--total-ink); }
 .hero .ico { --w: rgba(255,255,255,.10); --i: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); background: rgba(255,255,255,.10); }
@@ -696,6 +703,7 @@ html { scroll-behavior: smooth; }
   <defs>
     <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
     <symbol id="i-fba" viewBox="0 0 24 24"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z" fill="currentColor" fill-opacity=".22"/><path d="M4 8.5 12 13l8-4.5M12 13v7M4 8.5 12 4l8 4.5v7L12 20l-8-4.5zM8 6.3l8 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M15.9 13.1a1.9 1.9 0 1 0 1.3 2.6 1.5 1.5 0 1 1-1.3-2.6z" fill="currentColor"/></symbol>
+    <symbol id="i-etsy" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z" fill="currentColor" fill-opacity=".22"/><path d="M5 8h14l-1 12H6zM9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="14.5" r="1.6" fill="currentColor"/></symbol>
     <symbol id="i-kdp" viewBox="0 0 24 24"><path d="M12 7.5c-2-1.5-4.8-1.9-8-1.5v12c3.2-.4 6 0 8 1.5 2-1.5 4.8-1.9 8-1.5V6c-3.2-.4-6 0-8 1.5z" fill="currentColor" fill-opacity=".22"/><path d="M12 7.5c-2-1.5-4.8-1.9-8-1.5v12c3.2-.4 6 0 8 1.5 2-1.5 4.8-1.9 8-1.5V6c-3.2-.4-6 0-8 1.5zM12 7.5v12M6.5 9.5c1.3 0 2.5.3 3.4.8M6.5 12.5c1.3 0 2.5.3 3.4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 1.6l.55 1.35 1.35.55-1.35.55L17 5.4l-.55-1.35L15.1 3.5l1.35-.55z" fill="currentColor"/></symbol>
     <symbol id="i-ads" viewBox="0 0 24 24"><path d="M3.5 10v4a1 1 0 0 0 1 1h2l7 4.5V4.5l-7 4.5h-2a1 1 0 0 0-1 1z" fill="currentColor" fill-opacity=".22"/><path d="M3.5 10v4a1 1 0 0 0 1 1h2l7 4.5V4.5l-7 4.5h-2a1 1 0 0 0-1 1zM6.5 15l1 4.5M16.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M19.5 3.6l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5zM20.3 15.5l.35.9.9.35-.9.35-.35.9-.35-.9-.9-.35.9-.35z" fill="currentColor"/></symbol>
     <symbol id="i-profit" viewBox="0 0 24 24"><circle cx="12" cy="12.3" r="8" fill="currentColor" fill-opacity=".22"/><circle cx="12" cy="12.3" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12.3" r="5.6" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1.2 1.8" opacity=".7"/><path d="M12.00 8.30L13.00 10.92L15.80 11.06L13.62 12.83L14.35 15.54L12.00 14.00L9.65 15.54L10.38 12.83L8.20 11.06L11.00 10.92Z" fill="currentColor"/></symbol>
@@ -750,8 +758,8 @@ html { scroll-behavior: smooth; }
         <div class="big num" id="heroTotal">—</div>
         <div class="meta"><span class="sub" id="heroLabel">—</span><span class="delta" id="heroDelta"></span></div>
         <div class="bar" id="splitBar">
-          <div class="track"><i id="barF" style="background:var(--fba)"></i><i id="barK" style="background:var(--kdp)"></i></div>
-          <div class="legend num"><span id="legF">FBA</span><span id="legK">KDP</span></div>
+          <div class="track"><i id="barF" style="background:var(--fba)"></i><i id="barK" style="background:var(--kdp)"></i><i id="barE" style="background:var(--etsy)"></i></div>
+          <div class="legend num"><span id="legF">FBA</span><span id="legK">KDP</span><span id="legE">Etsy</span></div>
         </div>
         <div class="cmp num" id="heroCmp"></div>
       </section>
@@ -764,6 +772,7 @@ html { scroll-behavior: smooth; }
       <div class="split">
         <button class="chan fba" data-go="sales" data-ch="fba"><div class="eyebrow"><span class="ico fba"><svg aria-hidden="true"><use href="#i-fba"/></svg></span>Amazon FBA</div><div class="v num" id="ovFba">—</div><div class="sub num" id="ovFbaSub">—</div><div id="ovFbaSpk"></div></button>
         <button class="chan kdp" data-go="sales" data-ch="kdp"><div class="eyebrow"><span class="ico kdp"><svg aria-hidden="true"><use href="#i-kdp"/></svg></span>KDP royalties</div><div class="v num" id="ovKdp">—</div><div class="sub num" id="ovKdpSub">—</div><div id="ovKdpSpk"></div></button>
+        <button class="chan etsy" data-go="sales" data-ch="etsy"><div class="eyebrow"><span class="ico etsy"><svg aria-hidden="true"><use href="#i-etsy"/></svg></span>Etsy shop</div><div class="v num" id="ovEtsy">—</div><div class="sub num" id="ovEtsySub">—</div><div id="ovEtsySpk"></div></button>
       </div>
       <div class="split">
         <button class="chan adf" data-go="ads"><div class="eyebrow"><span class="ico ads"><svg aria-hidden="true"><use href="#i-ads"/></svg></span>FBA ads</div><div class="v num" id="ovAdF">—</div><div class="sub num" id="ovAdFSub">—</div><div class="roas num" id="ovAdFRoas"></div></button>
@@ -773,7 +782,7 @@ html { scroll-behavior: smooth; }
         <div class="panelhead">
           <h2 class="sec">Sales trend</h2>
           <div class="seg small" id="series" role="group" aria-label="Chart">
-            <button data-s="combined">Combined</button><button data-s="fba">FBA</button><button data-s="kdp">KDP</button><button data-s="ads">Ads</button>
+            <button data-s="combined">Combined</button><button data-s="fba">FBA</button><button data-s="kdp">KDP</button><button data-s="etsy">Etsy</button><button data-s="ads">Ads</button>
           </div>
         </div>
         <div class="chart" id="chart"></div>
@@ -788,7 +797,7 @@ html { scroll-behavior: smooth; }
 
   <!-- SALES -->
   <main id="v-sales" class="view" hidden>
-    <div style="margin-top:16px"><div class="seg small" id="chSwitch" role="group" aria-label="Channel"><button data-ch="fba">Amazon FBA</button><button data-ch="kdp">KDP</button></div></div>
+    <div style="margin-top:16px"><div class="seg small" id="chSwitch" role="group" aria-label="Channel"><button data-ch="fba">Amazon FBA</button><button data-ch="kdp">KDP</button><button data-ch="etsy">Etsy</button></div></div>
     <div class="chwrap">
       <div>
         <section class="chhead hero">
@@ -1046,10 +1055,10 @@ html { scroll-behavior: smooth; }
   const span = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY) + 1;
   const num = (r, k) => { const x = Number(r && r[k]); return Number.isFinite(x) ? x : 0; };
   const asDate = (d) => new Date(d + 'T00:00:00Z');
-  let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, fin = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
-  function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, ff: 0, fv: 0, fpr: 0, fr: 0, frn: 0, fp: 0, fn: 0, fsa: 0, fot: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0 }; }
+  let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, fin = {}, ety = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
+  function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, ff: 0, fv: 0, fpr: 0, fr: 0, frn: 0, fp: 0, fn: 0, fsa: 0, fot: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0, etsy: 0, eu: 0, eo: 0, ef: 0, ea: 0, er: 0, ep: 0, en: 0 }; }
   function index() {
-    days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; fin = {}; stock = null;
+    days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; fin = {}; ety = {}; stock = null;
     for (const r of data.daily || []) {
       if (!r || typeof r.date !== 'string') continue;
       if (r.source === 'social') { soc[r.date] = r; continue; }
@@ -1062,6 +1071,7 @@ html { scroll-behavior: smooth; }
       if (r.source === 'fba') { x.fba += num(r, 'sales'); x.fu += num(r, 'units'); x.fo += num(r, 'orders'); }
       else if (r.source === 'kdp') { x.kdp += num(r, 'royalties'); x.ku += num(r, 'units'); x.kp += num(r, 'pages'); if (r.books && typeof r.books === 'object') kbk[r.date] = r.books; }
       else if (r.source === 'fin') { fin[r.date] = r; x.ff += num(r, 'fees'); x.fv += num(r, 'feeVat'); x.fpr += num(r, 'promos'); x.fr += num(r, 'refunds'); x.frn += num(r, 'refundUnits'); x.fp += num(r, 'payouts'); x.fn += num(r, 'net'); x.fsa += num(r, 'sales'); x.fot += num(r, 'other'); }
+      else if (r.source === 'etsy') { ety[r.date] = r; x.etsy += num(r, 'sales'); x.eu += num(r, 'units'); x.eo += num(r, 'orders'); x.ef += num(r, 'fees') + num(r, 'feeVat') + num(r, 'postage') - num(r, 'other'); x.ea += num(r, 'ads'); x.er += num(r, 'refunds'); x.ep += num(r, 'payouts'); x.en += num(r, 'net'); }
       else if (r.source === 'ads-fba') { x.fs += num(r, 'spend'); x.fsl += num(r, 'sales'); x.fso += num(r, 'orders'); x.fc += num(r, 'clicks'); x.fi += num(r, 'impressions'); }
       else if (r.source === 'ads-kdp') { x.ks += num(r, 'spend'); x.ksl += num(r, 'sales'); x.kso += num(r, 'orders'); x.kc += num(r, 'clicks'); x.ki += num(r, 'impressions'); }
     }
@@ -1070,7 +1080,7 @@ html { scroll-behavior: smooth; }
   const list = (a, b) => { const out = []; for (let d = a; d <= b; d = shift(d, 1)) out.push(dayAt(d)); return out; };
   function sum(a, b) {
     const o = blank(''); for (const x of list(a, b)) for (const k in o) if (k !== 'date') o[k] += x[k];
-    o.total = o.fba + o.kdp; o.spend = o.fs + o.ks; o.adSales = o.fsl + o.ksl; o.n = span(a, b); return o;
+    o.total = o.fba + o.kdp + o.etsy; o.spend = o.fs + o.ks; o.adSales = o.fsl + o.ksl; o.n = span(a, b); return o;
   }
   function range() {
     const t = today();
@@ -1258,13 +1268,16 @@ html { scroll-behavior: smooth; }
     const wn = Math.max(14, n), ws = shift(b, -(wn - 1)), win = list(ws, b);
     $('ovFbaSpk').replaceChildren(spark(win.map((x) => x.fba), 'var(--fba)'));
     $('ovKdpSpk').replaceChildren(spark(win.map((x) => x.kdp), 'var(--kdp)'));
+    $('ovEtsySpk').replaceChildren(spark(win.map((x) => x.etsy), 'var(--etsy)'));
     count($('ovFba'), s.fba); $('ovFbaSub').textContent = intf.format(s.fu) + (s.fu === 1 ? ' unit' : ' units');
     count($('ovKdp'), s.kdp); $('ovKdpSub').textContent = intf.format(s.ku) + (s.ku === 1 ? ' book' : ' books');
-    const f = s.total > 0 ? s.fba / s.total : 0.5;
-    $('barF').style.flexGrow = s.total > 0 ? f : 1; $('barK').style.flexGrow = s.total > 0 ? 1 - f : 1;
-    $('barF').style.opacity = $('barK').style.opacity = s.total > 0 ? 1 : .35;
-    $('legF').innerHTML = ''; $('legF').append(Object.assign(h('b'), { textContent: 'FBA ' }), s.total > 0 ? pct.format(f) : '–');
-    $('legK').innerHTML = ''; $('legK').append(Object.assign(h('b'), { textContent: 'KDP ' }), s.total > 0 ? pct.format(1 - f) : '–');
+    count($('ovEtsy'), s.etsy); $('ovEtsySub').textContent = first.etsy ? intf.format(s.eo) + (s.eo === 1 ? ' order · ' : ' orders · ') + intf.format(s.eu) + (s.eu === 1 ? ' item' : ' items') : etsyWait();
+    const on = s.total > 0, sh = (v) => on ? v / s.total : 0;
+    $('barF').style.flexGrow = on ? sh(s.fba) : 1; $('barK').style.flexGrow = on ? sh(s.kdp) : 1; $('barE').style.flexGrow = on ? sh(s.etsy) : (first.etsy ? 1 : 0);
+    $('barF').style.opacity = $('barK').style.opacity = $('barE').style.opacity = on ? 1 : .35;
+    $('legF').innerHTML = ''; $('legF').append(Object.assign(h('b'), { textContent: 'FBA ' }), on ? pct.format(sh(s.fba)) : '–');
+    $('legK').innerHTML = ''; $('legK').append(Object.assign(h('b'), { textContent: 'KDP ' }), on ? pct.format(sh(s.kdp)) : '–');
+    $('legE').innerHTML = ''; $('legE').hidden = !first.etsy; $('legE').append(Object.assign(h('b'), { textContent: 'Etsy ' }), on ? pct.format(sh(s.etsy)) : '–');
     const adBlock = (pre, spend, chSales, adSales, what) => {
       count($(pre), spend);
       $(pre + 'Sub').textContent = 'ad sales ' + gbp.format(adSales);
@@ -1278,10 +1291,12 @@ html { scroll-behavior: smooth; }
         r.append(tx);
       } else r.textContent = 'No ad spend';
     };
-    const fc = fbaCost(a, b, s), prof = s.fba - fc.v - s.fs + s.kdp - s.ks;
+    const fc = fbaCost(a, b, s), ec = etsyCost(s), prof = s.fba - fc.v - s.fs + s.kdp - s.ks + s.etsy - ec.v - s.ea;
     count($('ovProfit'), prof); $('ovProfit').classList.toggle('neg', prof < 0);
     $('ovProfitSub').textContent = s.total > 0 ? pc1.format(prof / s.total) + ' of sales · ' + (fc.real ? 'real Amazon fees' : 'FBA costs at ' + pct.format(FBA_COST)) : 'No sales yet';
-    flow($('ovProfitBits'), s.total, [['FBA costs', fc.v, 'var(--fba)', true], ['Ads', s.spend, 'var(--ads)']], prof, { chips: true });
+    const ob = [['FBA costs', fc.v, 'var(--fba)', true]]; if (first.etsy) ob.push(['Etsy costs', ec.v, 'var(--etsy)', true]);
+    ob.push(['Ads', s.spend + s.ea, 'var(--ads)']);
+    flow($('ovProfitBits'), s.total, ob, prof, { chips: true });
     adBlock('ovAdF', s.fs, s.fba, s.fsl, 'FBA');
     adBlock('ovAdK', s.ks, s.kdp, s.ksl, 'KDP');
     document.querySelectorAll('#series button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.s === prefs.series)));
@@ -1300,14 +1315,14 @@ html { scroll-behavior: smooth; }
     const t = today();
     if (prefs.period === 'today') {
       const avg = sum(shift(t, -30), shift(t, -1)).total / 30;
-      cell('So far today', gbp.format(s.total), intf.format(s.fu + s.ku) + ' items sold');
+      cell('So far today', gbp.format(s.total), intf.format(s.fu + s.ku + s.eu) + ' items sold');
       cell('Typical day', gbp.format(avg), '30-day average');
     } else {
-      const bd = best(a, b, (x) => x.fba + x.kdp);
+      const bd = best(a, b, (x) => x.fba + x.kdp + x.etsy);
       cell('Best day', bd ? dShort.format(asDate(bd.d)) : '–', bd ? gbp.format(bd.v) : 'No sales yet');
       cell('Daily average', gbp.format(s.total / s.n), 'over ' + s.n + ' days');
     }
-    const top = s.fba >= s.kdp ? ['Amazon FBA', s.fba, 'var(--fba-ink)'] : ['KDP', s.kdp, 'var(--kdp-ink)'];
+    const top = [['Amazon FBA', s.fba, 'var(--fba-ink)'], ['KDP', s.kdp, 'var(--kdp-ink)'], ['Etsy', s.etsy, 'var(--etsy-ink)']].sort((x, y) => y[1] - x[1])[0];
     cell('Top channel', s.total > 0 ? top[0] : '–', s.total > 0 ? pct.format(top[1] / s.total) + ' of sales' : '', s.total > 0 ? top[2] : null);
     const roas = s.spend > 0 ? s.adSales / s.spend : null;
     cell('Ads return', roas == null ? '–' : gbp.format(roas), roas == null ? 'No ad spend' : 'back per £1 spent', 'var(--ads-ink)');
@@ -1319,7 +1334,7 @@ html { scroll-behavior: smooth; }
       const avg = sum(shift(t, -30), shift(t, -1)).total / 30;
       if (avg > 0) say(`Today is at ${pct.format(s.total / avg)} of a typical day so far.`, 'var(--total)');
     } else {
-      const bd = best(a, b, (x) => x.fba + x.kdp);
+      const bd = best(a, b, (x) => x.fba + x.kdp + x.etsy);
       if (bd && s.n > 1) say(`${dLong.format(asDate(bd.d))} ${dShort.format(asDate(bd.d)).split(' ').slice(1).join(' ')} was your strongest day, with ${gbp.format(bd.v)}.`, 'var(--total)');
     }
     const n = s.n, pa = shift(a, -n), pb = shift(a, -1);
@@ -1332,15 +1347,16 @@ html { scroll-behavior: smooth; }
 
   // ---------- chart ----------
   const SER = {
-    combined: { parts: [['fba', 'var(--fba)', 'FBA'], ['kdp', 'var(--kdp)', 'KDP']] },
+    combined: { parts: [['fba', 'var(--fba)', 'FBA'], ['kdp', 'var(--kdp)', 'KDP'], ['etsy', 'var(--etsy)', 'Etsy']] },
     fba: { parts: [['fba', 'var(--fba)', 'FBA sales']] },
     kdp: { parts: [['kdp', 'var(--kdp)', 'KDP royalties']] },
+    etsy: { parts: [['etsy', 'var(--etsy)', 'Etsy sales']] },
     ads: { parts: [['spend', 'var(--ads)', 'Ad spend']], line: ['adSales', 'var(--ads-ink)', 'Ad sales'] },
   };
   const charts = new WeakMap();
   function chart(el, a, b, key, H) {
     const n = Math.max(14, span(a, b)), end = b, start = shift(end, -(n - 1));
-    const rows = list(start, end).map((x) => ({ date: x.date, fba: x.fba, kdp: x.kdp, spend: x.fs + x.ks, adSales: x.fsl + x.ksl, inP: x.date >= a && x.date <= b }));
+    const rows = list(start, end).map((x) => ({ date: x.date, fba: x.fba, kdp: x.kdp, etsy: x.etsy, spend: x.fs + x.ks, adSales: x.fsl + x.ksl, inP: x.date >= a && x.date <= b }));
     const def = SER[key];
     const target = rows.map((r) => def.parts.map((p) => r[p[0]]));
     const line = def.line ? rows.map((r) => r[def.line[0]]) : null;
@@ -1427,16 +1443,16 @@ html { scroll-behavior: smooth; }
       const d = dayAt(st.rows[i].date), bwp = (box.width - 38) / st.rows.length;
       cur.style.left = (2 + i * bwp) + 'px'; cur.style.width = bwp + 'px'; cur.classList.add('on');
       tip.replaceChildren(h('div', 'd', dShort.format(asDate(d.date))));
-      const ins = st.rows.filter((x) => x.inP), val = st.key === 'ads' ? d.fs + d.ks : st.key === 'fba' ? d.fba : st.key === 'kdp' ? d.kdp : d.fba + d.kdp;
-      const avg = ins.length > 1 ? ins.reduce((x, r) => x + (st.key === 'ads' ? r.spend : st.key === 'fba' ? r.fba : st.key === 'kdp' ? r.kdp : r.fba + r.kdp), 0) / ins.length : 0;
+      const ins = st.rows.filter((x) => x.inP), val = st.key === 'ads' ? d.fs + d.ks : st.key === 'fba' ? d.fba : st.key === 'kdp' ? d.kdp : st.key === 'etsy' ? d.etsy : d.fba + d.kdp + d.etsy;
+      const avg = ins.length > 1 ? ins.reduce((x, r) => x + (st.key === 'ads' ? r.spend : st.key === 'fba' ? r.fba : st.key === 'kdp' ? r.kdp : st.key === 'etsy' ? r.etsy : r.fba + r.kdp + r.etsy), 0) / ins.length : 0;
       const row = (k, v, c) => { const r = h('div', 'r num'); r.style.setProperty('--c', c); r.append(h('span', null, k), h('span', null, v)); tip.append(r); };
       if (st.key === 'ads') {
         tip.append(h('div', 't num', gbp.format(d.fs + d.ks) + ' spent'));
         row('FBA ads', gbp.format(d.fs), 'var(--fba)'); row('Book ads', gbp.format(d.ks), 'var(--kdp)'); row('Ad sales', gbp.format(d.fsl + d.ksl), 'var(--ads)');
       } else {
-        tip.append(h('div', 't num', gbp.format(d.fba + d.kdp) + ' total'));
-        if (d.fba + d.kdp > 0) { const sh = h('div', 'sh'), f1 = h('i'), f2 = h('i'); f1.style.cssText = `flex:${d.fba};background:var(--fba)`; f2.style.cssText = `flex:${d.kdp};background:var(--kdp)`; sh.append(f1, f2); tip.append(sh); }
-        row('FBA', gbp.format(d.fba), 'var(--fba)'); row('KDP', gbp.format(d.kdp), 'var(--kdp)');
+        tip.append(h('div', 't num', gbp.format(d.fba + d.kdp + d.etsy) + ' total'));
+        if (d.fba + d.kdp + d.etsy > 0) { const sh = h('div', 'sh'), f1 = h('i'), f2 = h('i'), f3 = h('i'); f1.style.cssText = `flex:${d.fba};background:var(--fba)`; f2.style.cssText = `flex:${d.kdp};background:var(--kdp)`; f3.style.cssText = `flex:${d.etsy};background:var(--etsy)`; sh.append(f1, f2, f3); tip.append(sh); }
+        row('FBA', gbp.format(d.fba), 'var(--fba)'); row('KDP', gbp.format(d.kdp), 'var(--kdp)'); if (first.etsy) row('Etsy', gbp.format(d.etsy), 'var(--etsy)');
       }
       if (avg > 0 && st.rows[i].inP) { const c = (val - avg) / avg, vs = h('div', 'vs num'), bb = h('b', c < 0 ? 'dn' : null, (c >= 0 ? '+' : '−') + pct.format(Math.abs(c)));
         vs.append(bb, ' vs this period\u2019s daily average'); tip.append(vs); }
@@ -1449,50 +1465,62 @@ html { scroll-behavior: smooth; }
   }
 
   // ---------- sales (FBA / KDP) ----------
+  // One config per sales channel: v = day/period value, u = units, o = orders, sp = ad spend.
+  const CH = {
+    fba: { name: 'Amazon FBA', short: 'FBA', col: 'var(--fba)', ink: 'var(--fba-ink)', v: (d) => d.fba, u: (d) => d.fu, o: (d) => d.fo, sp: (d) => d.fs, sl: (d) => d.fsl,
+      uName: 'units', spName: 'FBA ad spend', perName: 'avg per unit',
+      sub: (x) => `${intf.format(x.fu)} units · ${intf.format(x.fo)} orders`, hi: [['Units sold', (x) => intf.format(x.fu)], ['Orders', (x) => intf.format(x.fo)]],
+      head: ['Day', 'Sales', 'Units', 'Orders', 'Ad spend'], cells: (d) => [gbp.format(d.fba), intf.format(d.fu), intf.format(d.fo), gbp.format(d.fs)] },
+    kdp: { name: 'KDP royalties', short: 'KDP', col: 'var(--kdp)', ink: 'var(--kdp-ink)', v: (d) => d.kdp, u: (d) => d.ku, sp: (d) => d.ks, sl: (d) => d.ksl,
+      spName: 'Book ad spend', perName: 'avg per book',
+      sub: (x) => `${intf.format(x.ku)} books sold · ${intf.format(x.kp)} KENP pages`, hi: [['Books sold', (x) => intf.format(x.ku)], ['KENP pages', (x) => intf.format(x.kp)]],
+      head: ['Day', 'Royalties', 'Books', 'KENP pages', 'Ad spend'], cells: (d) => [gbp.format(d.kdp), intf.format(d.ku), intf.format(d.kp), gbp.format(d.ks)] },
+    etsy: { name: 'Etsy shop', short: 'Etsy', col: 'var(--etsy)', ink: 'var(--etsy-ink)', v: (d) => d.etsy, u: (d) => d.eu, o: (d) => d.eo, sp: (d) => d.ea, sl: null,
+      spName: 'Etsy Ads', perName: 'avg per order', per: (d) => d.eo,
+      sub: (x) => `${intf.format(x.eu)} items · ${intf.format(x.eo)} orders`, hi: [['Items sold', (x) => intf.format(x.eu)], ['Orders', (x) => intf.format(x.eo)]],
+      head: ['Day', 'Sales', 'Items', 'Orders', 'Etsy Ads'], cells: (d) => [gbp.format(d.etsy), intf.format(d.eu), intf.format(d.eo), gbp.format(d.ea)] },
+  };
   function sales(a, b, s, lab) {
-    const ch = prefs.channel === 'kdp' ? 'kdp' : 'fba';
+    const ch = CH[prefs.channel] ? prefs.channel : 'fba', c = CH[ch];
     document.querySelectorAll('#chSwitch button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ch === ch)));
-    const isF = ch === 'fba';
-    const eb = $('chEyebrow'); eb.textContent = (isF ? 'Amazon FBA' : 'KDP royalties') + ' · ' + lab; eb.style.color = isF ? 'var(--fba-ink)' : 'var(--kdp-ink)';
-    count($('chBig'), isF ? s.fba : s.kdp, { pence: true });
-    $('chSub').textContent = isF ? `${intf.format(s.fu)} units · ${intf.format(s.fo)} orders` : `${intf.format(s.ku)} books sold · ${intf.format(s.kp)} KENP pages`;
+    const eb = $('chEyebrow'); eb.textContent = c.name + ' · ' + lab; eb.style.color = c.ink;
+    const cv = c.v(s);
+    count($('chBig'), cv, { pence: true });
+    $('chSub').textContent = ch === 'etsy' && !first.etsy ? etsyWait() : c.sub(s);
     chart($('chChart'), a, b, ch, 150);
-    const cv = isF ? s.fba : s.kdp, col = isF ? 'var(--fba)' : 'var(--kdp)';
-    $('chRing').replaceChildren(s.total > 0 ? ring(cv / s.total, col, { size: 92, sw: 8, label: pct.format(cv / s.total), cap: 'of sales', title: (isF ? 'FBA' : 'KDP') + ' is ' + pct.format(cv / s.total) + ' of all sales' }) : '');
+    $('chRing').replaceChildren(s.total > 0 ? ring(cv / s.total, c.col, { size: 92, sw: 8, label: pct.format(cv / s.total), cap: 'of sales', title: c.short + ' is ' + pct.format(cv / s.total) + ' of all sales' }) : '');
     const pa = shift(a, -s.n), pb = shift(a, -1);
-    if (prefs.period !== 'today' && comparable(pa, [ch])) { const p = sum(pa, pb); compare($('chCmp'), [['This period', cv, col], ['Previous', isF ? p.fba : p.kdp, 'rgba(255,255,255,.38)']]); }
+    if (prefs.period !== 'today' && comparable(pa, [ch])) { const p = sum(pa, pb); compare($('chCmp'), [['This period', cv, c.col], ['Previous', c.v(p), 'rgba(255,255,255,.38)']]); }
     else $('chCmp').replaceChildren();
     const hi = $('chHi'); hi.replaceChildren();
     const cell = (k, v) => { const d = h('div'); d.append(h('div', 'eyebrow', k), h('div', 'v num', v)); hi.append(d); };
     const bd = best(a, b, ch);
     cell('Best day', bd ? dShort.format(asDate(bd.d)) + ' · ' + gbp0.format(bd.v) : '–');
-    cell('Daily average', gbp.format((isF ? s.fba : s.kdp) / s.n));
-    cell(isF ? 'Units sold' : 'Books sold', intf.format(isF ? s.fu : s.ku));
-    cell(isF ? 'Orders' : 'KENP pages', intf.format(isF ? s.fo : s.kp));
+    cell('Daily average', gbp.format(cv / s.n));
+    for (const [k, f] of c.hi) cell(k, f(s));
     const rows = list(a, b).reverse();
     const daysEl = $('chDays'); daysEl.replaceChildren();
-    const dmax = Math.max(1e-9, ...rows.map((d) => isF ? d.fba : d.kdp));
+    const dmax = Math.max(1e-9, ...rows.map(c.v));
     rows.forEach((d, i) => {
-      const v = isF ? d.fba : d.kdp;
+      const v = c.v(d);
       const det = h('details', 'day' + (v > 0 ? '' : ' zero')); det.style.animationDelay = Math.min(i, 12) * 18 + 'ms';
-      const sm = h('summary'); sm.style.setProperty('--w', (v / dmax * 100).toFixed(1) + '%'); sm.style.setProperty('--c', col); sm.append(h('span', 'dd', dShort.format(asDate(d.date))), h('span', 'dv num', gbp.format(v)),
-        h('span', 'ds num', isF ? `${intf.format(d.fu)} units · ${intf.format(d.fo)} orders` : `${intf.format(d.ku)} books · ${intf.format(d.kp)} pages`));
+      const sm = h('summary'); sm.style.setProperty('--w', (v / dmax * 100).toFixed(1) + '%'); sm.style.setProperty('--c', c.col); sm.append(h('span', 'dd', dShort.format(asDate(d.date))), h('span', 'dv num', gbp.format(v)),
+        h('span', 'ds num', ch === 'kdp' ? `${intf.format(d.ku)} books · ${intf.format(d.kp)} pages` : c.sub(d)));
       const more = h('div', 'more num');
       const kv = (k, val) => { const x = h('div', null, k); x.prepend(Object.assign(h('b'), { textContent: val })); more.append(x); };
-      const tot = d.fba + d.kdp;
+      const tot = d.fba + d.kdp + d.etsy;
       kv('share of the day', tot > 0 ? pct.format(v / tot) : '–');
-      const sp = isF ? d.fs : d.ks, sl = isF ? d.fsl : d.ksl;
-      kv(isF ? 'FBA ad spend' : 'Book ad spend', gbp.format(sp));
-      kv('ad sales', gbp.format(sl));
-      kv(isF ? 'avg per unit' : 'avg per book', (isF ? d.fu : d.ku) > 0 ? gbp.format(v / (isF ? d.fu : d.ku)) : '–');
+      kv(c.spName, gbp.format(c.sp(d)));
+      if (c.sl) kv('ad sales', gbp.format(c.sl(d)));
+      else { kv('Etsy fees', gbp.format(d.ef)); if (d.er) kv('refunds', gbp.format(d.er)); }
+      const per = (c.per || c.u)(d);
+      kv(c.perName, per > 0 ? gbp.format(v / per) : '–');
       det.append(sm, more); daysEl.append(det);
     });
     const tb = $('chTable');
-    tb.tHead.replaceChildren(trow('th', isF ? ['Day', 'Sales', 'Units', 'Orders', 'Ad spend'] : ['Day', 'Royalties', 'Books', 'KENP pages', 'Ad spend']));
-    tb.tBodies[0].replaceChildren(...rows.map((d) => { const tr = trow('td', isF
-      ? [dShort.format(asDate(d.date)), gbp.format(d.fba), intf.format(d.fu), intf.format(d.fo), gbp.format(d.fs)]
-      : [dShort.format(asDate(d.date)), gbp.format(d.kdp), intf.format(d.ku), intf.format(d.kp), gbp.format(d.ks)]);
-      const c1 = tr.children[1]; c1.className = 'barc'; c1.style.setProperty('--w', ((isF ? d.fba : d.kdp) / dmax * 100).toFixed(1) + '%'); c1.style.setProperty('--c', col); return tr; }));
+    tb.tHead.replaceChildren(trow('th', c.head));
+    tb.tBodies[0].replaceChildren(...rows.map((d) => { const tr = trow('td', [dShort.format(asDate(d.date)), ...c.cells(d)]);
+      const c1 = tr.children[1]; c1.className = 'barc'; c1.style.setProperty('--w', (c.v(d) / dmax * 100).toFixed(1) + '%'); c1.style.setProperty('--c', c.col); return tr; }));
   }
   function trow(tag, cells) { const tr = h('tr'); for (const c of cells) tr.append(h(tag, null, c)); return tr; }
 
@@ -1578,31 +1606,44 @@ html { scroll-behavior: smooth; }
       pnote: p.note + '; all at your real rates over ' + intf.format(span(w0, b)) + ' days, applied to this period\u2019s sales' };
   }
   const pc1 = new Intl.NumberFormat('en-GB', { style: 'percent', maximumFractionDigits: 1 });
+  // Etsy charges its fees at the time of sale, so posted fees line up with order days.
+  // Product cost for Etsy items: status "costs" etsyPct if set, else the same % used for Amazon items without a unit cost.
+  function etsyCost(s) {
+    const c = costSet(), ep = Number(c.etsyPct) > 0 ? Number(c.etsyPct) : Number(c.pct) > 0 ? Number(c.pct) : 0, prod = s.etsy * ep;
+    const parts = [['Etsy fees', s.ef]]; if (s.er) parts.push(['Refunds', s.er]); parts.push(['Product cost', prod]);
+    return { v: s.ef + s.er + prod, parts, pct: ep };
+  }
+  function etsyWait() {
+    const r = (data.status || []).find((x) => x && x.id === 'etsy');
+    return r && r.state === 'error' ? 'Etsy needs attention' : 'Connecting to Etsy…';
+  }
   function kpi(a, b, s, lab) {
     const fc = fbaCost(a, b, s), fCost = fc.v;
-    const fProfit = s.fba - fCost - s.fs, kProfit = s.kdp - s.ks, tot = fProfit + kProfit, inc = s.fba + s.kdp;
+    const ec = etsyCost(s), eProfit = s.etsy - ec.v - s.ea;
+    const fProfit = s.fba - fCost - s.fs, kProfit = s.kdp - s.ks, tot = fProfit + kProfit + eProfit, inc = s.fba + s.kdp + s.etsy;
     const big = $('kpBig'); count(big, tot, { pence: true }); big.style.color = tot < 0 ? 'var(--warn)' : '';
     const sub = $('kpSub'); sub.replaceChildren();
-    sub.append(lab + ' · ', Object.assign(h('b'), { textContent: inc > 0 ? pc1.format(tot / inc) : '–' }), ' of ' + gbp.format(inc) + ' FBA sales + KDP royalties');
+    sub.append(lab + ' · ', Object.assign(h('b'), { textContent: inc > 0 ? pc1.format(tot / inc) : '–' }), ' of ' + gbp.format(inc) + (first.etsy ? ' FBA sales + KDP royalties + Etsy sales' : ' FBA sales + KDP royalties'));
     $('kpProfitMeta').textContent = lab; $('kpMktMeta').textContent = lab;
     const mg = inc > 0 ? tot / inc : null;
     $('kpRing').replaceChildren(mg == null ? '' : ring(mg, mg < 0 ? '#ffadb8' : 'var(--total)', { size: 104, sw: 9, label: pc1.format(mg), cap: 'margin', title: 'Profit is ' + pc1.format(mg) + ' of sales and royalties' }));
     const fl = $('kpFlow'); fl.replaceChildren();
     if (inc > 0 || s.spend > 0) {
       const top = h('div', 'flow-in'), cap = h('div', 'flow-cap num'); cap.append(h('span', null, 'Money in'), Object.assign(h('b'), { textContent: gbp.format(inc) }));
-      const ib = h('div'); flow(ib, inc, [['FBA sales', s.fba, 'var(--fba)'], ['KDP royalties', s.kdp, 'var(--kdp)']], 0, { thin: true });
+      const ib = h('div'); flow(ib, inc, [['FBA sales', s.fba, 'var(--fba)'], ['KDP royalties', s.kdp, 'var(--kdp)'], ...(first.etsy ? [['Etsy sales', s.etsy, 'var(--etsy)']] : [])], 0, { thin: true });
       top.append(cap, ib); fl.append(top);
       const cap2 = h('div', 'flow-cap num'); cap2.append(h('span', null, 'Where it went'), Object.assign(h('b'), { textContent: tot >= 0 ? gbp.format(tot) + ' kept' : gbp.format(-tot) + ' loss' }));
-      const ob = h('div'); flow(ob, inc, [['FBA costs · ' + fc.note, fCost, 'var(--fba)', true], ['FBA ads', s.fs, 'var(--ads)'], ['KDP ads', s.ks, 'color-mix(in srgb, var(--ads) 55%, var(--kdp))']], tot);
+      const ob = h('div'); flow(ob, inc, [['FBA costs · ' + fc.note, fCost, 'var(--fba)', true], ['FBA ads', s.fs, 'var(--ads)'], ['KDP ads', s.ks, 'color-mix(in srgb, var(--ads) 55%, var(--kdp))'], ...(first.etsy ? [['Etsy costs', ec.v, 'var(--etsy)', true], ['Etsy Ads', s.ea, 'color-mix(in srgb, var(--ads) 55%, var(--etsy))']] : [])], tot);
       fl.append(cap2, ob);
     } else fl.append(h('div', 'empty', 'No sales or ad spend in this period.'));
     $('kpAssume').textContent = (fc.real
       ? `FBA costs use your real Amazon fees (selling, FBA fulfilment, storage and subscription, with the VAT on them), coupons you funded, refunds and product cost (${fc.pnote}). Amazon charges fees when an order ships, often a day or two after it's placed, so a single day's charges belong to other days' orders.`
       : `FBA costs are estimated at ${pct.format(FBA_COST)} of FBA sales (Amazon fees, FBA fulfilment and product cost) because real Amazon fees don't go back this far.`)
-      + ` FBA sales are ordered sales. KDP royalties already have printing and Amazon's share taken off.`;
+      + ` FBA sales are ordered sales. KDP royalties already have printing and Amazon's share taken off.`
+      + (first.etsy ? ` Etsy sales are what buyers paid for items and postage, after discounts and before tax. Etsy costs are its real fees (transaction, payment processing, listing, offsite ads, and VAT on fees), postage labels bought on Etsy, refunds and product cost at ${pct.format(ec.pct)} of sales.` : '');
     const ch = $('kpChannels'); ch.replaceChildren();
     const card = (cls, name, val, subTxt, rows, neg, fl) => {
-      const d = h('div', 'kc ' + cls), e = h('div', 'eyebrow', name); e.prepend(icon(cls === 'fba' ? 'fba' : 'kdp', cls));
+      const d = h('div', 'kc ' + cls), e = h('div', 'eyebrow', name); e.prepend(icon(cls, cls));
       d.append(e, h('div', 'v num' + (neg ? ' neg' : ''), val), h('div', 'sub num', subTxt));
       if (fl) { const fb = h('div'); flow(fb, fl[0], fl[1], fl[2], { thin: true }); d.append(fb); }
       if (rows) { const dl = h('dl', 'num'); for (const [k, v] of rows) dl.append(h('dt', null, k), h('dd', null, v)); d.append(dl); }
@@ -1614,6 +1655,10 @@ html { scroll-behavior: smooth; }
     card('kdp', 'KDP', gbp.format(kProfit), `royalties after ads · ${s.kdp > 0 ? pc1.format(kProfit / s.kdp) : '–'}`, [
       ['Royalties', gbp.format(s.kdp)], ['Books sold', intf.format(s.ku)], ['Pages read', intf.format(s.kp)], ['Ad spend', '−' + gbp.format(s.ks)]], kProfit < 0,
       [s.kdp, [['Ads', s.ks, 'var(--ads)']], kProfit]);
+    if (first.etsy) card('etsy', 'Etsy shop', gbp.format(eProfit), `profit after ads · ${s.etsy > 0 ? pc1.format(eProfit / s.etsy) : '–'}`, [
+      ['Sales', gbp.format(s.etsy)], ['Orders · items', intf.format(s.eo) + ' · ' + intf.format(s.eu)], ...ec.parts.map(([k, v]) => [k, '−' + gbp.format(v)]), ['Etsy Ads', '−' + gbp.format(s.ea)],
+      ['Paid to your bank', gbp.format(s.ep)]], eProfit < 0,
+      [s.etsy, [['Fees, refunds, cost', ec.v, 'var(--etsy)', true], ['Etsy Ads', s.ea, 'var(--ads)']], eProfit]);
     const tile = (el, k, v, sTxt, neg, rg) => { const d = h('div'); d.append(h('div', 'eyebrow', k), h('div', 'v num' + (neg ? ' neg' : ''), v)); if (sTxt) d.append(h('div', 's', sTxt));
       if (rg && Number.isFinite(rg[0])) { d.classList.add('hasring'); d.append(ring(rg[0], rg[1], { size: 44, sw: 5, tick: rg[2], title: rg[3] })); } el.append(d); return d; };
     const r2 = (x, y) => (y > 0 ? (x / y).toFixed(2) : '–'), pr = (x, y) => (y > 0 ? pc1.format(x / y) : '–');
@@ -1872,7 +1917,7 @@ html { scroll-behavior: smooth; }
     const m = monthOf(); const all = get(MONTHLY) || {}, v = all[m] || {};
     if (!$('mForm').dataset.filled) { fillForm(); $('mForm').dataset.filled = '1'; }
     const a = m + '-01', last = shift(shift(m + '-28', 4).slice(0, 7) + '-01', -1), b = last > today() ? today() : last;
-    const s = sum(a, b), fcm = fbaCost(a, b, s), prof = s.fba - fcm.v - s.fs + s.kdp - s.ks;
+    const s = sum(a, b), fcm = fbaCost(a, b, s), prof = s.fba - fcm.v - s.fs + s.kdp - s.ks + s.etsy - etsyCost(s).v - s.ea;
     const mn = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(asDate(a));
     const el = $('kpMonth'); el.replaceChildren();
     const tile = (k, val, sTxt, neg) => { const d = h('div'); d.append(h('div', 'eyebrow', k), h('div', 'v num' + (neg ? ' neg' : ''), val)); if (sTxt) d.append(h('div', 's', sTxt)); el.append(d); };
@@ -1912,12 +1957,13 @@ html { scroll-behavior: smooth; }
       'ads-kdp': ['14-day attribution', 'If someone clicks a book ad and buys within 14 days, Amazon can still count that sale as coming from the ad.'],
       stock: ['Daily snapshot', 'Stock is what Amazon can ship right now; +N is on its way in. Sales are the last 30 and 7 full days, from the Sales and Traffic report.'],
       search: ['2–3 days behind', 'Google Search Console publishes search clicks and impressions a few days late, and counts every searcher, cookies or not.'],
+      etsy: ['35-day recheck', 'Every refresh looks back 35 days of Etsy orders, fees, refunds and payouts. Sales are by order date; fees and payouts by the day Etsy charged or paid them.'],
       fin: ['35-day recheck', 'Every refresh looks back 35 days of Amazon payments: fees, refunds and payouts, by the day Amazon posted them.'],
       attr: ['14-day window', 'Amazon counts a purchase for up to 14 days after someone clicks a tagged mazomoon.com link, so recent days can still go up.'],
       web: ['Cookie consent', 'Google Analytics only counts visitors who accept the cookie banner, so real visits are higher than shown.'],
       social: ['A day behind', 'Metricool updates Instagram, Facebook and Pinterest once a day, so the newest figures are usually from yesterday.'],
     };
-    for (const [id, name] of [['fba', 'Amazon FBA sales'], ['kdp', 'KDP royalties'], ['ads-fba', 'FBA ads'], ['ads-kdp', 'Book ads'], ['social', 'Social (Metricool)'], ['web', 'mazomoon.com (Google Analytics)'], ['search', 'Google Search Console'], ['attr', 'Amazon Attribution'], ['fin', 'Amazon fees, refunds and payouts'], ['stock', 'FBA stock and bestsellers']]) {
+    for (const [id, name] of [['fba', 'Amazon FBA sales'], ['kdp', 'KDP royalties'], ['etsy', 'Etsy shop (orders, fees, payouts)'], ['ads-fba', 'FBA ads'], ['ads-kdp', 'Book ads'], ['social', 'Social (Metricool)'], ['web', 'mazomoon.com (Google Analytics)'], ['search', 'Google Search Console'], ['attr', 'Amazon Attribution'], ['fin', 'Amazon fees, refunds and payouts'], ['stock', 'FBA stock and bestsellers']]) {
       const r = rows.find((x) => x && x.id === id) || {};
       const d = h('div', 'conn');
       const dot = h('span', 'dot' + (r.state === 'ok' ? '' : r.state === 'error' ? ' stale' : ' wait'));
@@ -1988,9 +2034,9 @@ html { scroll-behavior: smooth; }
     if (m.ku >= 100) mark('books100-' + month, '100 books sold this month');
     const dates = Object.keys(days).sort();
     for (const d of [shift(t, -1), t]) {
-      const v = dayAt(d).fba + dayAt(d).kdp; if (v <= 0) continue;
+      const v = dayAt(d).fba + dayAt(d).kdp + dayAt(d).etsy; if (v <= 0) continue;
       const prior = dates.filter((x) => x < d);
-      if (prior.length >= 28 && prior.every((x) => dayAt(x).fba + dayAt(x).kdp < v)) mark('record-' + d, 'New record day: ' + gbp.format(v));
+      if (prior.length >= 28 && prior.every((x) => dayAt(x).fba + dayAt(x).kdp + dayAt(x).etsy < v)) mark('record-' + d, 'New record day: ' + gbp.format(v));
     }
     if (!hits.length) return;
     put(SEEN, seen);
