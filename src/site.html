@@ -87,6 +87,12 @@ nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;flex-wrap:w
 nav.main a{font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text-muted);padding-block:6px;border-bottom:1px solid transparent}
 nav.main a:hover{color:var(--text)}
 nav.main a[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent)}
+nav.main .ext a::after{content:"\2197";display:inline-block;margin-left:4px;font-size:10px;letter-spacing:0;color:var(--accent)}
+nav.main .ext a{color:var(--text)}
+nav.main ul{row-gap:4px}
+nav.main .brk{flex-basis:100%;height:0}
+nav.main .ext-first::before{content:"Shop on";font:500 11px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);opacity:.8;margin-right:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .menu-btn{display:none;font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--border-strong);color:var(--text);border-radius:var(--r-sm);padding:10px 14px;cursor:pointer}
 @media (max-width:1100px){
   .bar{flex-direction:row;justify-content:space-between;align-items:center;padding-block:18px}
@@ -98,6 +104,9 @@ nav.main a[aria-current="page"]{color:var(--text);border-bottom-color:var(--acce
   nav.main ul{flex-direction:column;gap:0;padding-bottom:8px}
   nav.main li a{display:block;padding:14px 0;border-bottom:1px solid var(--hairline)}
   nav.main a[aria-current="page"]{border-bottom-color:var(--hairline);color:var(--text-accent)}
+  nav.main .brk{display:none}
+  nav.main .ext-first{margin-top:14px}
+  nav.main .ext-first::before{display:block;margin:0;padding-bottom:4px}
 }
 
 /* buttons */
@@ -565,6 +574,10 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
         <li><a href="/reading/" data-nav="reading">The Reading Corner</a></li>
         <li><a href="/little-things/" data-nav="little-things">Little Things I Love</a></li>
         <li><a href="/our-story/" data-nav="our-story">Our Story</a></li>
+        <li class="brk" aria-hidden="true"></li>
+        <li class="ext ext-first"><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" title="Stationery and branded products" data-where="header">Amazon Store<span class="sr-only"> (Stationery and branded products, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener" title="Books, journals and colouring books" data-where="header">Author Store<span class="sr-only"> (Books, journals and colouring books, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" title="Digital downloads, printable escape rooms, treasure hunts and scavenger hunts" data-where="header">Etsy<span class="sr-only"> (Digital downloads, printable escape rooms, treasure hunts and scavenger hunts, opens in a new tab)</span></a></li>
       </ul>
     </nav>
   </div>
