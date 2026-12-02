@@ -1077,6 +1077,11 @@ const setSeason = s => { season = window.__mmSeason = s; ['spring','summer','aut
   if (layout) { const day = seasonal(SCENE[layout].day); $('#imgD').src = day; document.querySelector('.blur.d').style.backgroundImage = `url(${day})`; } };
 setSeason(season);
 
+/* my three shops: shown in the top bar, the menu and the Shop list; all open in a new tab */
+const SHOPS = [[MM.store, 'Amazon Store', 'Stationery and branded products'],
+  [MM.authorStore, 'Author Store', 'Books, journals and colouring books'],
+  [MM.etsy, 'Etsy', 'Digital downloads, printable escape rooms, treasure hunts and scavenger hunts']];
+$('#extShops').innerHTML = SHOPS.map(([href, t, d]) => `<a class="xl" href="${href}" target="_blank" rel="noopener" title="${esc(d)}" data-where="header">${esc(t)}<span class="sr"> (${esc(d)}, opens in a new tab)</span></a>`).join('');
 /* ---------- menu ---------- */
 function openMenu(){
   // shopping first, reading second, the desk's little activities third; settings sit apart from the links
@@ -1088,6 +1093,8 @@ function openMenu(){
       <button class="mx" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button></div>
     <nav class="mgrp mshop" aria-label="Shop Mazo Moon"><h3 class="eyebrow">Shop Mazo Moon</h3><ul>
       ${[['/shop/','Shop All'], ['/stickers/','Stickers'], ['/pens/','Pens & Highlighters'], ['/journals/','Journals'], ['/colouring/','Colouring Books'], ['/create/','Create Your Own'], ['/printables/','Printables']].map(link).join('')}</ul></nav>
+    <nav class="mgrp mshop mext" aria-label="My shops on Amazon and Etsy"><h3 class="eyebrow">Shop on Amazon &amp; Etsy</h3><ul>
+      ${SHOPS.map(([href, t, d]) => `<li><a href="${href}" target="_blank" rel="noopener" data-where="menu">${esc(t)}<small>${esc(d)}</small></a></li>`).join('')}</ul></nav>
     <nav class="mgrp mread" aria-label="Read and discover"><h3 class="eyebrow">Read &amp; Discover</h3><ul>
       ${link(['/reading/','The Reading Corner'])}<li><button type="button" class="row-btn" data-k="mug">What’s on Becky’s Desk</button></li></ul></nav>
     <section class="mgrp mplay" aria-label="Take a little break"><h3 class="eyebrow">Take a Little Break</h3><ul>
@@ -1126,7 +1133,7 @@ const goShop = () => shopTo('all');
 /* the Shop button opens a short menu of product categories */
 const sm = $('#shopMenu'); let smFrom = null;
 sm.innerHTML = MM.categories.map(c => `<button type="button" role="menuitem" data-c="${c.id}">${esc(catName(c))}</button>`).join('') +
-  `<a role="menuitem" href="${MM.store}" target="_blank" rel="noopener">My Amazon storefront<small>opens Amazon in a new tab</small></a>`;
+  SHOPS.map(([href, t, d], i) => `<a role="menuitem"${i ? ' class="more"' : ''} href="${href}" target="_blank" rel="noopener" data-where="shop menu">${esc(t)}<small>${esc(d)}</small></a>`).join('');
 function openShopMenu(btn){
   smFrom = btn; sm.hidden = false; btn.setAttribute('aria-expanded','true');
   const r = btn.getBoundingClientRect(), up = r.top > innerHeight / 2;

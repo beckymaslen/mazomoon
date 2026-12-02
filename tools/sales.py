@@ -81,6 +81,10 @@ HEADER = '''<a class="skip" href="#main">Skip to the page</a>
         <li><a href="/reading/">The Reading Corner</a></li>
         <li><a href="/little-things/">Little Things I Love</a></li>
         <li><a href="/our-story/">Our Story</a></li>
+        <li class="brk" aria-hidden="true"></li>
+        <li class="ext ext-first"><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" title="Stationery and branded products" data-where="header">Amazon Store<span class="sr-only"> (Stationery and branded products, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener" title="Books, journals and colouring books" data-where="header">Author Store<span class="sr-only"> (Books, journals and colouring books, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" title="Digital downloads, printable escape rooms, treasure hunts and scavenger hunts" data-where="header">Etsy<span class="sr-only"> (Digital downloads, printable escape rooms, treasure hunts and scavenger hunts, opens in a new tab)</span></a></li>
       </ul>
     </nav>
   </div>

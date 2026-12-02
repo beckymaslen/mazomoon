@@ -440,6 +440,15 @@ html.mlock,html.mlock body{overflow:hidden}
 .shopmenu [role=menuitem]{display:block;text-align:left;border:0;background:none;padding:11px 14px;border-radius:9px;font:500 15px/1.2 var(--sans);color:inherit;cursor:pointer;text-decoration:none}
 .shopmenu [role=menuitem]:hover,.shopmenu [role=menuitem]:focus-visible{background:#efe8df;outline:none}
 .shopmenu a{border-top:1px solid #e6ddd2 !important;margin-top:4px;border-radius:0 0 9px 9px}
+.shopmenu a.more{border-top:0 !important;margin-top:0;border-radius:9px}
+/* my shops in the top bar (wide screens; phones find them in the menu and the Shop list) */
+.xls{display:flex;gap:18px;margin-right:10px}
+.xl{font:500 13px/1 var(--sans);letter-spacing:.06em;text-decoration:none;opacity:.92;padding:8px 0;border-bottom:1px solid transparent}
+.xl::after{content:"\2197";margin-left:4px;font-size:11px;opacity:.75}
+.xl:hover{opacity:1;border-bottom-color:currentColor}
+@media (max-width:860px){.xls{display:none}}
+.menu .mext li > a{flex-wrap:wrap;row-gap:2px}
+.menu .mext li > a small{order:3;flex-basis:100%;font:400 13.5px/1.35 var(--sans);opacity:.75}
 .shopmenu small{display:block;font-size:12px;font-weight:400;color:var(--ink-soft,#6b6461);margin-top:3px}
 /* 3D books */
 .b3col{display:grid;justify-items:center;gap:14px}
@@ -734,6 +743,7 @@ dialog.sheet.night-sheet{background:#1b1834;color:#f1e8dc;width:min(820px,calc(1
 <header class="bar">
   <span class="wm" role="img" aria-label="Mazo Moon"></span>
   <nav aria-label="Main">
+    <span class="xls" id="extShops"></span>
     <button class="nb solid" type="button" id="navShop">Shop</button>
     <button class="nb" type="button" id="navMenu" aria-haspopup="dialog">Menu</button>
   </nav>

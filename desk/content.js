@@ -5,6 +5,8 @@ window.MM = {
  "amazon": "https://www.amazon.co.uk/dp/",
  "store": "https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&ref_=aa_maas&tag=maas",
  "maas": "maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&ref_=aa_maas&tag=maas",
+ "authorStore": "https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J",
+ "etsy": "https://www.etsy.com/shop/MazoMoon",
  "email": "hello@mazomoon.com",
  "instagram": "https://www.instagram.com/mazomoon/",
  "pinterest": "https://uk.pinterest.com/mazomoon/",
