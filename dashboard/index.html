@@ -697,7 +697,7 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 /* ================= Moon note: the day's headline + what to look at next ================= */
-.moonnote { position: relative; overflow: hidden; margin-top: 14px; padding: 24px 22px 20px; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow);
+.moonnote { position: relative; overflow: hidden; margin-top: 14px; padding: 20px 20px 18px; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow);
   background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--ads) 18%, transparent), transparent 70%), var(--raise); }
 .moonnote > * { position: relative; z-index: 1; }
 .moonnote .mn-art { position: absolute; z-index: 0; right: -8px; top: -6px; width: 150px; height: 120px; pointer-events: none; }
@@ -705,22 +705,22 @@ html { scroll-behavior: smooth; }
 .mn-art .orb { fill: none; stroke: color-mix(in srgb, var(--ads-ink) 30%, transparent); stroke-width: 1; stroke-dasharray: 2 6; }
 .mn-eye { display: flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ads-ink); font-weight: 700; }
 .mn-eye svg { width: 14px; height: 14px; flex: none; }
-.mn-head { margin: 12px 0 0; font: 800 clamp(36px, 10vw, 56px)/1.02 var(--sans); letter-spacing: -.04em; color: var(--ink); max-width: 13ch; text-wrap: balance; }
-.mn-line { display: block; width: min(210px, 62%); height: 18px; margin: 8px 0 14px -4px; overflow: visible; }
+.mn-head { margin: 12px 0 0; font: 800 clamp(30px, 8.2vw, 46px)/1.04 var(--sans); letter-spacing: -.04em; color: var(--ink); max-width: 13ch; text-wrap: balance; }
+.mn-line { display: block; width: min(180px, 55%); height: 16px; margin: 6px 0 12px -4px; overflow: visible; }
 .mn-line path { fill: none; stroke: var(--ads); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 0; }
 .mn-line .st { fill: var(--ads); stroke: none; }
 .moonnote.draw .mn-line path:not(.st) { animation: mnDraw .9s var(--ease) both; }
 @keyframes mnDraw { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
-.mn-body { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 64ch; }
+.mn-body { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 64ch; }
 .mn-body b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
 .mn-next { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
 .mn-next h3 { margin: 0 0 8px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .mn-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.mn-next li { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.mn-next li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); }
 .mn-next li::before { content: "\2726"; flex: none; color: var(--c, var(--ads-ink)); font-size: 12px; margin-top: 3px; }
 .mn-next li b { font-weight: 700; font-variant-numeric: tabular-nums; }
 @media (min-width: 900px) {
-  .moonnote { padding: 30px 34px 26px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; }
+  .moonnote { padding: 26px 30px 22px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; }
   .moonnote .mn-eye, .moonnote .mn-head, .moonnote .mn-line { grid-column: 1; }
   .moonnote .mn-body { grid-column: 2; grid-row: 1 / span 3; align-self: center; padding: 22px 56px 0 0; }
   .moonnote .mn-next { grid-column: 1 / -1; }
