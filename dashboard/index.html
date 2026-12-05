@@ -696,6 +696,37 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ================= Moon note: the day's headline + what to look at next ================= */
+.moonnote { position: relative; overflow: hidden; margin-top: 14px; padding: 20px 20px 18px; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--ads) 18%, transparent), transparent 70%), var(--raise); }
+.moonnote > * { position: relative; z-index: 1; }
+.moonnote .mn-art { position: absolute; z-index: 0; right: -8px; top: -6px; width: 150px; height: 120px; pointer-events: none; }
+.mn-art .cr { fill: var(--ads); opacity: .9; } .mn-art .sp { fill: var(--ads-ink); opacity: .55; } .mn-art .tw { animation: twinkle 4.5s ease-in-out infinite; }
+.mn-art .orb { fill: none; stroke: color-mix(in srgb, var(--ads-ink) 30%, transparent); stroke-width: 1; stroke-dasharray: 2 6; }
+.mn-eye { display: flex; align-items: center; gap: 8px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ads-ink); font-weight: 700; }
+.mn-eye svg { width: 14px; height: 14px; flex: none; }
+.mn-head { margin: 12px 0 0; font: 800 clamp(30px, 8.2vw, 46px)/1.04 var(--sans); letter-spacing: -.04em; color: var(--ink); max-width: 13ch; text-wrap: balance; }
+.mn-line { display: block; width: min(180px, 55%); height: 16px; margin: 6px 0 12px -4px; overflow: visible; }
+.mn-line path { fill: none; stroke: var(--ads); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 0; }
+.mn-line .st { fill: var(--ads); stroke: none; }
+.moonnote.draw .mn-line path:not(.st) { animation: mnDraw .9s var(--ease) both; }
+@keyframes mnDraw { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+.mn-body { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); max-width: 64ch; }
+.mn-body b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mn-next { margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.mn-next h3 { margin: 0 0 8px; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.mn-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mn-next li { display: flex; gap: 10px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.mn-next li::before { content: "\2726"; flex: none; color: var(--c, var(--ads-ink)); font-size: 12px; margin-top: 3px; }
+.mn-next li b { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .moonnote { padding: 26px 30px 22px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 40px; align-items: start; }
+  .moonnote .mn-eye, .moonnote .mn-head, .moonnote .mn-line { grid-column: 1; }
+  .moonnote .mn-body { grid-column: 2; grid-row: 1 / span 3; align-self: center; padding: 22px 56px 0 0; }
+  .moonnote .mn-next { grid-column: 1 / -1; }
+  .moonnote .mn-art { width: 190px; height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .moonnote.draw .mn-line path:not(.st) { animation: none; } .mn-art .tw { animation: none; } }
 </style>
 </head>
 <body>
@@ -752,6 +783,13 @@ html { scroll-behavior: smooth; }
 
   <!-- OVERVIEW -->
   <main id="v-overview" class="view">
+    <section class="moonnote" id="moonnote" aria-live="polite">
+      <div class="mn-eye"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 2.2a6 6 0 1 0 3.6 9.2 4.8 4.8 0 1 1-3.6-9.2z" fill="currentColor"/></svg><span id="mnEye">Moon note</span></div>
+      <h2 class="mn-head" id="mnHead">—</h2>
+      <svg class="mn-line" viewBox="0 0 220 18" aria-hidden="true"><path d="M4 12 C 38 6, 82 4, 126 7 S 182 12, 200 8"/><path class="st" d="M212 2 Q212 7 217 7 Q212 7 212 12 Q212 7 207 7 Q212 7 212 2Z"/></svg>
+      <p class="mn-body" id="mnBody"></p>
+      <div class="mn-next"><h3>Look into next</h3><ul id="mnNext"></ul></div>
+    </section>
     <div class="bento">
       <section class="hero">
         <div class="eyebrow">Sales and royalties</div>
@@ -1302,6 +1340,97 @@ html { scroll-behavior: smooth; }
     document.querySelectorAll('#series button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.s === prefs.series)));
     chart($('chart'), a, b, prefs.series, 230);
     quickRead(a, b, s);
+    moonNote(a, b, s, lab);
+  }
+
+  // ---------- Moon note: a plain-English headline + paragraph for the chosen range ----------
+  const ampm = (d) => { const p = new Intl.DateTimeFormat('en-GB', { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Europe/London' }).formatToParts(d);
+    const H = +p.find((x) => x.type === 'hour').value, M = +p.find((x) => x.type === 'minute').value; return { H, M, txt: (H % 12 || 12) + (M ? ':' + String(M).padStart(2, '0') : '') + (H < 12 ? 'am' : 'pm') }; };
+  function rich(el, text) {   // **bold** segments become <b>
+    el.replaceChildren(); String(text).split('**').forEach((t, i) => { if (t) el.append(i % 2 ? Object.assign(h('b'), { textContent: t }) : t); });
+  }
+  function moonArt(el) {
+    if (el.querySelector('.mn-art')) return;
+    const g = sv('svg', { class: 'mn-art', viewBox: '0 0 150 120', 'aria-hidden': 'true' }), R = rnd(11);
+    g.append(sv('ellipse', { cx: 104, cy: 40, rx: 52, ry: 22, class: 'orb', transform: 'rotate(-16 104 40)' }), sv('path', { d: crescent(110, 38, 15), class: 'cr' }));
+    for (let i = 0; i < 6; i++) { const p = sv('path', { d: star4(+(40 + R() * 100).toFixed(1), +(8 + R() * 100).toFixed(1), +(1.6 + R() * 3).toFixed(1)), class: 'sp' + (i % 2 ? '' : ' tw') });
+      p.style.animationDelay = (R() * 4).toFixed(2) + 's'; g.append(p); }
+    el.prepend(g);
+  }
+  const STATUS_NAME = { fba: 'Amazon FBA sales', kdp: 'KDP royalties', etsy: 'Etsy', 'ads-fba': 'FBA ads', 'ads-kdp': 'Book ads', fin: 'Amazon fees', stock: 'FBA stock', web: 'Google Analytics', social: 'Metricool' };
+  let noteKey = '';
+  const brief = (n) => { const x = shortName(n).split(/,\s|\s\(|\s-\s|\sfor\s/i)[0].trim(), w = x.split(/\s+/); return w.length > 7 ? w.slice(0, 6).join(' ') + '…' : x; };
+  function moonNote(a, b, s, lab) {
+    const box = $('moonnote'); moonArt(box);
+    const isToday = prefs.period === 'today', t = today(), n = s.n;
+    const word = n === 7 ? 'week' : n >= 28 && n <= 31 ? 'month' : n >= 84 && n <= 92 ? 'quarter' : 'stretch';
+    const g = (v) => gbp.format(v), g0 = (v) => Math.abs(v) >= 100 ? gbp0.format(v) : gbp.format(v);
+    const fc = fbaCost(a, b, s), ec = etsyCost(s), prof = s.fba - fc.v - s.fs + s.kdp - s.ks + s.etsy - ec.v - s.ea, ads = s.spend + s.ea;
+    let mood = null, head = '', sent = [];
+    // 1. sales against a typical day (today, paced to the last refresh) or against the previous period
+    if (isToday) {
+      const built = data.built ? new Date(data.built) : new Date(), bt = ampm(built), sameDay = today() === new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London' }).format(built);
+      const frac = sameDay ? Math.min(1, Math.max(.2, (bt.H + bt.M / 60) / 24)) : 1;
+      const ok = comparable(shift(t, -30), ['fba', 'kdp']), avg = ok ? sum(shift(t, -30), shift(t, -1)).total / 30 : 0, exp = avg * frac;
+      $('mnEye').textContent = 'Moon note · today' + (sameDay ? ' at ' + bt.txt : '');
+      if (exp > 0) {
+        mood = s.total / exp;
+        head = s.total <= 0 ? (frac < .4 ? 'The day is just waking up.' : 'No sales yet today.')
+          : mood >= 1.4 ? 'A bright day so far.' : mood >= 1.08 ? 'Ahead of a usual day.' : mood >= .85 ? 'A steady day so far.' : mood >= .55 ? 'A softer day so far.' : 'Quiet skies today.';
+        sent.push(frac < 1 ? `**${g(s.total)}** in sales so far. By ${(bt.H % 12 || 12) + (bt.H < 12 ? 'am' : 'pm')} a typical day has about **${g0(exp)}**, on the way to **${g0(avg)}**.`
+          : `**${g(s.total)}** in sales today, against **${g0(avg)}** on a typical day.`);
+      } else { head = s.total > 0 ? 'Sales are coming in.' : 'No sales yet today.'; sent.push(`**${g(s.total)}** in sales so far today.`); }
+    } else {
+      const pa = shift(a, -n), pb = shift(a, -1), when = prefs.period === 'custom' ? (a === b ? 'on ' + dShort.format(asDate(a)) : 'from ' + dDay.format(asDate(a)) + ' to ' + dDay.format(asDate(b))) : 'over the last ' + n + ' days';
+      $('mnEye').textContent = 'Moon note · ' + lab.toLowerCase();
+      if (comparable(pa, ['fba'])) {
+        const p = sum(pa, pb), c = p.total > 0 ? (s.total - p.total) / p.total : null;
+        mood = c == null ? null : 1 + c;
+        head = c == null ? 'Here’s how it’s looking.' : c >= .25 ? `A brighter ${word}.` : c >= .06 ? 'Sales are edging up.' : c > -.06 ? `A steady ${word}.` : c > -.25 ? `A softer ${word}.` : `A quieter ${word}.`;
+        sent.push(`**${g(s.total)}** in sales ${when}` + (c == null ? '.' : `, ${c >= 0 ? 'up' : 'down'} **${pct.format(Math.abs(c))}** on the ${n === 1 ? 'day' : n + ' days'} before (${g0(p.total)}).`));
+      } else { head = 'Here’s how it’s looking.'; sent.push(`**${g(s.total)}** in sales ${when}.`); }
+    }
+    // profit overrides a happy headline when ads are eating it
+    if (s.total > 0 && prof < 0 && ads > 0) head = mood != null && mood >= .85 ? 'Busy, but ads ate the profit.' : 'Ads are outspending sales.';
+    // 2. profit after costs and ads
+    if (s.total > 0) sent.push(prof >= 0
+      ? `After ${fc.real ? 'Amazon fees, product costs' : 'estimated Amazon costs'}${ads > 0 ? ' and **' + g(ads) + '** of ads' : ''}, you kept **${g(prof)}** (${pc1.format(prof / s.total)}).`
+      : `After ${fc.real ? 'Amazon fees, product costs' : 'estimated Amazon costs'}${ads > 0 ? ' and **' + g(ads) + '** of ads' : ''}, you’re **${g(-prof)}** down.`);
+    // 3. ads, account by account
+    const ad = [];
+    if (s.fs > 0) ad.push(s.fsl > 0 ? `FBA ads brought back **${g(s.fsl / s.fs)}** for every £1` : `FBA ads spent **${g(s.fs)}** without a sale yet`);
+    if (s.ks > 0) ad.push(isToday && s.kdp <= 0 ? `book ads have spent **${g(s.ks)}** (royalties usually land later)` : `book ads spent **${g(s.ks)}** against **${g(s.kdp)}** of royalties`);
+    if (ad.length) { const x = ad.join('; '); sent.push(x[0].toUpperCase() + x.slice(1) + '.'); }
+    // 4. standouts: the best book in range, and the FBA bestseller over 30 days
+    const bk = {}; for (const d in kbk) if (d >= a && d <= b) for (const nm in kbk[d]) { const v = kbk[d][nm]; if (Array.isArray(v)) { const o = bk[nm] || (bk[nm] = [0, 0]); o[0] += Number(v[0]) || 0; o[1] += Number(v[1]) || 0; } }
+    const topBook = Object.entries(bk).sort((x, y) => y[1][1] - x[1][1] || y[1][0] - x[1][0])[0];
+    const items = stock && Array.isArray(stock.items) ? stock.items : [], cover = (i) => { const r = Math.max(num(i, 'u30') / 30, num(i, 'u7') / 7); return r > 0 ? num(i, 'avail') / r : Infinity; };
+    const topFba = [...items].sort((x, y) => num(y, 's30') - num(x, 's30'))[0];
+    const stars = [];
+    if (topBook && topBook[1][0] > 0) stars.push(`**${brief(topBook[0])}** led the books (${intf.format(topBook[1][0])} sold)`);
+    if (!isToday && topFba && num(topFba, 's30') > 0) stars.push(`**${brief(topFba.name) || topFba.asin}** is your FBA bestseller this month (${gbp0.format(num(topFba, 's30'))})`);
+    if (s.etsy > 0) stars.push(`Etsy added **${g(s.etsy)}**`);
+    if (stars.length) { const x = stars.join(', and '); sent.push(x[0].toUpperCase() + x.slice(1) + '.'); }
+    // 5. stock
+    const low = items.filter((i) => num(i, 'u30') > 0 && cover(i) < LEAD).sort((x, y) => cover(x) - cover(y));
+    if (low.length) { const nm = brief(low[0].name) || low[0].asin, more = low.length > 1 ? `, and ${low.length - 1} more ${low.length === 2 ? 'is' : 'are'} running low` : ''; sent.push(cover(low[0]) < 1 ? `**${nm}** is out of stock${more}.` : `Stock is running low on **${nm}**${more.replace(' running low', '')}.`); }
+    else if (items.length) sent.push('Stock looks healthy everywhere.');
+
+    // look into next: most urgent first, at most three
+    const next = [], add = (txt, c) => { if (next.length < 3) next.push([txt, c]); };
+    if (low.length) { const d = Math.floor(cover(low[0])), nm = brief(low[0].name) || low[0].asin; add((d < 1 ? `**${nm}** has run out. Reorder if it’s still a keeper; restocking takes about ${LEAD} days.` : `Reorder **${nm}**: about **${d} day${d === 1 ? '' : 's'}** of stock left, and restocking takes about ${LEAD}.`) + (low.length > 1 ? ` ${low.length - 1} more under ${LEAD} days on the KPI tab.` : ''), 'var(--warn)'); }
+    if (s.ks >= 2 && s.kdp < s.ks && !(isToday && s.kdp <= 0)) add(`Book ads cost **${g(s.ks)}** but books earned **${g(s.kdp)}**. Cut bids or pause the keywords that click but don’t sell.`, 'var(--kdp-ink)');
+    const margin = s.fba > 0 ? 1 - fc.v / s.fba : 1 - FBA_COST;
+    if (s.fs >= 2 && (s.fsl <= 0 || s.fs / s.fsl > margin)) add(s.fsl > 0 ? `FBA ads are spending **${pct.format(s.fs / s.fsl)}** of what they sell, above your **${pct.format(margin)}** break-even. Check the campaigns with the highest ACoS.` : `FBA ads spent **${g(s.fs)}** with no ad sales yet. Worth a look if that lasts the day.`, 'var(--ads-ink)');
+    if (mood != null && mood < .55 && (!isToday || ampm(new Date()).H >= 14)) add(isToday ? 'Sales are well under a usual day. Check your best listings still have the Buy Box and are in stock.' : `Sales are down on the ${word} before. See which products dropped on the Sales tab.`, 'var(--fba-ink)');
+    for (const r of data.status || []) if (r && r.state === 'error' && STATUS_NAME[r.id]) add(`**${STATUS_NAME[r.id]}** isn’t updating. See the Links tab.`, 'var(--warn)');
+    if (!next.length) add(prof > 0 ? 'Nothing urgent. A good moment to work on the next book or plan some posts.' : 'Nothing urgent flagged. Keep an eye on ads at the next refresh.', 'var(--total-ink)');
+
+    $('mnHead').textContent = head;
+    rich($('mnBody'), sent.join(' '));
+    const ul = $('mnNext'); ul.replaceChildren();
+    for (const [txt, c] of next) { const li = h('li'), sp = h('span'); rich(sp, txt); li.append(sp); li.style.setProperty('--c', c); ul.append(li); }
+    const key = head + a + b; if (key !== noteKey && !reduce) { box.classList.remove('draw'); void box.offsetWidth; box.classList.add('draw'); } noteKey = key;
   }
 
   function best(a, b, key) {
