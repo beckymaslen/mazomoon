@@ -708,6 +708,52 @@ html { scroll-behavior: smooth; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ================= Milestones: celebration card + shelf ================= */
+.ach { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); z-index: 45; width: min(440px, calc(100vw - 24px)); transform: translate(-50%, -24px) scale(.96); opacity: 0;
+  display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 24px; color: #fff; cursor: pointer;
+  background:
+    radial-gradient(1.2px 1.2px at 14% 24%, rgba(255,255,255,.9), transparent 60%), radial-gradient(1px 1px at 80% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 92% 72%, rgba(255,255,255,.8), transparent 60%), radial-gradient(1px 1px at 55% 86%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(90% 120% at 100% 0%, rgba(235,196,119,.30), transparent 60%), radial-gradient(80% 90% at 0% 100%, rgba(165,139,250,.30), transparent 60%),
+    linear-gradient(150deg, var(--night-2), var(--night));
+  box-shadow: 0 22px 50px -18px rgba(20,16,36,.7), inset 0 0 0 1px rgba(235,196,119,.35);
+  transition: opacity .35s var(--ease), transform .45s var(--ease); }
+.ach.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.ach-eye { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--ads); }
+.ach-title { margin-top: 2px; font: 800 22px/1.12 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+.ach-sub { margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--night-soft); }
+.ach-more { grid-column: 2; font-size: 12px; color: var(--night-soft); margin-top: -6px; }
+.ach-more:empty { display: none; }
+.achb { --c: var(--ads); width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); }
+.achb svg { width: 17px; height: 17px; overflow: visible; }
+.achb .f { fill: var(--c); } .achb .s { fill: none; stroke: var(--c); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.achb.big { width: 52px; height: 52px; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, #fff 10%), color-mix(in srgb, var(--c) 18%, transparent) 70%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 26px -2px color-mix(in srgb, var(--c) 70%, transparent); }
+.achb.big svg { width: 24px; height: 24px; } .achb.big .f { fill: #fff; } .achb.big .s { stroke: #fff; stroke-width: 1.7; }
+.ach.on .achb.big { animation: achPop .7s var(--ease) both; }
+@keyframes achPop { 0% { transform: scale(.4) rotate(-25deg); } 60% { transform: scale(1.12) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+.bento .msrow { grid-column: 1 / -1; }
+.mshint { font-size: 12.5px; color: var(--muted); }
+.msnext { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: var(--ads-wash); }
+.msnl { font-size: 13.5px; font-weight: 700; color: var(--ads-ink); }
+.msbar { margin-top: 8px; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--ads) 25%, transparent); overflow: hidden; }
+.msbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ads), var(--kdp)); }
+.msns { margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
+.mslist { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 46%); gap: 10px; margin: 12px -20px 0; padding: 2px 20px 4px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mslist::-webkit-scrollbar { display: none; }
+.msc { position: relative; scroll-snap-align: start; padding: 14px; border-radius: 18px; border: 1px solid var(--line-2); background: var(--bg); display: flex; flex-direction: column; gap: 4px; }
+.msc .achb { margin-bottom: 6px; }
+.msc.new { border-color: color-mix(in srgb, var(--ads) 55%, transparent); background: linear-gradient(160deg, var(--ads-wash), var(--bg) 70%); }
+.msc.new::after { content: "New"; position: absolute; top: 12px; right: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ads-ink); }
+.mst { font-weight: 800; font-size: 15px; line-height: 1.2; letter-spacing: -.01em; color: var(--ink); }
+.mss { font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.msd { margin-top: auto; padding-top: 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.msempty { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  .mslist { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 0; padding: 0; overflow: visible; }
+  .ach { top: 24px; }
+}
 /* ================= Moon note: the day's headline + what to look at next ================= */
 .moonnote { position: relative; overflow: hidden; margin-top: 14px; padding: 20px 20px 18px; border-radius: 28px; border: 1px solid var(--line); box-shadow: var(--shadow);
   background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--ads) 18%, transparent), transparent 70%), var(--raise); }
@@ -841,6 +887,11 @@ html { scroll-behavior: smooth; }
         <h2 class="sec">Quick read</h2>
         <div class="qr" id="qr"></div>
         <ul class="notes" id="notes"></ul>
+      </section>
+      <section class="panel msrow" id="msPanel">
+        <div class="panelhead"><h2 class="sec">Milestones</h2><span class="mshint">Earned in the last 60 days</span></div>
+        <div class="msnext" id="msNext" hidden></div>
+        <div class="mslist" id="msList"></div>
       </section>
     </div>
   </main>
@@ -1030,6 +1081,11 @@ html { scroll-behavior: smooth; }
   <button data-go="more"><svg viewBox="0 0 24 24"><path d="M9 7H6a3 3 0 0 0 0 6h3M15 7h3a3 3 0 0 1 0 6h-3M8 10h8"/></svg>Links</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="ach" id="ach" role="status" aria-live="polite" hidden>
+  <div id="achBadge"></div>
+  <div class="ach-txt"><div class="ach-eye" id="achEye">Milestone</div><div class="ach-title" id="achTitle"></div><div class="ach-sub" id="achSub"></div></div>
+  <div class="ach-more" id="achMore"></div>
+</div>
 
 <script>
 (function () {
@@ -1358,6 +1414,7 @@ html { scroll-behavior: smooth; }
     chart($('chart'), a, b, prefs.series, 230);
     quickRead(a, b, s);
     moonNote(a, b, s, lab);
+    shelf();
   }
 
   // ---------- Moon note: a plain-English headline + paragraph for the chosen range ----------
@@ -2207,38 +2264,220 @@ html { scroll-behavior: smooth; }
       toast('Updated just now ✓');
     } catch (e) {}
   });
-  function milestones() {
-    const seen = get(SEEN) || {}; const t = today(); const hits = [];
-    const mark = (k, msg) => { if (!seen[k]) { seen[k] = 1; hits.push(msg); } };
-    const dow = (asDate(t).getUTCDay() + 6) % 7, monday = shift(t, -dow);
-    if (sum(monday, t).total >= 1000) mark('week1000-' + monday, '£1,000 in sales this week');
-    const month = t.slice(0, 7) + '-01', m = sum(month, t);
-    if (m.fu >= 100) mark('units100-' + month, '100 FBA units sold this month');
-    if (m.ku >= 100) mark('books100-' + month, '100 books sold this month');
-    const dates = Object.keys(days).sort();
-    for (const d of [shift(t, -1), t]) {
-      const v = dayAt(d).fba + dayAt(d).kdp + dayAt(d).etsy; if (v <= 0) continue;
-      const prior = dates.filter((x) => x < d);
-      if (prior.length >= 28 && prior.every((x) => dayAt(x).fba + dayAt(x).kdp + dayAt(x).etsy < v)) mark('record-' + d, 'New record day: ' + gbp.format(v));
+  // ---------- milestones: earned from the data, celebrated once, kept on a shelf ----------
+  // Every milestone carries the date it was earned. Only ones earned today or in the two days before are
+  // celebrated, each key once per device (SEEN), at most three per visit. Milestones in the same group
+  // (one day, one week, one month per measure) collapse to the biggest, so a record day does not also pop "£300 day".
+  const TIERS = {
+    day: [300, 400, 500, 750, 1000, 1500],      // sales in one day
+    week: [1000, 1500, 2000, 3000, 5000],       // sales Mon–Sun
+    month: [2500, 5000, 7500, 10000, 15000, 20000],
+    units: [100, 250, 500, 1000],               // FBA units in a month
+    books: [25, 50, 100, 250, 500],             // books sold in a month
+    kroy: [100, 250, 500, 1000],                // KDP royalties in a month
+    kday: [10, 20, 50],                         // books sold in one day
+    title: [10, 25, 50, 100, 250, 500],         // copies of one title, since tracking began
+    streak: [7, 14, 30, 60, 100],               // days in a row with a book sale
+    etsy: [10, 25, 50, 100, 250]                // Etsy orders, all time
+  };
+  const topTier = (tiers, v) => { let r = 0; for (const x of tiers) if (v >= x - 1e-9) r = x; return r; };
+  const pounds = (v) => '£' + intf.format(v);
+  const mondayOf = (d) => shift(d, -((asDate(d).getUTCDay() + 6) % 7));
+  const nextMonth = (mo) => new Date(Date.UTC(+mo.slice(0, 4), +mo.slice(5, 7), 1)).toISOString().slice(0, 10);
+  const bookKey = (n) => shortName(n).toLowerCase().replace(/[’‘`]/g, "'").replace(/[^a-z0-9']+/g, '-');
+  const totOf = (x) => x.fba + x.kdp + x.etsy;
+  // the first day in [a, b] on which the running total of f reached v
+  const crossed = (a, b, f, v) => { let c = 0; for (let d = a; d <= b; d = shift(d, 1)) { c += f(dayAt(d)); if (c >= v - 1e-9) return d; } return b; };
+  let achCache = null;
+  function achievements() {
+    const t = today(), key = t + '|' + (data && data.built);
+    if (achCache && achCache.key === key) return achCache.list;
+    const out = [], have = Object.keys(days).filter((d) => d <= t).sort();
+    const add = (key, grp, rank, kind, title, sub) => out.push({ key, grp, date: null, rank, kind, title, sub });   // date: set after, or taken from the key
+    if (have.length) {
+      const start = have[0], srcs = ['fba', 'kdp', 'etsy'].filter((s) => first[s]);
+
+      // --- days: best day ever, £ days, books in a day (a tier only cheers if it was not reached in the week before)
+      let best = 0, n = 0; const lastD = {}, lastK = {};
+      for (const d of have) {
+        const x = dayAt(d), v = totOf(x);
+        if (n >= 28 && v > best && v > 0) add('record-' + d, 'day-' + d, 9, 'moon', 'Best day ever', gbp.format(v) + ' in sales, beating ' + gbp.format(best));
+        const dt = topTier(TIERS.day, v);
+        if (dt && !(lastD[dt] >= shift(d, -7))) add('day' + dt + '-' + d, 'day-' + d, 6, 'star', pounds(dt) + ' day', gbp.format(v) + ' in sales in one day');
+        for (const k of TIERS.day) if (v >= k) lastD[k] = d;
+        const kt = topTier(TIERS.kday, x.ku);
+        if (kt && !(lastK[kt] >= shift(d, -7))) add('kday' + kt + '-' + d, 'kday-' + d, 6, 'book', kt + ' books in one day', intf.format(x.ku) + ' books sold, ' + gbp.format(x.kdp) + ' in royalties');
+        for (const k of TIERS.kday) if (x.ku >= k) lastK[k] = d;
+        if (v > best) best = v; n++;
+      }
+
+      // --- weeks (Mon–Sun): £ tiers, best week ever, growth on the week before
+      let bestWeek = 0, fullWeeks = 0;
+      for (let m = mondayOf(start); m <= t; m = shift(m, 7)) {
+        const e = shift(m, 6), end = e < t ? e : t, w = sum(m, end).total, done = e < t;
+        const wt = topTier(TIERS.week, w);
+        if (wt) add('week' + wt + '-' + m, 'week-' + m, 7, 'moon', pounds(wt) + ' week', gbp.format(w) + (done ? ' in sales that week' : ' in sales so far this week'));
+        if (wt) out[out.length - 1].date = crossed(m, end, totOf, wt);
+        if (fullWeeks >= 4 && w > bestWeek) add('recweek-' + m, 'week-' + m, 8, 'moon', 'Best week ever', gbp.format(w) + (done ? ' that week' : ' since Monday') + ', beating ' + gbp.format(bestWeek)), out[out.length - 1].date = crossed(m, end, totOf, bestWeek + 0.01);
+        if (done) {
+          const pm = shift(m, -7), p = sum(pm, shift(m, -1)).total;
+          if (comparable(pm, srcs) && p >= 200 && w >= p * 1.1) add('growth-' + m, 'growth-' + m, 5, 'up', 'Up ' + pct.format(w / p - 1) + ' on the week before', gbp.format(w) + ' that week, against ' + gbp.format(p));
+          if (comparable(pm, srcs) && p >= 200 && w >= p * 1.1) out[out.length - 1].date = shift(m, 7);
+          if (comparable(m, srcs)) { fullWeeks++; if (w > bestWeek) bestWeek = w; }
+        }
+      }
+
+      // --- months: £ tiers, FBA units, books, KDP royalties, best month ever
+      let bestMonth = 0, fullMonths = 0;
+      for (let mo = start.slice(0, 7) + '-01'; mo <= t; mo = nextMonth(mo)) {
+        const e = shift(nextMonth(mo), -1), end = e < t ? e : t, s = sum(mo, end), done = e < t;
+        const so = (done ? 'in ' : 'so far in ') + new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(asDate(mo));
+        const mk = (id, tiers, v, f, kind, title, sub) => { const tier = topTier(tiers, v); if (!tier) return;
+          add(id + tier + '-' + mo, id + '-' + mo, id === 'month' ? 7 : 6, kind, title(tier), sub); out[out.length - 1].date = crossed(mo, end, f, tier); };
+        mk('month', TIERS.month, s.total, totOf, 'moon', (x) => pounds(x) + ' month', gbp.format(s.total) + ' in sales ' + so);
+        mk('units', TIERS.units, s.fu, (x) => x.fu, 'fba', (x) => intf.format(x) + ' FBA units in a month', intf.format(s.fu) + ' units sold ' + so);
+        mk('books', TIERS.books, s.ku, (x) => x.ku, 'book', (x) => intf.format(x) + ' books in a month', intf.format(s.ku) + ' books sold ' + so);
+        mk('kroy', TIERS.kroy, s.kdp, (x) => x.kdp, 'book', (x) => pounds(x) + ' in KDP royalties', gbp.format(s.kdp) + ' in royalties ' + so);
+        if (fullMonths >= 2 && s.total > bestMonth) { add('recmonth-' + mo, 'month-' + mo, 8, 'moon', 'Best month ever', gbp.format(s.total) + ' ' + so + ', beating ' + gbp.format(bestMonth)); out[out.length - 1].date = crossed(mo, end, totOf, bestMonth + 0.01); }
+        if (done && comparable(mo, srcs)) { fullMonths++; if (s.total > bestMonth) bestMonth = s.total; }
+      }
     }
-    if (!hits.length) return;
-    put(SEEN, seen);
-    setTimeout(() => { toast(hits[0] + ' 🎉'); confetti(); }, 500);
+
+    // --- books: a title's first sale, copies of a title, a run of days with a book sale
+    const kd = Object.keys(kbk).filter((d) => d <= t).sort();
+    if (kd.length) {
+      const cum = {}, name = {};
+      for (const d of kd) for (const nm in kbk[d]) {
+        const v = kbk[d][nm]; if (!Array.isArray(v)) continue; const u = Number(v[0]) || 0; if (u <= 0) continue;
+        const k = bookKey(nm); name[k] = name[k] || brief(nm);
+        const before = cum[k] || 0; cum[k] = before + u;
+        // "first sale" only once the dashboard has watched titles for 30 days, so a slow older book is unlikely to pass for a new one
+        if (!before && d >= shift(kd[0], 30)) add('book1-' + k, 'book-' + k + '-' + d, 7, 'book', 'First sale: ' + name[k], 'Its first copy in the ' + span(kd[0], d) + ' days the dashboard has tracked titles'), out[out.length - 1].date = d;
+        const tt = topTier(TIERS.title, cum[k]);
+        if (tt && tt > topTier(TIERS.title, before)) add('book' + tt + '-' + k, 'book-' + k + '-' + d, 6, 'book', tt + ' copies of ' + name[k], intf.format(cum[k]) + ' sold since ' + dDay.format(asDate(kd[0]))), out[out.length - 1].date = d;
+      }
+    }
+    if (first.kdp) {
+      let run = 0, rs = null;
+      for (let d = first.kdp; d <= t; d = shift(d, 1)) {
+        if (dayAt(d).ku > 0) { if (!run) rs = d; run++; if (TIERS.streak.includes(run)) add('kstreak' + run + '-' + rs, 'kstreak-' + rs, 6, 'streak', run + ' days in a row with a book sale', 'At least one book sold every day since ' + dShort.format(asDate(rs))), out[out.length - 1].date = d; }
+        else if (d < t) run = 0;   // today is not over, so no sale yet today does not end the run
+      }
+    }
+
+    // --- Etsy: first sale, order counts
+    if (first.etsy) {
+      let c = 0;
+      for (let d = first.etsy; d <= t; d = shift(d, 1)) {
+        const x = dayAt(d); if (x.eo <= 0) continue; const before = c; c += x.eo;
+        if (!before) add('etsy-first', 'etsy-first', 9, 'etsy', 'First Etsy sale!', gbp.format(x.etsy) + ' from the Mazo Moon Etsy shop'), out[out.length - 1].date = d;
+        const et = topTier(TIERS.etsy, c); if (et && et > topTier(TIERS.etsy, before)) add('etsy' + et, 'etsy' + et, 7, 'etsy', et + ' Etsy orders', intf.format(c) + ' orders since the shop joined the dashboard'), out[out.length - 1].date = d;
+      }
+    }
+
+    // --- book ads paying their way: the last 7 days' ACoS drops under the KDP break-even (at most once a fortnight)
+    if (first['ads-kdp']) {
+      let was = true, lastAt = '';
+      for (let d = shift(first['ads-kdp'], 6); d <= shift(t, -1); d = shift(d, 1)) {
+        const s = sum(shift(d, -6), d);
+        const be = s.ku > 0 && s.kso >= 3 && s.ksl > 0 ? Math.min(1, (s.kdp / s.ku) / (s.ksl / s.kso)) : null;
+        const ok = be != null && s.ks >= 20 && s.ks / s.ksl < be;
+        if (ok && !was && !(lastAt >= shift(d, -14))) { add('kadsbe-' + d, 'kadsbe-' + d, 7, 'up', 'Book ads are paying their way', 'ACoS ' + pct.format(s.ks / s.ksl) + ' over the last 7 days, under your ' + pct.format(be) + ' break-even'); lastAt = d; }
+        was = ok;
+      }
+    }
+
+    for (const o of out) if (!o.date) o.date = (o.key.match(/\d{4}-\d{2}-\d{2}/) || [t])[0];
+    const by = {};   // keep the biggest in each group
+    for (const o of out) { const g = by[o.grp]; if (!g || o.rank > g.rank || (o.rank === g.rank && o.date >= g.date)) by[o.grp] = o; }
+    const list = Object.values(by).filter((o) => o.date <= t).sort((p, q) => (q.date > p.date ? 1 : q.date < p.date ? -1 : q.rank - p.rank));
+    achCache = { key, list };
+    return list;
   }
-  function confetti() {
+  const ACH_ICON = {
+    moon: 'M10.2 2.2a6 6 0 1 0 3.6 9.2 4.8 4.8 0 1 1-3.6-9.2z',
+    star: 'M8 1.5 Q8 8 14.5 8 Q8 8 8 14.5 Q8 8 1.5 8 Q8 8 8 1.5Z',
+    book: 'M2.5 3.2c2-.7 3.9-.5 5.5.8v9.3c-1.6-1.2-3.5-1.4-5.5-.8zM13.5 3.2c-2-.7-3.9-.5-5.5.8v9.3c1.6-1.2 3.5-1.4 5.5-.8z',
+    fba: 'M2.5 5.2 8 2.5l5.5 2.7v5.6L8 13.5l-5.5-2.7zM2.5 5.2 8 7.9l5.5-2.7M8 7.9v5.6',
+    etsy: 'M2.5 6.5h11l-1 7h-9zM5.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5',
+    up: 'M2.5 11.5l4-4 2.5 2.5 4.5-5M10 5h3.5v3.5',
+    streak: 'M8 14c-2.8 0-4.5-1.9-4.5-4.3C3.5 6.5 7 5.2 7 1.8c2.6 1.4 5.5 4.4 5.5 7.9 0 2.4-1.7 4.3-4.5 4.3zM8 14c-1.2 0-2-.9-2-2 0-1.5 2-2.3 2-3.8 1 .7 2 1.9 2 3.8 0 1.1-.8 2-2 2z'
+  };
+  const ACH_TINT = { moon: 'ads', star: 'ads', book: 'kdp', fba: 'fba', etsy: 'etsy', up: 'total', streak: 'kdp' };
+  const FILLED = { moon: 1, star: 1 };
+  function achBadge(kind, cls) {
+    const b = h('span', 'achb ' + (cls || '')); b.style.setProperty('--c', 'var(--' + (ACH_TINT[kind] || 'ads') + ')');
+    const g = sv('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' }); g.append(sv('path', { d: ACH_ICON[kind] || ACH_ICON.star, class: FILLED[kind] ? 'f' : 's' }));
+    b.append(g); return b;
+  }
+  const whenEarned = (d) => { const t = today(); return d === t ? 'Today' : d === shift(t, -1) ? 'Yesterday' : dShort.format(asDate(d)); };
+
+  // the shelf on Overview: milestones from the last 60 days, plus the next week's target
+  function shelf() {
+    const el = $('msList'); if (!el) return;
+    const t = today(), all = achievements(), recent = all.filter((o) => o.date >= shift(t, -59)).slice(0, 8);
+    el.replaceChildren();
+    for (const o of recent) {
+      const c = h('div', 'msc' + (o.date >= shift(t, -2) ? ' new' : ''));
+      c.append(achBadge(o.kind), Object.assign(h('div', 'mst'), { textContent: o.title }), h('div', 'mss', o.sub), h('div', 'msd', whenEarned(o.date)));
+      el.append(c);
+    }
+    if (!recent.length) el.append(h('p', 'msempty', 'Your first milestones will appear here as soon as they are earned.'));
+    // next up: the next weekly sales target
+    const m = mondayOf(t), w = sum(m, t).total, nx = TIERS.week.find((x) => x > w + 1e-9), nxt = $('msNext');
+    nxt.replaceChildren();
+    if (nx) {
+      const bar = h('div', 'msbar'), fill = h('i'); fill.style.width = Math.min(100, w / nx * 100).toFixed(1) + '%'; bar.append(fill);
+      nxt.append(h('div', 'msnl', 'Next up: ' + pounds(nx) + ' week'), bar, h('div', 'msns num', gbp.format(w) + ' so far, ' + gbp.format(nx - w) + ' to go by Sunday'));
+    }
+    nxt.hidden = !nx;
+  }
+
+  // the celebration: a night-sky card drops in for each new milestone, with confetti and gold stars
+  let achQ = [], achT;
+  function milestones() {
+    const seen = get(SEEN) || {}, t = today(), from = shift(t, -2);
+    const fresh = achievements().filter((o) => o.date >= from && !seen[o.key]);
+    if (!fresh.length) return;
+    for (const o of fresh) seen[o.key] = 1;
+    put(SEEN, seen);
+    fresh.sort((p, q) => q.rank - p.rank || (q.date > p.date ? 1 : -1));
+    const wasIdle = !achQ.length;
+    achQ.push(...fresh.slice(0, 3));
+    if (wasIdle) setTimeout(achNext, 600);
+  }
+  function achNext() {
+    const box = $('ach'); clearTimeout(achT);
+    const o = achQ.shift();
+    if (!o) { box.classList.remove('on'); setTimeout(() => { if (!achQ.length) box.hidden = true; }, 350); return; }
+    const left = achQ.length;
+    $('achBadge').replaceChildren(achBadge(o.kind, 'big'));
+    $('achTitle').textContent = o.title; $('achSub').textContent = o.sub;
+    $('achEye').textContent = o.rank >= 8 ? 'New record' : 'Milestone';
+    $('achMore').textContent = left ? '+' + left + ' more' : '';
+    box.hidden = false; box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
+    setTimeout(() => confetti(box), 180);
+    achT = setTimeout(achNext, 5200);
+  }
+  $('ach').addEventListener('click', achNext);
+  function confetti(from) {
     if (reduce) return;
     const c = document.createElement('canvas'); c.className = 'fx'; document.body.append(c);
     const dpr = window.devicePixelRatio || 1; c.width = innerWidth * dpr; c.height = innerHeight * dpr;
     const x = c.getContext('2d'); x.scale(dpr, dpr);
     const css = getComputedStyle(document.documentElement);
-    const cols = ['--fba', '--kdp', '--total', '--ads'].map((v) => css.getPropertyValue(v).trim());
-    const hero = $('heroTotal').getBoundingClientRect();
-    const ox = hero.width ? hero.left + Math.min(hero.width, 260) / 2 : innerWidth / 2, oy = hero.height ? hero.top + hero.height / 2 : innerHeight / 3;
-    const ps = Array.from({ length: 70 }, () => { const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 6;
-      return { x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 5, c: cols[Math.floor(Math.random() * cols.length)] }; });
+    const cols = ['--fba', '--kdp', '--total', '--ads', '--ads'].map((v) => css.getPropertyValue(v).trim());
+    const gold = css.getPropertyValue('--ads').trim();
+    const box = (from || $('heroTotal')).getBoundingClientRect();
+    const ox = box.width ? box.left + Math.min(box.width, 260) / 2 : innerWidth / 2, oy = box.height ? box.top + box.height / 2 : innerHeight / 3;
+    const ps = Array.from({ length: 80 }, (_, i) => { const a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 6;
+      return { x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3, w: 5 + Math.random() * 5, c: cols[Math.floor(Math.random() * cols.length)], star: i % 6 === 0 }; });
     const t0 = performance.now();
-    const step = (t) => { const p = (t - t0) / 1300; x.clearRect(0, 0, innerWidth, innerHeight);
-      for (const q of ps) { q.vy += .22; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.r += q.vr; x.save(); x.globalAlpha = Math.max(0, 1 - p); x.translate(q.x, q.y); x.rotate(q.r); x.fillStyle = q.c; x.fillRect(-q.w / 2, -q.w / 4, q.w, q.w / 2); x.restore(); }
+    const step = (t) => { const p = (t - t0) / 1500; x.clearRect(0, 0, innerWidth, innerHeight);
+      for (const q of ps) { q.vy += .22; q.vx *= .985; q.x += q.vx; q.y += q.vy; q.r += q.vr; x.save(); x.globalAlpha = Math.max(0, 1 - p); x.translate(q.x, q.y); x.rotate(q.r);
+        if (q.star) { const s = q.w * 1.1; x.fillStyle = gold; x.beginPath(); x.moveTo(0, -s); x.quadraticCurveTo(0, 0, s, 0); x.quadraticCurveTo(0, 0, 0, s); x.quadraticCurveTo(0, 0, -s, 0); x.quadraticCurveTo(0, 0, 0, -s); x.fill(); }
+        else { x.fillStyle = q.c; x.fillRect(-q.w / 2, -q.w / 4, q.w, q.w / 2); }
+        x.restore(); }
       if (p < 1) requestAnimationFrame(step); else c.remove(); };
     requestAnimationFrame(step);
   }
