@@ -51,7 +51,8 @@ p{margin:0}
 
 /* header */
 header.site{position:sticky;top:0;z-index:9;background:var(--surface);border-bottom:1px solid var(--hairline)}
-.bar{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:22px 12px}
+.bar{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding-block:16px;max-width:1340px}
+@media (min-width:1321px){nav.main ul{justify-content:flex-end!important;flex-wrap:nowrap!important;gap:18px!important;white-space:nowrap}nav.main a{font-size:14.5px}nav.main .ext:not(.ext-first):not(:last-child){display:none}nav.main .brk{display:none}nav.main .ext-first{margin-left:12px}nav.main .ext-first::before{display:none}nav.main .ext a{color:var(--text-muted)}}
 .wordmark{display:block;background:var(--text);-webkit-mask:url(/img/wordmark-mask.png) center/contain no-repeat;mask:url(/img/wordmark-mask.png) center/contain no-repeat;aspect-ratio:900/124;width:200px;flex:none}
 .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;flex-wrap:wrap;justify-content:center}
@@ -65,7 +66,7 @@ nav.main .brk{flex-basis:100%;height:0}
 nav.main .ext-first::before{content:"Shop on";font:400 14px/16px var(--sans);letter-spacing:0;color:var(--text-muted);opacity:.8;margin-right:16px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .menu-btn{display:none;font:500 15px/16px var(--sans);letter-spacing:0;background:none;border:1px solid var(--border-strong);color:var(--text);border-radius:var(--r-sm);padding:10px 14px;cursor:pointer}
-@media (max-width:1100px){
+@media (max-width:1320px){
   .bar{flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding-block:16px}
   .wordmark{width:160px}
   .menu-btn{display:block}

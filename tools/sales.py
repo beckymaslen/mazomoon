@@ -96,7 +96,7 @@ FOOTER = f'''<footer class="site">
   <div class="wrap foot">
     <div class="foot-about">
       <span class="wordmark" role="img" aria-label="Mazo Moon"></span>
-      <p>Make a little space for you. Journals, colouring and stationery, made by Rebecca in Yorkshire.</p>
+      <p>Journals, colouring books, pens and stickers, designed by Rebecca in Yorkshire.</p>
       <form class="news" method="POST" action="https://mazomoon.us2.list-manage.com/subscribe/post?u=84d0e303fbeb76a0c2b77b779&amp;id=0c0ea5d4d1&amp;f_id=00b2a0e0f0" target="_blank">
         <p hidden><label>Leave this empty <input name="b_84d0e303fbeb76a0c2b77b779_0c0ea5d4d1" tabindex="-1" value=""></label></p>
         <label for="newsEmail" class="vh">Email address</label>
@@ -121,6 +121,7 @@ FOOTER = f'''<footer class="site">
       <h4>Find us</h4>
       <ul>
         <li><a href="{e(STORE)}" target="_blank" rel="noopener" data-where="footer">Mazo Moon on Amazon</a></li>
+        <li><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener" data-where="footer">Books on Amazon (author store)</a></li>
         <li><a href="https://www.instagram.com/mazomoon/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://uk.pinterest.com/mazomoon/" target="_blank" rel="noopener">Pinterest</a></li>
         <li><a href="mailto:hello@mazomoon.com">hello@mazomoon.com</a></li>
