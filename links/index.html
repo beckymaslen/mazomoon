@@ -48,7 +48,31 @@ a{color:inherit}
 .stk.drag{cursor:grabbing;transition:none;--s:1.12}
 .stk.drag img{filter:drop-shadow(0 12px 14px rgba(48,49,51,.22))}
 @keyframes pop{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(0)}}
-.hint{text-align:center;font-size:12px;line-height:18px;color:var(--muted);margin:0 0 22px}
+.hint{text-align:center;font-size:12px;line-height:18px;color:var(--muted);margin:10px 0 0}
+.sec{margin:0 0 30px}
+.sec>h2,.rem h2,.shelf h2{font:500 11px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;text-align:center}
+
+/* featured: matches the latest post (?f=key) */
+.feat{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:0 0 30px;background:var(--feature);color:var(--on-feature);text-decoration:none;
+  border:1px solid var(--feature);box-shadow:0 8px 24px rgba(128,97,95,.25);transition:transform .3s;opacity:0;animation:fade .6s 1.2s forwards}
+.feat:hover,.feat:focus-visible{transform:translateY(-3px)}
+.feat img{flex:none;width:92px;height:92px;object-fit:cover;background:var(--paper)}
+.feat img.cover{object-fit:contain;padding:4px 0}
+.feat .k{display:block;font:500 10px/14px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--honey)}
+.feat b{display:block;font:600 22px/26px var(--display);margin:2px 0}
+.feat small{display:block;font-size:13px;line-height:18px;color:rgba(247,244,239,.82)}
+.feat .go{display:inline-block;margin-top:8px;font:500 13px/18px var(--sans);border-bottom:1px solid currentColor}
+
+/* most loved: big photo cards */
+.loved{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lv{display:block;background:var(--raised);border:1px solid var(--hairline);text-decoration:none;box-shadow:0 1px 0 var(--hairline),0 2px 0 var(--surface),0 3px 0 var(--hairline);
+  transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;opacity:0;animation:slide .6s var(--d) cubic-bezier(.2,1.2,.4,1) forwards}
+.lv:hover,.lv:focus-visible{transform:translateY(-3px);box-shadow:0 10px 22px rgba(48,49,51,.1)}
+.lv img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid var(--tab)}
+.lv span{display:block;padding:10px 12px 12px}
+.lv b{display:block;font:600 20px/24px var(--display)}
+.lv small{display:block;font-size:12.5px;line-height:17px;color:var(--muted);margin-top:3px}
+.lv em{display:block;font:normal 500 13px/18px var(--sans);margin-top:8px;color:var(--text)}
 
 /* links as journal pages with index tabs */
 .links{list-style:none;margin:0;padding:0 14px 0 0;display:grid;gap:14px}
@@ -62,6 +86,9 @@ a{color:inherit}
 @keyframes slide{from{opacity:0;transform:translateX(-24px) rotate(var(--t,0deg))}to{opacity:1}}
 .lk .ic{flex:none;width:42px;height:42px;display:grid;place-items:center;background:var(--tab);color:#303133}
 .lk .ic svg{width:22px;height:22px}
+.lk .ph{flex:none;width:52px;height:52px;object-fit:cover;border-bottom:3px solid var(--tab)}
+.lk .ar{margin-left:auto;flex:none;font-size:20px;color:var(--muted)}
+.lk.hero .ar{color:rgba(247,244,239,.8)}
 .lk b{display:block;font:600 21px/26px var(--display)}
 .lk small{display:block;font-size:13px;line-height:18px;color:var(--muted)}
 .lk.hero{background:var(--feature);color:var(--on-feature);border-color:var(--feature);box-shadow:0 8px 24px rgba(128,97,95,.25)}
@@ -71,7 +98,6 @@ a{color:inherit}
 
 /* today's reminder: tap the envelope */
 .rem{margin:34px 0 0;text-align:center}
-.rem h2,.shelf h2{font:500 11px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
 .card{position:relative;width:100%;height:150px;perspective:900px;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
 .card .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
 .card.open .in{transform:rotateY(180deg)}
@@ -84,7 +110,7 @@ a{color:inherit}
 .again{margin-top:10px;font-size:13px;color:var(--muted);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
 
 /* bookshelf: swipe the newest journals */
-.shelf{margin:38px -16px 0}
+.shelf{margin:4px -16px 26px}
 .shelf h2{padding:0 16px;text-align:center}
 .row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 16px 22px;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
@@ -95,7 +121,7 @@ a{color:inherit}
 .bk .cv .fr{transform-origin:left center;transition:transform .7s cubic-bezier(.3,1.2,.5,1)}
 .bk:hover .fr,.bk:focus-visible .fr,.bk.peek .fr{transform:rotateY(-62deg)}
 .bk b{display:block;font:600 16px/20px var(--display)}
-.bk small{font-size:12px;color:var(--muted)}
+.bk small{font:500 12px/18px var(--sans);color:var(--text);border-bottom:1px solid var(--hairline)}
 
 .foot{margin-top:30px;text-align:center;font-size:13px;line-height:20px;color:var(--muted)}
 .foot .clock{font:italic 500 18px/24px var(--display);color:var(--text);margin-bottom:6px}
@@ -109,12 +135,32 @@ a{color:inherit}
 <main class="page">
   <header class="top" id="top">
     <h1 class="wm" role="img" aria-label="Mazo Moon" style="margin:0"></h1>
-    <p class="tag">Make a little space for you.</p>
+    <p class="tag">Stickers, stationery, journals &amp; little gifts.</p>
     <p class="where">A Yorkshire family business</p>
   </header>
-  <p class="hint">✦ Psst, the stickers move. Tap one to stick it somewhere new.</p>
 
-  <ul class="links" id="links"></ul>
+  <a class="feat" id="feat" href="#" target="_blank" rel="noopener" data-where="links: featured" hidden></a>
+
+  <section class="sec" data-where="links: most loved" aria-labelledby="lovedH">
+    <h2 id="lovedH">Most loved on Mazo Moon</h2>
+    <div class="loved" id="loved"></div>
+  </section>
+
+  <section class="sec" data-where="links: find" aria-labelledby="findH">
+    <h2 id="findH">Find what you're looking for</h2>
+    <ul class="links" id="links"></ul>
+  </section>
+
+
+  <section class="shelf" data-where="links: fresh off the press" aria-labelledby="shelfH">
+    <h2 id="shelfH">Fresh off the press</h2>
+    <div class="row" id="row"></div>
+  </section>
+
+  <section class="sec" data-where="links: more" aria-labelledby="moreH">
+    <h2 id="moreH">A little more to explore</h2>
+    <ul class="links" id="more"></ul>
+  </section>
 
   <section class="rem" aria-labelledby="remH">
     <h2 id="remH">Today's little reminder</h2>
@@ -127,13 +173,9 @@ a{color:inherit}
     <button class="again" id="again" type="button" hidden>Another one, please</button>
   </section>
 
-  <section class="shelf" aria-labelledby="shelfH">
-    <h2 id="shelfH">Fresh off the press</h2>
-    <div class="row" id="row"></div>
-  </section>
-
   <footer class="foot">
     <p class="clock" id="clock"></p>
+    <p class="hint">✦ Psst, the stickers at the top move. Tap one to stick it somewhere new.</p>
     <p><a href="https://www.instagram.com/mazomoon/" target="_blank" rel="noopener">Instagram</a> · <a href="https://uk.pinterest.com/mazomoon/" target="_blank" rel="noopener">Pinterest</a></p>
     <p><a href="mailto:hello@mazomoon.com">hello@mazomoon.com</a> · <a href="/">mazomoon.com</a></p>
   </footer>
@@ -157,21 +199,111 @@ const I={
   home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>',
   mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="13"/><path d="m3 7 9 7 9-7"/></svg>'
 };
-const links=[
-  {t:'Stickers',s:'Little reminders for everyday spaces',h:'https://www.amazon.co.uk/stores/page/73DFC740-CE20-4697-BA96-53EC28130B3A?'+MAAS,i:'sticker',tab:'var(--blue)'},
-  {t:'Kids journals',s:'Keepsake journals to fill and treasure',h:'https://www.amazon.co.uk/stores/page/C9FD7E12-0264-4604-9F63-3E4BF264284F?'+MAAS,i:'star',tab:'var(--honey)'},
-  {t:'Kids activity & drawing books',s:'Comics, stories and pages to doodle on',h:'https://www.amazon.co.uk/stores/page/05BEAA98-D95E-40D3-AAF7-9F004EDF1FA0?'+MAAS,i:'pencil',tab:'var(--sage)'},
-  {t:'Adult colouring books',s:'Slow pages to colour and wander through',h:'https://www.amazon.co.uk/stores/page/574CB505-1263-46CF-9804-2291B501D6C0?'+MAAS,i:'book',tab:'var(--plum)'},
-  {t:'Pens',s:'Fine needle tip gel pens in lots of colours',h:'https://www.amazon.co.uk/stores/page/E17B6F9E-EF57-4D12-8484-7519364938E0?'+MAAS,i:'pen',tab:'var(--blush)'},
-  {t:'Earbuds & sleep masks',s:'Soft NoiseBuds and masks for calmer rest',h:'https://www.amazon.co.uk/stores/page/507344C8-7E00-4174-8806-5BC9013998A9?'+MAAS,i:'moon',tab:'var(--blue)'},
-  {t:'Printable games',s:'Treasure hunts, escape rooms and colouring pages on Etsy',h:'/printables/',i:'star',tab:'var(--sage)',nw:1},
-  {t:'The Reading Corner',s:'My book blog. Honest reviews, plenty of tea',h:'/reading/',i:'cup',tab:'var(--honey)'},
-  {t:'Mazo Moon Amazon store',s:'Everything I make, all in one place',h:'https://www.amazon.co.uk/stores/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?'+MAAS,i:'bag',tab:'var(--blush)',hero:1},
-  {t:'mazomoon.com',s:'The main website',h:'/',i:'home',tab:'var(--sage)'}
-];
+const ST=id=>'https://www.amazon.co.uk/stores/page/'+id+'?'+MAAS;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=h=>/^https?:/.test(h);
-document.getElementById('links').innerHTML=links.map((l,k)=>`<li><a class="lk${l.hero?' hero':''}" href="${l.h}"${ext(l.h)?' target="_blank" rel="noopener"':''} style="--tab:${l.tab};--t:${(k%2?.6:-.6)}deg;--d:${(1.5+k*.08).toFixed(2)}s">
-  <span class="ic" aria-hidden="true">${I[l.i]}</span><span><b>${l.t}</b><small>${l.s}</small></span>${l.nw?'<span class="new">New</span>':''}</a></li>`).join('');
+const tgt=h=>ext(h)?' target="_blank" rel="noopener"':'';
+
+/* bookshelf: covers open to show a page inside */
+const books=[
+  ['The Storymaker\'s Journal','B0HP8HW6B5','storymakers-journal'],
+  ['The Storymaker\'s Comic Book','B0HQ58GQHC','storymakers-comic'],
+  ['A Cup of Somewhere Else','B0HQMNRV6L','cup-of-somewhere-else'],
+  ['The Storymaker\'s Video Game Book','B0HRW71GQ6','storymakers-video-game'],
+  ['The Storymaker\'s Theme Park Book','B0HSPHJPL1','storymakers-theme-park'],
+  ['The Storymaker\'s Video Channel Book','B0HSPH7BTR','storymakers-video-channel'],
+  ['A Little Everyday Magic','B0HR61HP7C','little-everyday-magic'],
+  ['Just One More Chapter','B0HR61TKFL','just-one-more-chapter'],
+  ['Cosy Little Lines','B0HWL914Z8','cosy-little-lines'],
+  ['Cosy Little Christmas Lines','B0HWLD65GY','cosy-little-christmas-lines'],
+  ['My Literary Wonderland','B0HX25XNNK','my-literary-wonderland'],
+  ['My Adventure Travel Journal','B0HNY91X4S','adventure-travel-journal'],
+  ['Our Journey Together','B0HNXQFDD2','our-journey-together'],
+  ['The Year I Started Secondary School','B0HPGTGRH9','started-secondary']
+];
+document.getElementById('row').innerHTML=books.map(([n,a,img])=>`<a class="bk" href="${AMZ(a)}" target="_blank" rel="noopener" data-product="${n}">
+  <span class="cv"><img class="pg" src="../img/inside-${img}.jpg" alt="" loading="lazy"><img class="fr" src="../img/${img}.jpg" alt="${n} cover" loading="lazy"></span>
+  <b>${n}</b><small>Buy on Amazon ›</small></a>`).join('');
+if(!reduce && 'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && e.intersectionRatio>.9){ e.target.classList.add('peek'); setTimeout(()=>e.target.classList.remove('peek'),1200); } }),{root:document.getElementById('row'),threshold:[.9]});
+  document.querySelectorAll('.bk').forEach(b=>io.observe(b));
+}
+
+/* MOST LOVED: the two biggest ranges, with real photos */
+const loved=[
+  {t:'Shop Pens & Highlighters',s:'Gel pens, pattern pens & metallics',h:ST('E17B6F9E-EF57-4D12-8484-7519364938E0'),img:'pens',tab:'var(--blush)'},
+  {t:'Shop Stickers',s:'Bookish, affirmations & holographic',h:ST('73DFC740-CE20-4697-BA96-53EC28130B3A'),img:'stickers',tab:'var(--blue)'}
+];
+document.getElementById('loved').innerHTML=loved.map((l,k)=>`<a class="lv" href="${l.h}"${tgt(l.h)} data-product="${esc(l.t)}" style="--tab:${l.tab};--d:${(1.3+k*.1).toFixed(2)}s">
+  <img src="../img/links/${l.img}.jpg" alt="" width="360" height="360"><span><b>${esc(l.t)}</b><small>${esc(l.s)}</small><em>Explore the collection ›</em></span></a>`).join('');
+
+/* FIND WHAT YOU'RE LOOKING FOR */
+const links=[
+  {t:'Children\'s Journals',s:'Keepsakes, stories & memories to treasure',h:ST('C9FD7E12-0264-4604-9F63-3E4BF264284F'),img:'kids-journals',tab:'var(--honey)'},
+  {t:'Children\'s Activity & Drawing Books',s:'Comics, games & pages to design and doodle',h:ST('05BEAA98-D95E-40D3-AAF7-9F004EDF1FA0'),img:'activity',tab:'var(--sage)'},
+  {t:'Adult Colouring Books',s:'Cosy, slow pages to colour and wander through',h:ST('574CB505-1263-46CF-9804-2291B501D6C0'),img:'colouring',tab:'var(--plum)'},
+  {t:'Printable Games & Escape Rooms',s:'Treasure hunts, escape rooms & colouring pages on Etsy',h:'/printables/',img:'printables',tab:'var(--sage)',nw:1},
+  {t:'Sleep & Relaxation Essentials',s:'Soft NoiseBud earplugs & eye masks',h:ST('507344C8-7E00-4174-8806-5BC9013998A9'),img:'sleep',tab:'var(--blue)'},
+  {t:'Shop Everything on Amazon',s:'The complete Mazo Moon collection',h:ST('298754B3-2DA8-49CE-B163-4EA6E7FEA0E0'),i:'bag',tab:'var(--blush)',hero:1}
+];
+/* A LITTLE MORE TO EXPLORE */
+const more=[
+  {t:'Book Reviews & Recommendations',s:'The Reading Corner: honest reviews, plenty of tea',h:'/reading/',i:'cup',tab:'var(--honey)'},
+  {t:'Explore the Mazo Moon Website',s:'Every product, printable and story in one place',h:'/',i:'home',tab:'var(--sage)'}
+];
+const row=(l,k,d0)=>`<li><a class="lk${l.hero?' hero':''}" href="${l.h}"${tgt(l.h)} data-product="${esc(l.t)}" style="--tab:${l.tab};--t:${(k%2?.6:-.6)}deg;--d:${(d0+k*.07).toFixed(2)}s">
+  ${l.img?`<img class="ph" src="../img/links/${l.img}.jpg" alt="" width="52" height="52" loading="lazy">`:`<span class="ic" aria-hidden="true">${I[l.i]}</span>`}<span><b>${esc(l.t)}</b><small>${esc(l.s)}</small></span>${l.nw?'<span class="new">New</span>':'<span class="ar" aria-hidden="true">›</span>'}</a></li>`;
+document.getElementById('links').innerHTML=links.map((l,k)=>row(l,k,1.5)).join('');
+document.getElementById('more').innerHTML=more.map((l,k)=>row(l,k,1.9)).join('');
+
+/* FEATURED: match the link to the post people just watched.
+   Link to mazomoon.com/links/?f=pattern-pens (any key below) from a post and that product shows first.
+   With no ?f=, DEFAULT_FEATURE shows (set it to '' to hide the box). Add &utm_source=tiktok or instagram to see which app sent the clicks. */
+const DEFAULT_FEATURE='literary-wonderland';
+const DP=a=>AMZ(a);
+const F={
+  /* pens */
+  'needle-pens':{t:'Needle Tip Gel Pens',s:'Fine lines, clean notes. 3-pack.',h:DP('B0FY3R7ZVM'),img:'links/f-needle-pens'},
+  'pattern-pens':{t:'Pattern Line Pens',s:'Borders and doodles in one stroke. 6 colours.',h:DP('B0FY4B2PTR'),img:'links/f-pattern-pens'},
+  'brush-pens':{t:'Metallic Brush Pens',s:'Gold, silver and a little shimmer.',h:DP('B0FY439TS9'),img:'links/f-brush-pens'},
+  'gel-pens':{t:'Gel Pen Set, 18 colours',s:'Pick your colour for every page.',h:DP('B0FQ4DKYMD'),img:'links/f-gel-set'},
+  'pens':{t:'Pens & Highlighters',s:'Gel pens, pattern pens & metallics.',h:ST('E17B6F9E-EF57-4D12-8484-7519364938E0'),img:'links/pens',k:'From our latest video'},
+  /* stickers */
+  'holo':{t:'Holographic Glitter Stickers',s:'Moths, moons and butterflies that catch the light.',h:DP('B0FQ42GN9B'),img:'links/f-holo'},
+  'pink-holo':{t:'Pink Holographic Affirmations',s:'Kind words that shimmer. 50 stickers.',h:DP('B0HNR845Q3'),img:'links/f-pink-holo'},
+  'christmas-stickers':{t:'Christmas Bear Stickers',s:'Bears in Santa hats for cards and wrapping.',h:DP('B0HNQZQ3S3'),img:'links/f-xmas-bear'},
+  'affirmation':{t:'Positive Affirmation Stickers',s:'Little reminders for planners and bottles.',h:DP('B0FY7V22J1'),img:'links/f-affirmation'},
+  'bookish-witch':{t:'Bookish Witch Stickers',s:'Potions and paperbacks. 50 stickers.',h:DP('B0GWFX6BHX'),img:'links/f-bookish-witch'},
+  'dark-romance':{t:'Dark Romance Reader Stickers',s:'For your book stack and Kindle.',h:DP('B0FQ43L496'),img:'links/f-dark-romance'},
+  'stickers':{t:'Stickers',s:'Bookish, affirmations & holographic.',h:ST('73DFC740-CE20-4697-BA96-53EC28130B3A'),img:'links/stickers'},
+  /* sleep + printables */
+  'noisebuds':{t:'NoiseBud Earplugs',s:'Soft silicone earplugs for calmer rest.',h:ST('507344C8-7E00-4174-8806-5BC9013998A9'),img:'links/f-noisebud'},
+  'colouring-pages':{t:'Printable Colouring Pages',s:'Instant download packs on Etsy.',h:'/printables/',img:'links/f-colouring-pages'},
+  'escape-rooms':{t:'Printable Escape Rooms',s:'Print-and-play games for families.',h:'/printables/',img:'links/printables'}
+};
+/* books: key -> [name, ASIN, cover image], from the shelf below */
+const BK={comic:'storymakers-comic',storymaker:'storymakers-journal',football:'storymakers-football-club','video-game':'storymakers-video-game','theme-park':'storymakers-theme-park',
+  'video-channel':'storymakers-video-channel',cup:'cup-of-somewhere-else',magic:'little-everyday-magic',jomc:'just-one-more-chapter','cosy-lines':'cosy-little-lines',
+  'cosy-christmas':'cosy-little-christmas-lines','literary-wonderland':'my-literary-wonderland',travel:'adventure-travel-journal',journey:'our-journey-together',secondary:'started-secondary'};
+const q=new URLSearchParams(location.search), fk=(q.get('f')||'').toLowerCase(), key=(F[fk]||BK[fk])?fk:DEFAULT_FEATURE;
+let fe=F[key];
+if(!fe && BK[key]){ const b=books.find(x=>x[2]===BK[key]); if(b) fe={t:b[0],s:'Look inside and buy on Amazon.',h:DP(b[1]),img:b[2],cover:1,k:key===DEFAULT_FEATURE&&!q.get('f')?'Just published':'Seen it in our latest post?'}; }
+if(fe){
+  const el=document.getElementById('feat'), fromPost=!!F[fk]||!!BK[fk];
+  el.href=fe.h; if(!ext(fe.h)){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+  el.setAttribute('data-product',fe.t); el.dataset.key=key;
+  el.innerHTML=`<img class="${fe.cover?'cover':''}" src="../img/${fe.img}.jpg" alt=""><span><span class="k">${esc(fe.k||(fromPost?'Seen it in our latest video?':'Featured'))}</span><b>${esc(fe.t)}</b><small>${esc(fe.s)}</small><span class="go">${ext(fe.h)?'Shop it here ›':'Take a look ›'}</span></span>`;
+  el.hidden=false;
+}
+
+/* one link_click per tap, with the link and the section it was in (only sent if the visitor accepted cookies) */
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('main a[href]'); if(!a||!window.mmTrack) return;
+  const sec=a.closest('[data-where]');
+  window.mmTrack('link_click',{link_text:(a.getAttribute('data-product')||a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100),
+    link_section:sec?sec.getAttribute('data-where'):'links: footer',link_url:a.href.split('?')[0],featured:a.dataset.key||'',
+    source:q.get('utm_source')||'',outbound:ext(a.getAttribute('href')),page_path:location.pathname,transport_type:'beacon'});
+},true);
 
 /* stickers around the wordmark: drag them, or tap to send them somewhere new */
 const top=document.getElementById('top');
@@ -212,30 +344,6 @@ let last=-1; const draw=()=>{ let n; do{ n=Math.floor(Math.random()*notes.length
 card.addEventListener('click',()=>{ if(!card.classList.contains('open')){ draw(); card.classList.add('open'); again.hidden=false; } });
 again.addEventListener('click',()=>{ card.classList.remove('open'); setTimeout(()=>{ draw(); card.classList.add('open'); }, reduce?0:500); });
 
-/* bookshelf: covers open to show a page inside */
-const books=[
-  ['The Storymaker\'s Journal','B0HP8HW6B5','storymakers-journal'],
-  ['The Storymaker\'s Comic Book','B0HQ58GQHC','storymakers-comic'],
-  ['A Cup of Somewhere Else','B0HQMNRV6L','cup-of-somewhere-else'],
-  ['The Storymaker\'s Video Game Book','B0HRW71GQ6','storymakers-video-game'],
-  ['The Storymaker\'s Theme Park Book','B0HSPHJPL1','storymakers-theme-park'],
-  ['The Storymaker\'s Video Channel Book','B0HSPH7BTR','storymakers-video-channel'],
-  ['A Little Everyday Magic','B0HR61HP7C','little-everyday-magic'],
-  ['Just One More Chapter','B0HR61TKFL','just-one-more-chapter'],
-  ['Cosy Little Lines','B0HWL914Z8','cosy-little-lines'],
-  ['Cosy Little Christmas Lines','B0HWLD65GY','cosy-little-christmas-lines'],
-  ['My Literary Wonderland','B0HX25XNNK','my-literary-wonderland'],
-  ['My Adventure Travel Journal','B0HNY91X4S','adventure-travel-journal'],
-  ['Our Journey Together','B0HNXQFDD2','our-journey-together'],
-  ['The Year I Started Secondary School','B0HPGTGRH9','started-secondary']
-];
-document.getElementById('row').innerHTML=books.map(([n,a,img])=>`<a class="bk" href="${AMZ(a)}" target="_blank" rel="noopener">
-  <span class="cv"><img class="pg" src="../img/inside-${img}.jpg" alt="" loading="lazy"><img class="fr" src="../img/${img}.jpg" alt="${n} cover" loading="lazy"></span>
-  <b>${n}</b><small>Buy on Amazon</small></a>`).join('');
-if(!reduce && 'IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting && e.intersectionRatio>.9){ e.target.classList.add('peek'); setTimeout(()=>e.target.classList.remove('peek'),1200); } }),{root:document.getElementById('row'),threshold:[.9]});
-  document.querySelectorAll('.bk').forEach(b=>io.observe(b));
-}
 
 /* Yorkshire clock */
 const clock=document.getElementById('clock');
