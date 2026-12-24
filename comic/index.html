@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://www.mazomoon.com/comic/">
 <meta property="og:image" content="https://www.mazomoon.com/img/storymakers-comic.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1e1c3b">
+<meta name="theme-color" content="#563747">
 <link rel="icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,9 +21,9 @@
 /* The Storymaker's Comic Book landing page (/comic/). Hand-written, not made by tools/build_pages.py.
    The block colour and ink come from the book's cover. */
 :root{
-  --block:#1e1c3b; --block-deep:#131229; --ink:#d9b88a;
-  --surface:#f7f4ef; --sunken:#ece6df; --text:#434342; --muted:#675f5b; --soft:#8a7c73; --accent:#705b65;
-  --hairline:#d9d2cb; --on-block:#e9e3da; --action:#434342; --on-action:#f7f4ef; --focus:#80615f;
+  --block:#563747; --block-deep:#452b39; --ink:#e3c49a;
+  --surface:#faf9f7; --sunken:#f3eaed; --text:#302d30; --muted:#5e585d; --soft:#8a7c73; --accent:#80615f;
+  --hairline:#e2dadd; --on-block:#f3eaed; --action:#302d30; --on-action:#faf9f7; --focus:#80615f;
   --display:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -111,8 +111,8 @@ h2.serif{font-size:30px;line-height:34px}
 .track img{width:100%;aspect-ratio:1200/861;object-fit:cover;border-radius:6px;box-shadow:0 24px 34px -16px rgba(5,4,20,.7)}
 .track figcaption{font-size:14px;line-height:21px}
 .flip-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(247,244,239,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
-.flip-nav button:hover{background:rgba(247,244,239,.1)}
+.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,249,247,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
+.flip-nav button:hover{background:rgba(250,249,247,.1)}
 .flip-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:27px;line-height:34px;text-wrap:balance}
 .who{display:flex;align-items:center;gap:12px;margin-top:18px}
@@ -151,7 +151,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 
 .reviews h2{margin-bottom:16px}
 .rev-grid{display:grid;gap:12px}
-.rev-grid figure{margin:0;padding:20px;border:1px solid var(--hairline);border-radius:6px;background:#fbf9f6;display:flex;flex-direction:column;gap:8px}
+.rev-grid figure{margin:0;padding:20px;border:1px solid var(--hairline);border-radius:6px;background:#ffffff;display:flex;flex-direction:column;gap:8px}
 .stars{color:#80615f;letter-spacing:.12em;font-size:14px;line-height:18px}
 .rev-grid h3{font-weight:500;font-size:15px;line-height:22px}
 .rev-grid blockquote{font-family:var(--sans);font-style:normal;font-size:14px;line-height:22px;color:var(--muted);text-wrap:pretty}
@@ -221,7 +221,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
         <p class="by">Designed by Rebecca in Yorkshire</p>
       </div>
       <div class="row">
-        <div><div class="price">£7.99</div><div class="fmt">Paperback</div></div>
+        <div><div class="price">£9.59</div><div class="fmt">Paperback</div></div>
         <div class="thumbs" role="group" aria-label="Look inside">
           <button type="button" aria-pressed="true" aria-label="Show the cover" data-src="/img/storymakers-comic.jpg" data-alt="The Storymaker’s Comic Book cover"><img src="/img/storymakers-comic.jpg" alt=""></button>
           <button type="button" aria-pressed="false" aria-label="Show the comic panels" data-src="/img/sales/storymakers-comic/spread-010.jpg" data-alt="Two pages of ready-drawn comic panels in different layouts"><img src="/img/sales/storymakers-comic/spread-010.jpg" alt="" loading="lazy"></button>
@@ -285,13 +285,13 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
     <div class="kit">
       <div><p class="label">Complete the set</p><h2 class="serif" id="kitH">The little storyteller’s kit</h2></div>
       <div class="kit-items">
-        <a href="https://www.amazon.co.uk/dp/B0HQ58GQHC?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-kit"><img src="/img/storymakers-comic.jpg" alt="" loading="lazy">Comic Book<small>£7.99</small></a>
+        <a href="https://www.amazon.co.uk/dp/B0HQ58GQHC?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-kit"><img src="/img/storymakers-comic.jpg" alt="" loading="lazy">Comic Book<small>£9.59</small></a>
         <span class="plus" aria-hidden="true">+</span>
-        <a href="/products/storymakers-journal/"><img src="/img/storymakers-journal.jpg" alt="" loading="lazy">Storymaker’s Journal<small>£7.99</small></a>
+        <a href="/products/storymakers-journal/"><img src="/img/storymakers-journal.jpg" alt="" loading="lazy">Storymaker’s Journal<small>£11.99</small></a>
         <span class="plus" aria-hidden="true">+</span>
         <a href="/products/needle-tip-gel-pens/"><img src="/img/sales/needle-tip-gel-pens/01.jpg" alt="" loading="lazy">Needle Tip Gel Pens<small>£6.99</small></a>
       </div>
-      <a class="cta" href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-kit-store">Find all three in my Amazon shop<span>£22.97</span></a>
+      <a class="cta" href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-kit-store">Find all three in my Amazon shop<span>£28.57</span></a>
     </div>
     <div class="trust">
       <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>Delivered by Amazon</div>
@@ -312,7 +312,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
     <div class="wrap">
       <h2 id="closeH">Twelve comics are waiting.</h2>
       <p>All they need is a pencil and a hero.</p>
-      <a class="cta light" href="https://www.amazon.co.uk/dp/B0HQ58GQHC?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-close">Buy on Amazon · £7.99<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <a class="cta light" href="https://www.amazon.co.uk/dp/B0HQ58GQHC?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-close">Buy on Amazon · £9.59<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 </main>
@@ -326,7 +326,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 
 <div class="buybar" id="buybar">
   <img src="/img/storymakers-comic.jpg" alt="">
-  <div><b>Storymaker’s Comic Book</b><span>£7.99 · Paperback</span></div>
+  <div><b>Storymaker’s Comic Book</b><span>£9.59 · Paperback</span></div>
   <a href="https://www.amazon.co.uk/dp/B0HQ58GQHC?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="comic-bar">Buy</a>
 </div>
 

@@ -10,7 +10,7 @@ The "luxe" block (everything else comes from the normal fields of the json):
   "benefits": four [icon, "two words"] pairs; icons are the keys of ICONS below
   "gift":     one line under the price (optional)
   "kit":      the heading of the "Complete the set" box (optional); the set is this product plus the first two "related"
-  "block", "ink": colours for the colour block and the giant word (optional, default navy and gold)
+  "block", "ink": colours for the colour block and the giant word (optional, default blackberry and gold)
 A second Amazon ASIN in "hardcover" adds a Paperback / Hardcover choice.
 Real customer reviews only, in "quotes": [{"title": "...", "text": "...", "stars": 5}].
 """
@@ -127,7 +127,7 @@ def page(p, by_slug, url, ld, amz, price, maas_store, css_v):
     word = L['word']
     style = ''
     if L.get('block') or L.get('ink'):
-        style = f' style="--block:{e(L.get("block", "#1e1c3b"))};--ink:{e(L.get("ink", "#d9b88a"))}' + (f';--block-deep:{e(L["deep"])}' if L.get('deep') else '') + '"'
+        style = f' style="--block:{e(L.get("block", "#563747"))};--ink:{e(L.get("ink", "#e3c49a"))}' + (f';--block-deep:{e(L["deep"])}' if L.get('deep') else '') + '"'
 
     def thumb(src, alt, pressed):
         w, h = _size(src)
@@ -250,7 +250,7 @@ def page(p, by_slug, url, ld, amz, price, maas_store, css_v):
 <meta property="og:image" content="https://www.mazomoon.com{e(cover)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="pinterest-rich-pin" content="true">
-<meta name="theme-color" content="{e(L.get('block', '#1e1c3b'))}">
+<meta name="theme-color" content="{e(L.get('block', '#563747'))}">
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">

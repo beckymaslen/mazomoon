@@ -1100,7 +1100,7 @@ function openMenu(){
     <section class="mgrp mplay" aria-label="Take a little break"><h3 class="eyebrow">Take a Little Break</h3><ul>
       ${[['notebook','Doodle'], ['stickers','Sticker Playground'], ['puzzle','Moon & Stars']].map(pill).join('')}</ul></section>
     <nav class="mgrp mabout" aria-label="About Mazo Moon"><h3 class="eyebrow">About Mazo Moon</h3><ul>
-      ${[['/our-story/','Our Story'], ['/our-story/#contact','Contact']].map(link).join('')}</ul></nav>
+      ${[['/','Home page'], ['/our-story/','Our Story'], ['/our-story/#contact','Contact']].map(link).join('')}</ul></nav>
     <div class="mctl" role="group" aria-label="Appearance"><span class="eyebrow">Appearance</span>
       <span class="seg"><button type="button" data-mode="day" aria-pressed="${!night}">Day</button><button type="button" data-mode="night" aria-pressed="${night}">Night</button></span></div>
     <div class="mfoot"><p class="mlegal"><a href="/privacy/">Privacy</a>·<a href="/cookies/">Cookies</a>·<a href="/cookies/" data-cookie-settings>Cookie settings</a>·<a href="/terms/">Terms</a></p>
@@ -1215,5 +1215,7 @@ function drawSpot(){
     setTimeout(() => { if (!$('#b3')) return; b3go(1); setTimeout(() => $('#b3') && b3go(1), reduce ? 0 : 1100); }, reduce ? 0 : 700); });
   el.querySelector('[data-x]').addEventListener('click', () => { store.set('mm-spot', '0'); el.remove(); $('#hots .hot')?.focus({ preventScroll:true }); });
 }
-if (store.get('mm-seen')) { intro.classList.add('gone'); intro.setAttribute('aria-hidden', 'true'); drawSpot(); } else runWelcome(() => { riseIntro(); $('#enter').focus({ preventScroll:true }); });
+// the desk has its own page now (/desk/), so visitors go straight in: no welcome screen to wait for
+intro.classList.add('gone'); intro.setAttribute('aria-hidden', 'true');
+if (store.get('mm-seen')) drawSpot(); else enterDesk(false);
 })();

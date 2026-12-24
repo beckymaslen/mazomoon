@@ -18,6 +18,7 @@ import re, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import blog  # noqa: E402  the reviews and blog posts
 import sales  # noqa: E402  the product sales pages (/products/...)
+import home  # noqa: E402  the home page tiles
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://www.mazomoon.com'
@@ -147,9 +148,11 @@ def main():
     posts = blog.write(b, src, show, meta)  # {url: (lastmod, [images])} for the sitemap
     for u, im in sales.write().items():  # product sales pages
         posts.setdefault(u, ('', im))
-    desk = write_desk(b.reviews)
-    # unknown addresses show the desk, marked so search engines don't index them
-    open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(desk.replace('<!--meta-start-->', '<meta name="robots" content="noindex">\n<!--meta-start-->', 1))
+    write_desk(b.reviews)
+    page = write_home(b.reviews)
+    urls.append(SITE + '/desk/')
+    # unknown addresses show the home page, marked so search engines don't index them
+    open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(page.replace('<!--meta-start-->', '<meta name="robots" content="noindex">\n<!--meta-start-->', 1))
     for p in ('privacy', 'cookies', 'terms', 'comic'):  # comic/ is a hand-written landing page
         urls.append(f'{SITE}/{p}/')
     mod = {u: (lm, im) for u, (lm, im) in posts.items()}
@@ -169,28 +172,43 @@ def main():
 
 
 HOME_TITLE = 'Mazo Moon | Journals, colouring and stationery from Yorkshire'
-HOME_DESC = 'Mazo Moon is a Yorkshire family business making journals, colouring books and stationery. Make a little space for you.'
+HOME_DESC = 'Keepsake journals, colouring books, make-your-own activity books for children, pens and stickers, designed by Rebecca in Yorkshire. Sold through Amazon and Etsy.'
+DESK_TITLE = 'Rebecca\'s desk | Mazo Moon'
+DESK_DESC = 'An illustrated version of Rebecca\'s desk at Mazo Moon: open the journals, take a book off the shelf and switch on the lamp.'
+ORG = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Mazo Moon', 'legalName': 'Mazo Moon Ltd',
+       'url': SITE + '/', 'logo': SITE + '/img/favicon.png', 'email': 'hello@mazomoon.com',
+       'sameAs': ['https://www.instagram.com/mazomoon', 'https://uk.pinterest.com/mazomoon',
+                  'https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0',
+                  'https://www.etsy.com/uk/shop/MazoMoon']}
 
 
-def write_desk(posts):
-    """index.html: the desk home page, and desk/reviews.js with the published reviews for its bookshelf."""
-    body = open(os.path.join(ROOT, 'src', 'desk-body.html'), encoding='utf-8').read()
-    org = {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'Mazo Moon', 'legalName': 'Mazo Moon Ltd',
-           'url': SITE + '/', 'logo': SITE + '/img/favicon.png', 'email': 'hello@mazomoon.com',
-           'sameAs': ['https://www.instagram.com/mazomoon', 'https://uk.pinterest.com/mazomoon',
-                      'https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0',
-                      'https://www.etsy.com/uk/shop/MazoMoon']}
-    head = f'''<!doctype html>
+def head_html(title, desc, url, extra=''):
+    return f'''<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(HOME_TITLE)}</title>
-{meta(HOME_TITLE, HOME_DESC, SITE + '/', extra=chr(10) + '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>')}
+<title>{html.escape(title)}</title>
+{meta(title, desc, url, extra=extra)}
 <link rel="icon" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/favicon.png">
 <script src="/consent.js" defer></script>
 '''
+
+
+def write_home(posts):
+    """index.html: the editorial home page from src/home.html (rules in DESIGN.md). Product tiles come from content/sales."""
+    body = home.fill(open(os.path.join(ROOT, 'src', 'home.html'), encoding='utf-8').read(), posts)
+    ld = chr(10) + '<script type="application/ld+json">' + json.dumps(ORG, ensure_ascii=False) + '</script>'
+    out = head_html(HOME_TITLE, HOME_DESC, SITE + '/', ld) + body + '\n</body>\n</html>\n'
+    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
+    return out
+
+
+def write_desk(posts):
+    """desk/index.html: the interactive desk, and desk/reviews.js with the published reviews for its bookshelf."""
+    body = open(os.path.join(ROOT, 'src', 'desk-body.html'), encoding='utf-8').read()
+    head = head_html(DESK_TITLE, DESK_DESC, SITE + '/desk/')
     revs = [{'slug': p['slug'], 'book': p['book'], 'title': p['title'], 'url': f'/reading/{p["slug"]}/', 'rating': p['rating'],
              'spoilers': bool(p['spoilers']), 'date': p['nice'], 'iso': p['date'], 'excerpt': p['excerpt'], 'html': p['body']} for p in posts]
     open(os.path.join(ROOT, 'desk', 'reviews.js'), 'w', encoding='utf-8').write(
@@ -201,7 +219,7 @@ def write_desk(posts):
         tag = hashlib.md5(open(os.path.join(ROOT, 'desk', name), 'rb').read()).hexdigest()[:10]
         body = re.sub(r'src="/desk/' + re.escape(name) + r'(\?v=[0-9a-f]+)?"', f'src="/desk/{name}?v={tag}"', body)
     out = head + body.replace('\n<noscript>', '\n</head>\n<body>\n<noscript>', 1) + '\n</body>\n</html>\n'
-    open(os.path.join(ROOT, 'index.html'), 'w', encoding='utf-8').write(out)
+    open(os.path.join(ROOT, 'desk', 'index.html'), 'w', encoding='utf-8').write(out)
     return out
 
 

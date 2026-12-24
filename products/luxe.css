@@ -1,9 +1,9 @@
 /* Luxe product pages (/products/<slug>/ when the json has a "luxe" block), written by tools/luxe.py.
    Same design as the hand-written /comic/ page. Block colour and ink can be set per product in luxe.block / luxe.ink. */
 :root{
-  --block:#1e1c3b; --block-deep:#131229; --ink:#d9b88a;
-  --surface:#f7f4ef; --sunken:#ece6df; --text:#434342; --muted:#675f5b; --soft:#8a7c73; --accent:#705b65;
-  --hairline:#d9d2cb; --on-block:#e9e3da; --action:#434342; --on-action:#f7f4ef; --focus:#80615f;
+  --block:#563747; --block-deep:#452b39; --ink:#e3c49a;
+  --surface:#faf9f7; --sunken:#f3eaed; --text:#302d30; --muted:#5e585d; --soft:#7a7178; --accent:#80615f;
+  --hairline:#e2dadd; --on-block:#f3eaed; --action:#302d30; --on-action:#faf9f7; --focus:#80615f;
   --display:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -18,14 +18,14 @@ p,h1,h2,h3{margin:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-9999px;top:8px;z-index:30;background:var(--action);color:var(--on-action);padding:8px 14px}
 .skip:focus{left:8px}
-.label{font:500 10px/14px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.label{font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase}
 .serif{font-family:var(--display);font-weight:500}
 .wordmark{display:block;aspect-ratio:900/124;background:currentColor;-webkit-mask:url(/img/wordmark-mask.png) center/contain no-repeat;mask:url(/img/wordmark-mask.png) center/contain no-repeat}
 .ico{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 
 /* buttons */
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border-radius:4px;background:var(--action);color:var(--on-action);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.02em;transition:transform .12s ease,background-color .2s ease}
-.cta:hover{background:#2f2f2e}
+.cta:hover{background:#302d30}
 .cta:active{transform:scale(.98)}
 .cta svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .cta:hover svg{transform:translateX(3px)}
@@ -94,15 +94,15 @@ h2.serif{font-size:30px;line-height:34px}
 .track img{width:100%;aspect-ratio:1200/861;object-fit:cover;border-radius:6px;box-shadow:0 24px 34px -16px rgba(5,4,20,.7)}
 .track figcaption{font-size:14px;line-height:21px}
 .flip-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(247,244,239,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
-.flip-nav button:hover{background:rgba(247,244,239,.1)}
+.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,249,247,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
+.flip-nav button:hover{background:rgba(250,249,247,.1)}
 .flip-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:27px;line-height:34px;text-wrap:balance}
 .who{display:flex;align-items:center;gap:12px;margin-top:18px}
 .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .who b{display:block;font-weight:500;font-size:14px;line-height:20px}
 .who span{font-size:12px;line-height:16px;color:var(--muted)}
-.kit{background:var(--sunken);border-radius:8px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
+.kit{background:var(--sunken);border-radius:2px;padding:24px 18px;display:flex;flex-direction:column;gap:16px}
 .kit .label{color:var(--accent)}
 .kit .cta{font-size:14px;letter-spacing:0}
 .kit h2{font-size:26px;line-height:30px;margin-top:4px}
@@ -134,7 +134,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 
 .reviews h2{margin-bottom:16px}
 .rev-grid{display:grid;gap:12px}
-.rev-grid figure{margin:0;padding:20px;border:1px solid var(--hairline);border-radius:6px;background:#fbf9f6;display:flex;flex-direction:column;gap:8px}
+.rev-grid figure{margin:0;padding:18px 0 0;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:8px}
 .stars{color:#80615f;letter-spacing:.12em;font-size:14px;line-height:18px}
 .rev-grid h3{font-weight:500;font-size:15px;line-height:22px}
 .rev-grid blockquote{font-family:var(--sans);font-style:normal;font-size:14px;line-height:22px;color:var(--muted);text-wrap:pretty}
@@ -166,7 +166,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 .buybar img{width:30px;height:42px;object-fit:cover;border-radius:2px;margin-left:4px}
 .buybar div{flex:1;min-width:0;display:flex;flex-direction:column}
 .buybar b{font-weight:500;font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.buybar span{font-size:12px;line-height:16px;color:#d6cfc8}
+.buybar span{font-size:12px;line-height:16px;color:#ddd4d8}
 .buybar a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:4px;background:var(--surface);color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
 
 /* desktop: colour block on the left, buying on the right */
@@ -203,7 +203,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 .colours .sw[aria-pressed="true"]{outline:2px solid var(--text);outline-offset:2px}
 
 /* coming soon: the sign-up form */
-.soon-form .notify{display:grid;gap:10px;background:var(--sunken);border-radius:8px;padding:24px 18px}
+.soon-form .notify{display:grid;gap:10px;background:var(--sunken);border-radius:2px;padding:24px 18px}
 .soon-form input[type=email]{min-height:48px;padding:0 14px;border:1px solid var(--hairline);border-radius:4px;font:inherit;background:#fff}
 .soon-form .btn{min-height:52px;border:0;border-radius:4px;background:var(--action);color:var(--on-action);font:500 15px var(--sans);cursor:pointer}
 .soon-form .caption{font-size:13px;color:var(--muted);line-height:20px}

@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{var m=localStorage.getItem("mm-mode");if(m)document.documentElement.dataset.theme=m==="night"?"dark":"light"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <base href="/">
 <!--meta-start-->
@@ -27,29 +28,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Cinzel:wght@700&family=Playfair+Display:wght@600&display=swap">
 <style>
-/* Layout: one calm editorial column on warm ivory, square colour-blocks frame products, one rosewood band per view. Tokens from the MazoMoon design system. */
+/* Section pages. Palette and rules: DESIGN.md (Porcelain, Ink, Blackberry, Faded Blush; no beige). */
 :root{
-  --surface:#f7f4ef; --surface-raised:#fbf9f6; --surface-sunken:#e7e2dc; --surface-inverse:#434342;
-  --surface-feature:#80615f; --text:#434342; --text-muted:#675f5b; --text-accent:#705b65;
-  --text-on-inverse:#f7f4ef; --text-on-feature:#f7f4ef; --accent:#967a85; --taupe:#b4a69d;
-  --action:#434342; --on-action:#f7f4ef; --hairline:#d9d2cb; --border-strong:#8a7c73; --focus:#80615f;
+  --surface:#faf9f7; --surface-raised:#ffffff; --surface-sunken:#f3eaed; --surface-inverse:#302d30;
+  --surface-feature:#563747; --text:#302d30; --text-muted:#5e585d; --text-accent:#80615f;
+  --text-on-inverse:#faf9f7; --text-on-feature:#faf9f7; --accent:#80615f; --taupe:#b3a7ad;
+  --action:#302d30; --on-action:#faf9f7; --hairline:#e2dadd; --border-strong:#8c8389; --focus:#80615f;
   /* product colours: only inside product art, never the brand frame */
-  --p-sage:#a9b39c; --p-blue:#a3b2bf; --p-blush:#dcbcb3; --p-honey:#d4b47e; --p-plum:#8c7282; --p-paper:#fdfbf7; --p-ink:#434342;
+  --p-sage:#a9b39c; --p-blue:#a3b2bf; --p-blush:#dcbcb3; --p-honey:#d4b47e; --p-plum:#8c7282; --p-paper:#fdfcfb; --p-ink:#302d30;
   --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --r-sm:2px; --r-md:4px;
-  --wrap:1120px;
+  --r-sm:2px; --r-md:2px;
+  --wrap:1180px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --surface:#303133; --surface-raised:#3a3b3c; --surface-sunken:#434342; --surface-inverse:#f7f4ef;
-  --text:#f7f4ef; --text-muted:#b9b0aa; --text-accent:#c4a9b4; --text-on-inverse:#303133;
-  --accent:#c4a9b4; --taupe:#6c625c; --action:#f7f4ef; --on-action:#303133; --hairline:#4d4e4f; --border-strong:#8f8580; --focus:#c4a9b4;
-  --p-paper:#efebe4; color-scheme:dark}}
+  --surface:#302d30; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#faf9f7;
+  --text:#faf9f7; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#302d30;
+  --accent:#e1c4d0; --taupe:#6c6268; --action:#faf9f7; --on-action:#302d30; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0;
+  --p-paper:#f3eff1; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --surface:#303133; --surface-raised:#3a3b3c; --surface-sunken:#434342; --surface-inverse:#f7f4ef;
-  --text:#f7f4ef; --text-muted:#b9b0aa; --text-accent:#c4a9b4; --text-on-inverse:#303133;
-  --accent:#c4a9b4; --taupe:#6c625c; --action:#f7f4ef; --on-action:#303133; --hairline:#4d4e4f; --border-strong:#8f8580; --focus:#c4a9b4;
-  --p-paper:#efebe4; color-scheme:dark}
+  --surface:#302d30; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#faf9f7;
+  --text:#faf9f7; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#302d30;
+  --accent:#e1c4d0; --taupe:#6c6268; --action:#faf9f7; --on-action:#302d30; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0;
+  --p-paper:#f3eff1; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -61,7 +62,7 @@ a{color:inherit}
 @media (max-width:600px){.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
 
 /* type */
-.label{font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--text-accent)}
+.label{font:italic 500 19px/24px var(--display);letter-spacing:0;color:var(--text-accent)}
 .d-xl,.d-l,.h,.t{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
 .d-xl{font-size:clamp(42px,6.4vw,68px);line-height:1.04;letter-spacing:-.01em}
 .d-l{font-size:clamp(32px,4.2vw,44px);line-height:1.12;letter-spacing:-.005em}
@@ -78,17 +79,24 @@ p{margin:0}
 
 /* header */
 header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--hairline)}
-.bar{display:flex;flex-direction:column;align-items:center;gap:18px;padding-block:22px 12px}
-.bar .wordmark{width:200px}
+.bar{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:28px;padding-block:16px;max-width:1340px}
+@media (min-width:1321px){nav.main ul{justify-content:flex-end!important;flex-wrap:nowrap!important;gap:18px!important;white-space:nowrap}nav.main a{font-size:14.5px}nav.main .ext:not(.ext-first):not(:last-child){display:none}nav.main .brk{display:none}nav.main .ext-first{margin-left:12px}nav.main .ext-first::before{display:none}nav.main .ext a{color:var(--text-muted)}}
+.bar .wordmark{width:150px}
 nav.main ul{justify-content:center}
 .wordmark{display:block;background:var(--text);-webkit-mask:url(img/wordmark-mask.png) center/contain no-repeat;mask:url(img/wordmark-mask.png) center/contain no-repeat;aspect-ratio:900/124;width:168px;flex:none}
 .wordmark span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:26px;flex-wrap:wrap}
-nav.main a{font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--text-muted);padding-block:6px;border-bottom:1px solid transparent}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
+nav.main a{font:400 15px/20px var(--sans);letter-spacing:0;text-decoration:none;color:var(--text-muted);padding-block:6px;border-bottom:1px solid transparent}
 nav.main a:hover{color:var(--text)}
 nav.main a[aria-current="page"]{color:var(--text);border-bottom-color:var(--accent)}
-.menu-btn{display:none;font:500 12px/16px var(--sans);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid var(--border-strong);color:var(--text);border-radius:var(--r-sm);padding:10px 14px;cursor:pointer}
-@media (max-width:1100px){
+nav.main .ext a::after{content:"\2197";display:inline-block;margin-left:4px;font-size:10px;letter-spacing:0;color:var(--accent)}
+nav.main .ext a{color:var(--text)}
+nav.main ul{row-gap:4px}
+nav.main .brk{flex-basis:100%;height:0}
+nav.main .ext-first::before{content:"Shop on";font:400 14px/16px var(--sans);letter-spacing:0;color:var(--text-muted);opacity:.8;margin-right:16px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.menu-btn{display:none;font:500 15px/16px var(--sans);letter-spacing:0;background:none;border:1px solid var(--border-strong);color:var(--text);border-radius:var(--r-sm);padding:10px 14px;cursor:pointer}
+@media (max-width:1320px){
   .bar{flex-direction:row;justify-content:space-between;align-items:center;padding-block:18px}
   .bar .wordmark{width:168px}
   .menu-btn{display:block}
@@ -98,6 +106,9 @@ nav.main a[aria-current="page"]{color:var(--text);border-bottom-color:var(--acce
   nav.main ul{flex-direction:column;gap:0;padding-bottom:8px}
   nav.main li a{display:block;padding:14px 0;border-bottom:1px solid var(--hairline)}
   nav.main a[aria-current="page"]{border-bottom-color:var(--hairline);color:var(--text-accent)}
+  nav.main .brk{display:none}
+  nav.main .ext-first{margin-top:14px}
+  nav.main .ext-first::before{display:block;margin:0;padding-bottom:4px}
 }
 
 /* buttons */
@@ -197,6 +208,9 @@ dl.facts dd{margin:0}
 .lt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding-block:28px;border-top:1px solid var(--hairline);align-items:start}
 .lt .art{aspect-ratio:1/1;background:var(--surface-sunken);position:relative;overflow:hidden}
 .lt .art svg{position:absolute;inset:0;width:100%;height:100%}
+.lt .art img{width:100%;height:100%;object-fit:cover}
+.lt.noart{grid-template-columns:minmax(0,1fr);padding-left:144px}
+@media (max-width:520px){.lt.noart{padding-left:0}}
 .lt-body{display:grid;gap:8px;min-width:0}
 .lt-top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .lt .btn-row{margin-top:8px}
@@ -238,7 +252,6 @@ footer.site .wordmark{background:var(--text-on-inverse);width:180px}
 .mock-note{background:var(--surface-sunken);font-size:13px;line-height:18px;color:var(--text-muted);text-align:center;padding-block:8px}
 
 @media (prefers-reduced-motion:no-preference){
-  section.page:not([hidden]) .rise{animation:rise .6s ease both}
   @keyframes rise{from{transform:translateY(8px);opacity:.6}to{transform:none;opacity:1}}
 }
 
@@ -331,13 +344,13 @@ button.pill:hover{border-color:var(--border-strong)}
   .chip{flex:none}
 }
 @media (max-width:520px){
-  #shopGrid,#bookGrid,#journalGrid,#colourGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
-  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small{display:none}
-  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s{font-size:13px}
-  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
-  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta{flex-wrap:wrap;gap:4px}
-  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek{display:none}
+  #shopGrid,#bookGrid,#journalGrid,#colourGrid,#createGrid,#stickerGrid,#penGrid,#huntGrid,#escapeGrid,#colourPrintGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t,#createGrid .card .t,#stickerGrid .card .t,#penGrid .card .t,#huntGrid .card .t,#escapeGrid .card .t,#colourPrintGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
+  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small,#createGrid .card .small,#stickerGrid .card .small,#penGrid .card .small,#huntGrid .card .small,#escapeGrid .card .small,#colourPrintGrid .card .small{display:none}
+  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s,#createGrid .card .strong-s,#stickerGrid .card .strong-s,#penGrid .card .strong-s,#huntGrid .card .strong-s,#escapeGrid .card .strong-s,#colourPrintGrid .card .strong-s{font-size:13px}
+  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn,#createGrid .card .btn,#stickerGrid .card .btn,#penGrid .card .btn,#huntGrid .card .btn,#escapeGrid .card .btn,#colourPrintGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
+  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta,#createGrid .card .meta,#stickerGrid .card .meta,#penGrid .card .meta,#huntGrid .card .meta,#escapeGrid .card .meta,#colourPrintGrid .card .meta{flex-wrap:wrap;gap:4px}
+  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek,#createGrid .peek,#stickerGrid .peek,#penGrid .peek,#huntGrid .peek,#escapeGrid .peek,#colourPrintGrid .peek{display:none}
 }
 
 
@@ -373,7 +386,7 @@ button.pill:hover{border-color:var(--border-strong)}
 .art.book3d .bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;padding:0;filter:none}
 .art.book3d .bk .inside{transform:translateZ(-1px);box-shadow:inset 18px 0 22px -14px rgba(48,49,51,.35)}
 .art.book3d .pages{position:absolute;left:100%;top:1.2%;bottom:1.2%;width:var(--t);transform-origin:0 50%;transform:rotateY(90deg);
-  background:repeating-linear-gradient(90deg,#fbf8f2 0 1px,#e9e3d9 1px 2px),#f4efe6;box-shadow:inset 0 0 6px rgba(48,49,51,.18)}
+  background:repeating-linear-gradient(90deg,#ffffff 0 1px,#efe8eb 1px 2px),#f7f2f4;box-shadow:inset 0 0 6px rgba(48,49,51,.18)}
 .art.book3d .front{position:absolute;inset:0;transform-origin:0 50%;transition:transform .9s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;
   box-shadow:14px 18px 28px rgba(48,49,51,.22),1px 2px 3px rgba(48,49,51,.16);border-radius:0 3px 3px 0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .art.book3d .front img{border-radius:0 3px 3px 0}
@@ -398,7 +411,7 @@ button.pill:hover{border-color:var(--border-strong)}
 .shelf-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:end}
 @media (max-width:820px){.shelf-wrap{grid-template-columns:1fr;gap:28px}}
 .shelf{position:relative;display:flex;align-items:flex-end;gap:6px;padding:0 18px;min-height:340px;border-bottom:14px solid var(--taupe);overflow-x:auto;overflow-y:visible;padding-top:40px}
-.spine{flex:none;position:relative;width:var(--sw,64px);height:var(--sh,260px);background:var(--sc);color:var(--sf,#f7f4ef);border:0;border-radius:3px 3px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:14px 0;transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:inset -6px 0 0 rgba(0,0,0,.10),inset 3px 0 0 rgba(255,255,255,.08);text-decoration:none}
+.spine{flex:none;position:relative;width:var(--sw,64px);height:var(--sh,260px);background:var(--sc);color:var(--sf,#faf9f7);border:0;border-radius:3px 3px 0 0;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:14px 0;transition:transform .45s cubic-bezier(.3,1.5,.5,1);box-shadow:inset -6px 0 0 rgba(0,0,0,.10),inset 3px 0 0 rgba(255,255,255,.08);text-decoration:none}
 .spine span{writing-mode:vertical-rl;transform:rotate(180deg);font:500 17px/1.1 var(--display);letter-spacing:.02em;max-height:100%;overflow:hidden}
 .spine::before,.spine::after{content:"";position:absolute;left:8px;right:8px;height:2px;background:currentColor;opacity:.45}
 .spine::before{top:14px}.spine::after{bottom:14px}
@@ -448,7 +461,7 @@ button.pill:hover{border-color:var(--border-strong)}
 
 /* reading corner: the same dark library as the desk's Reading Corner pop-up */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.libroom{background:#2c2420;color:#f1e8dc;border-radius:16px;padding:clamp(20px,3.4vw,40px);box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
+.libroom{background:#563747;color:#f1e8dc;border-radius:2px;padding:clamp(20px,3.4vw,40px);box-shadow:0 30px 60px -36px rgba(0,0,0,.6)}
 .libroom .label{color:#d8b9a3}
 .libroom .libt{font:500 clamp(30px,4.4vw,46px)/1.08 var(--display);margin:6px 0 0;color:#f6eee3}
 .libroom .libl{color:#e2d6c8;max-width:44em;margin:10px 0 0}
@@ -484,10 +497,10 @@ button.pill:hover{border-color:var(--border-strong)}
 .libroom .shelf-hint{color:#cdbfb1;margin:10px 0 0}
 @media (max-width:760px){.srow{min-height:280px;padding:52px 28px 0}}
 /* the open book */
-.rbook{--rp-bg:#f6efe2;--rp-ink:#2f2a27;--rp-soft:#6a5f57;--rp-accent:#80615f;--rp-pad:36px;position:relative;margin-top:28px;perspective:2000px;scroll-margin-top:90px}
+.rbook{--rp-bg:#fdfcfb;--rp-ink:#302d30;--rp-soft:#5e585d;--rp-accent:#80615f;--rp-pad:36px;position:relative;margin-top:28px;perspective:2000px;scroll-margin-top:90px}
 .rbook .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--rp-bg);color:var(--rp-ink);border-radius:6px;
-  background-image:linear-gradient(90deg,rgba(0,0,0,.06),transparent 6%,transparent 44%,rgba(80,50,20,.16) 50%,transparent 56%,transparent 94%,rgba(0,0,0,.07)),
-  radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(150,110,60,.14));box-shadow:0 34px 60px -30px rgba(0,0,0,.8),0 2px 0 #ddd1bd,0 4px 0 #cfc1aa;transform-style:preserve-3d}
+  background-image:linear-gradient(90deg,rgba(0,0,0,.06),transparent 6%,transparent 44%,rgba(48,45,48,.12) 50%,transparent 56%,transparent 94%,rgba(0,0,0,.07)),
+  radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(86,55,71,.06));box-shadow:0 34px 60px -30px rgba(0,0,0,.8),0 2px 0 #e6dfe2,0 4px 0 #d8ced3;transform-style:preserve-3d}
 .rpage{padding:var(--rp-pad);min-height:440px;display:grid;align-content:start;gap:10px;backface-visibility:hidden}
 .rpage .label{color:var(--rp-accent)}
 .rpage h2{font:600 34px/1.05 var(--display);margin:0;color:var(--rp-ink)}
@@ -515,7 +528,7 @@ button.pill:hover{border-color:var(--border-strong)}
 .rbook.swing .rpage:last-child{transform-origin:0 50%;animation:swingL .9s cubic-bezier(.3,.7,.2,1)}
 @keyframes swingL{from{transform:rotateY(-110deg);opacity:.2}to{transform:none;opacity:1}}
 @media (max-width:760px){
-  .rbook .spread{grid-template-columns:1fr;background-image:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(150,110,60,.14))}
+  .rbook .spread{grid-template-columns:1fr;background-image:radial-gradient(ellipse at 50% 40%,transparent 55%,rgba(86,55,71,.06))}
   .rpage{min-height:0;--rp-pad:22px}.rpage+.rpage{border-top:1px dashed rgba(47,42,39,.18)}
   .rbook.swing .rpage{animation:none!important}.rbook.swing .spread{animation:swingL .8s cubic-bezier(.3,.7,.2,1);transform-origin:0 50%}
   .rv img{width:72px}.rpage h2{font-size:28px}
@@ -549,20 +562,25 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 
 
-<div class="intro" id="intro" aria-hidden="true"><div class="intro-inner"><div class="wmw"><span class="wm"></span><span class="nib"><img src="img/cut/pen-black.webp" alt=""></span></div><span class="label">Make a little space for you</span></div></div>
 <div class="turn" id="turn" aria-hidden="true"></div>
 <header class="site">
   <div class="wrap bar">
-    <a href="/" class="wordmark" aria-label="Mazo Moon home, the desk"><span>Mazo Moon</span></a>
+    <a href="/" class="wordmark" aria-label="Mazo Moon home"><span>Mazo Moon</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <ul>
-        <li><a href="/" data-nav="home">The desk</a></li>
-        <li><a href="/journals/" data-nav="journals">Journals &amp; Colouring</a></li>
-        <li><a href="/shop/" data-nav="shop">Shop Mazo Moon</a></li>
+        <li><a href="/desk/" data-nav="desk">The desk</a></li>
+        <li><a href="/journals/" data-nav="journals">Journals</a></li>
+        <li><a href="/colouring/" data-nav="colouring">Colouring Books</a></li>
+        <li><a href="/create/" data-nav="create">Create Your Own</a></li>
+        <li><a href="/shop/" data-nav="shop">Shop</a></li>
         <li><a href="/reading/" data-nav="reading">The Reading Corner</a></li>
         <li><a href="/little-things/" data-nav="little-things">Little Things I Love</a></li>
-        <li><a href="/our-story/" data-nav="our-story">Our Story &amp; Contact</a></li>
+        <li><a href="/our-story/" data-nav="our-story">Our Story</a></li>
+        <li class="brk" aria-hidden="true"></li>
+        <li class="ext ext-first"><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" title="Stationery and branded products" data-where="header">Amazon Store<span class="sr-only"> (Stationery and branded products, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener" title="Books, journals and colouring books" data-where="header">Author Store<span class="sr-only"> (Books, journals and colouring books, opens in a new tab)</span></a></li>
+        <li class="ext"><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" title="Digital downloads, printable escape rooms, treasure hunts and scavenger hunts" data-where="header">Etsy<span class="sr-only"> (Digital downloads, printable escape rooms, treasure hunts and scavenger hunts, opens in a new tab)</span></a></li>
       </ul>
     </nav>
   </div>
@@ -579,7 +597,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <p class="lead">Keepsake journals for kids and grown-ups, cosy colouring books, and stickers and pens for the little moments that make a day feel like yours.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#shop">Shop Mazo Moon</a>
-        <a class="btn btn-secondary" href="#journals">Explore journals &amp; colouring</a>
+        <a class="btn btn-secondary" href="#journals">Explore the journals</a>
       </div>
       <p class="hint hint-d"><span class="star">✦</span> Go on, pick up a sticker and give the journal a little personality.</p>
       <p class="clock" id="clock" aria-live="off"></p>
@@ -654,7 +672,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
         <h2 class="h">The Courtyard Café, one of forty cosy places to escape to.</h2>
         <p class="muted">Keep scrolling and I'll colour it in for you. Then pour a drink, pick a page and do the next one yourself.</p>
         <p class="scrollcue small" aria-hidden="true">Keep scrolling to colour it in ↓</p>
-        <div class="btn-row"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HQMNRV6L?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Buy on Amazon <small>£9.99</small></a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HQMNRV6L?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Buy on Amazon <small>£11.99</small></a></div>
       </div>
       <div class="cframe"><canvas aria-label="A colouring page called The Courtyard Café being coloured in"></canvas><div class="pencil"><img src="img/cut/pen-red.webp" alt=""></div></div>
     </div>
@@ -699,25 +717,78 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   </div>
 </section>
 
-<!-- JOURNALS & COLOURING -->
-<section class="page" data-page="journals" hidden>
+<!-- STICKERS -->
+<section class="page" data-page="stickers" hidden>
   <div class="wrap page-hero rise">
-    <span class="label">Journals &amp; Colouring</span>
-    <h1 class="d-xl">Pages to plan, fill and wander through.</h1>
-    <p class="lead">Keepsake journals for the things you swear you'll remember, then forget by teatime. And colouring for when you'd rather not think at all.</p>
+    <span class="label">Stickers</span>
+    <h1 class="d-xl">Little notes, stuck where you’ll see them.</h1>
+    <p class="lead">Affirmations, vintage quotes, cats, witches and flowers in waterproof vinyl, for journals, laptops, bottles and book boxes.</p>
   </div>
   <div class="wrap sec-tight">
-    <div class="sec-head"><span class="label">Keepsake journals</span><h2 class="h">Big adventures. Little things worth remembering.</h2></div>
-    <div class="grid g3" id="bookGrid"></div>
+    <div class="grid g3" id="stickerGrid"></div>
     <p class="note" style="margin-top:32px">Prices are my usual Amazon prices. Amazon always shows the latest price and delivery.</p>
   </div>
-  <div class="wrap sec-tight">
-    <div class="sec-head"><span class="label">Planners</span><h2 class="h">Make it personal.</h2></div>
-    <div class="grid g3" id="journalGrid"></div>
+</section>
+
+<!-- PENS &AMP; HIGHLIGHTERS -->
+<section class="page" data-page="pens" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Pens &amp; Highlighters</span>
+    <h1 class="d-xl">Something nice to write with.</h1>
+    <p class="lead">Gel pens, metallic brush pens, pattern line pens and the little bits of stationery that make a page feel finished.</p>
   </div>
   <div class="wrap sec-tight">
-    <div class="sec-head"><span class="label">Colouring books</span><h2 class="h">Cosy colouring for grown-ups.</h2></div>
+    <div class="grid g3" id="penGrid"></div>
+    <p class="note" style="margin-top:32px">Prices are my usual Amazon prices. Amazon always shows the latest price and delivery.</p>
+  </div>
+</section>
+
+<!-- PRINTABLES (sold on Etsy as instant downloads) -->
+<section class="page" data-page="printables" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Printables</span>
+    <h1 class="d-xl">Print it, hide it, play it tonight.</h1>
+    <p class="lead">Treasure hunts, escape room games and colouring pages I design. They're instant PDF downloads from my Etsy shop, so you can print them at home and play the same evening.</p>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Christmas treasure hunts</span><h2 class="h">A trail of clues to their Christmas surprise.</h2></div>
+    <div class="grid g3" id="huntGrid"></div>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Escape rooms</span><h2 class="h">One story, a pile of puzzles and about an hour on the clock.</h2></div>
+    <div class="grid g3" id="escapeGrid"></div>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Colouring pages</span><h2 class="h">Print a page, make a cup of tea, colour.</h2></div>
+    <div class="grid g3" id="colourPrintGrid"></div>
+    <p class="note" style="margin-top:32px">These are digital downloads, so nothing is posted. You buy them on Etsy, which always shows the latest price.</p>
+    <div class="btn-row" style="margin-top:16px"><a class="btn btn-secondary" href="https://www.etsy.com/uk/shop/MazoMoon" target="_blank" rel="noopener">Visit my Etsy shop</a></div>
+  </div>
+</section>
+
+<!-- CREATE YOUR OWN -->
+<section class="page" data-page="create" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Create your own</span>
+    <h1 class="d-xl">Every hero, club and game starts with a pencil.</h1>
+    <p class="lead">Comics to draw, football clubs to run, video games to design, theme parks to build and video channels to plan. Every page is a blank start for their ideas, and the book is done when they say it is.</p>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="grid g3" id="createGrid"></div>
+    <p class="note" style="margin-top:32px">Prices are my usual Amazon prices. Amazon always shows the latest price and delivery.</p>
+  </div>
+</section>
+
+<!-- COLOURING BOOKS -->
+<section class="page" data-page="colouring" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Colouring books</span>
+    <h1 class="d-xl">Somewhere cosy to wander for ten minutes.</h1>
+    <p class="lead">Colouring for grown-ups, for when you'd rather not think at all. Little cafés, everyday magic and bookish corners, one page at a time.</p>
+  </div>
+  <div class="wrap sec-tight">
     <div class="grid g3" id="colourGrid"></div>
+    <p class="note" style="margin-top:32px">Prices are my usual Amazon prices. Amazon always shows the latest price and delivery.</p>
   </div>
   <div class="colourin" data-colourin>
     <div class="wrap sticky">
@@ -727,10 +798,28 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
         <h2 class="h">The Courtyard Café, one of forty cosy places to escape to.</h2>
         <p class="muted">Keep scrolling and I'll colour it in for you. Then pour a drink, pick a page and do the next one yourself.</p>
         <p class="scrollcue small" aria-hidden="true">Keep scrolling to colour it in ↓</p>
-        <div class="btn-row"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HQMNRV6L?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Buy on Amazon <small>£9.99</small></a></div>
+        <div class="btn-row"><a class="btn btn-primary" href="https://www.amazon.co.uk/dp/B0HQMNRV6L?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Buy on Amazon <small>£11.99</small></a></div>
       </div>
       <div class="cframe"><canvas aria-label="A colouring page called The Courtyard Café being coloured in"></canvas><div class="pencil"><img src="img/cut/pen-red.webp" alt=""></div></div>
     </div>
+  </div>
+</section>
+
+<!-- JOURNALS -->
+<section class="page" data-page="journals" hidden>
+  <div class="wrap page-hero rise">
+    <span class="label">Journals</span>
+    <h1 class="d-xl">Pages to plan, fill and keep.</h1>
+    <p class="lead">Keepsake journals for the things you swear you'll remember, then forget by teatime. And planners for the everyday.</p>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Keepsake journals</span><h2 class="h">Big adventures. Little things worth remembering.</h2></div>
+    <div class="grid g3" id="bookGrid"></div>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Other books</span><h2 class="h">Planners to make it personal.</h2></div>
+    <div class="grid g3" id="journalGrid"></div>
+    <p class="note" style="margin-top:32px">Prices are my usual Amazon prices. Amazon always shows the latest price and delivery.</p>
   </div>
   <div class="sunken">
     <div class="wrap sec-tight" style="display:grid;gap:12px;max-width:760px;text-align:left">
@@ -741,6 +830,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   </div>
 </section>
 
+
 <!-- SHOP -->
 <section class="page" data-page="shop" hidden>
   <div class="wrap page-hero has-float rise">
@@ -749,7 +839,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
     <div class="floaty" data-k=".1" style="right:2%;top:190px;width:150px"><img src="img/cut/aff21.webp" alt="" style="animation-delay:-4s"></div>
     <span class="label">Shop Mazo Moon</span>
     <h1 class="d-xl">Everything I make, in one place.</h1>
-    <p class="lead">Shop securely on Amazon, where you'll find the latest prices, delivery options and returns information. Tap "Buy on Amazon" and you'll go straight to the listing.</p>
+    <p class="lead">Shop securely on Amazon, where you'll find the latest prices, delivery options and returns information. Tap "Buy on Amazon" and you'll go straight to the listing. My printable games are instant downloads from my Etsy shop.</p>
   </div>
   <div class="wrap sec-tight" style="padding-top:0">
     <div class="chips" role="group" aria-label="Filter products">
@@ -757,11 +847,14 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <button class="chip" aria-pressed="false" data-f="stickers">Stickers</button>
       <button class="chip" aria-pressed="false" data-f="pens">Pens &amp; stationery</button>
       <button class="chip" aria-pressed="false" data-f="rest">Rest &amp; relaxation</button>
+      <button class="chip" aria-pressed="false" data-f="cards">Card games</button>
       <button class="chip" aria-pressed="false" data-f="journals">Journals</button>
+      <button class="chip" aria-pressed="false" data-f="create">Create your own</button>
       <button class="chip" aria-pressed="false" data-f="colouring">Colouring books</button>
+      <button class="chip" aria-pressed="false" data-f="printables">Printables</button>
     </div>
     <div class="grid g4" id="shopGrid"></div>
-    <p class="note" style="margin-top:40px">Prices are our usual Amazon prices. Amazon always shows the latest price and delivery.</p>
+    <p class="note" style="margin-top:40px">Prices are our usual Amazon and Etsy prices. Amazon and Etsy always show the latest price and delivery.</p>
   </div>
 </section>
 
@@ -776,7 +869,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   <div class="wrap sec-tight" style="padding-top:0">
     <div class="libroom">
       <span class="label">My bookshelf</span>
-      <h2 class="libt">The evidence of my reading addiction 😅🙈</h2>
+      <h2 class="libt">The evidence of my reading addiction.</h2>
       <p class="libl" id="libLead">All 140+ books, organised by series, with my most recent reads first. Tap a spine to see what's in the series. If there's a gold ribbon, I've written a review.</p>
       <div class="shtools"><label class="sr-only" for="shq">Search my shelf</label><input type="search" id="shq" placeholder="Search by book, series or author" autocomplete="off" aria-describedby="shqHelp">
         <button type="button" class="lbtn" id="shList" aria-pressed="false" aria-controls="slist">List view</button></div>
@@ -834,7 +927,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <p class="muted">This space is where I share the rest of it: the books I'm reading, the small things I love, and what's coming next.</p>
     </div>
     <div style="display:grid;gap:20px">
-      <figure class="portrait" style="margin:0"><img src="img/rebecca.jpg" alt="Rebecca, founder of Mazo Moon" loading="lazy"></figure>
+      <figure class="portrait" style="margin:0"><img src="img/rebecca-portrait.jpg" alt="Rebecca, founder of Mazo Moon" loading="lazy"></figure>
       <p class="h" style="font-style:italic">"I make journals for the things you swear you'll remember, then forget by teatime."</p>
       <p class="caption">Rebecca, founder</p>
       <span class="label" style="margin-top:12px">What I care about</span>
@@ -875,7 +968,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   <div class="wrap foot">
     <div style="display:grid;gap:16px;align-content:start">
       <span class="wordmark" role="img" aria-label="Mazo Moon"></span>
-      <p style="opacity:.85;max-width:30em">Make a little space for you. Journals, colouring and stationery, made by Rebecca in Yorkshire.</p>
+      <p style="opacity:.85;max-width:30em">Journals, colouring books, pens and stickers, designed by Rebecca in Yorkshire.</p>
       <form class="news" id="newsForm" name="newsletter" method="POST" action="https://mazomoon.us2.list-manage.com/subscribe/post?u=84d0e303fbeb76a0c2b77b779&amp;id=0c0ea5d4d1&amp;f_id=00b2a0e0f0" target="_blank" novalidate>
         <p hidden><label>Leave this empty <input name="b_84d0e303fbeb76a0c2b77b779_0c0ea5d4d1" tabindex="-1" value=""></label></p>
         <label for="newsEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
@@ -888,7 +981,12 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
     <div>
       <h4>Explore</h4>
       <ul>
-        <li><a href="/journals/" data-nav="journals">Journals &amp; Colouring</a></li>
+        <li><a href="/journals/" data-nav="journals">Journals</a></li>
+        <li><a href="/colouring/" data-nav="colouring">Colouring Books</a></li>
+        <li><a href="/create/" data-nav="create">Create Your Own</a></li>
+        <li><a href="/stickers/" data-nav="stickers">Stickers</a></li>
+        <li><a href="/pens/" data-nav="pens">Pens &amp; Highlighters</a></li>
+        <li><a href="/printables/" data-nav="printables">Printables</a></li>
         <li><a href="/shop/" data-nav="shop">Shop Mazo Moon</a></li>
         <li><a href="/reading/" data-nav="reading">The Reading Corner</a></li>
         <li><a href="/little-things/" data-nav="little-things">Little Things I Love</a></li>
@@ -899,6 +997,8 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <h4>Find us</h4>
       <ul>
         <li><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener">Mazo Moon on Amazon</a></li>
+        <li><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener">Books on Amazon (author store)</a></li>
+        <li><a href="https://www.etsy.com/uk/shop/MazoMoon" target="_blank" rel="noopener">Mazo Moon on Etsy</a></li>
         <li><a href="https://www.instagram.com/mazomoon/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="https://uk.pinterest.com/mazomoon/" target="_blank" rel="noopener">Pinterest</a></li>
         <li><a href="#contact" data-goto="our-story">Contact us</a></li>
@@ -915,7 +1015,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 const MAAS = 'maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&ref_=aa_maas&tag=maas';
 const AMZ = a => 'https://www.amazon.co.uk/dp/' + a + '?' + MAAS;
 /* each product's own sales page (/products/...), filled in by tools/build_pages.py from content/sales */
-const SALES = {"B0GM15C6P8": "/products/year-of-being-7/", "B0GM5JKMCW": "/products/year-of-being-8/", "B0GMQLBMR8": "/products/year-of-being-9/", "B0GM2SSLJB": "/products/year-of-being-10/", "B0GM9PC4CM": "/products/year-of-being-11/", "B0GM2TPC12": "/products/year-of-being-12/", "B0GM1GL82B": "/products/year-of-being-7/", "B0GM89ZG4J": "/products/year-of-being-8/", "B0GM7X4CDH": "/products/year-of-being-9/", "B0GM28DT2C": "/products/year-of-being-10/", "B0GM7WG4PH": "/products/year-of-being-11/", "B0GM2SHZWL": "/products/year-of-being-12/", "B0FRYHQ97G": "/products/noisebud-earplugs/", "B0FRYLQX7N": "/products/noisebud-earplugs/", "B0FRYJGVR9": "/products/noisebud-earplugs/", "B0FRYGBW79": "/products/noisebud-earplugs/", "B0FRYJ7JTK": "/products/noisebud-earplugs/", "My Adventure Travel Journal": "/products/adventure-travel-journal/", "B0HNY91X4S": "/products/adventure-travel-journal/", "Our Journey Together": "/products/our-journey-together/", "B0HNXQFDD2": "/products/our-journey-together/", "The Year I Started Secondary School": "/products/started-secondary/", "B0HPGTGRH9": "/products/started-secondary/", "The Storymaker\u2019s Journal": "/products/storymakers-journal/", "B0HP8HW6B5": "/products/storymakers-journal/", "The Storymaker\u2019s Comic Book": "/comic/", "B0HQ58GQHC": "/comic/", "The Little Words Archive": "/products/little-words-archive/", "B0GMH7FGRF": "/products/little-words-archive/", "B0GMCNFFRL": "/products/little-words-archive/", "The Year of Being journals": "/products/year-of-being/", "The Year of Being 7": "/products/year-of-being-7/", "The Year of Being 8": "/products/year-of-being-8/", "The Year of Being 9": "/products/year-of-being-9/", "The Year of Being 10": "/products/year-of-being-10/", "The Year of Being 11": "/products/year-of-being-11/", "The Year of Being 12": "/products/year-of-being-12/", "A Cup of Somewhere Else": "/products/cup-of-somewhere-else/", "B0HQMNRV6L": "/products/cup-of-somewhere-else/", "Just One More Chapter": "/products/just-one-more-chapter/", "B0HR61TKFL": "/products/just-one-more-chapter/", "A Little Everyday Magic": "/products/little-everyday-magic/", "B0HR61HP7C": "/products/little-everyday-magic/", "Positive Affirmation Stickers": "/products/positive-affirmation-stickers/", "B0FY7V22J1": "/products/positive-affirmation-stickers/", "Vintage Quote Stickers": "/products/vintage-quote-stickers/", "B0FY94K1BW": "/products/vintage-quote-stickers/", "Holographic Glitter Stickers": "/products/holographic-stickers/", "B0FQ42GN9B": "/products/holographic-stickers/", "Dark Romance Reader Stickers": "/products/dark-romance-stickers/", "B0FQ43L496": "/products/dark-romance-stickers/", "Travel Map Stickers": "/products/travel-map-stickers/", "B0GHYJQTXC": "/products/travel-map-stickers/", "Motivational Quote Stickers": "/products/motivational-quote-stickers/", "B0FY817MDV": "/products/motivational-quote-stickers/", "Needle Tip Gel Pens, 3-pack": "/products/needle-tip-gel-pens/", "B0FY3R7ZVM": "/products/needle-tip-gel-pens/", "Metallic Brush Pens, 3-pack": "/products/metallic-brush-pens/", "B0FY439TS9": "/products/metallic-brush-pens/", "NoiseBud Ring Earplugs": "/products/noisebud-earplugs/"};
+const SALES = {"B0GM15C6P8": "/products/year-of-being-7/", "B0GM5JKMCW": "/products/year-of-being-8/", "B0GMQLBMR8": "/products/year-of-being-9/", "B0GM2SSLJB": "/products/year-of-being-10/", "B0GM9PC4CM": "/products/year-of-being-11/", "B0GM2TPC12": "/products/year-of-being-12/", "B0GM1GL82B": "/products/year-of-being-7/", "B0GM89ZG4J": "/products/year-of-being-8/", "B0GM7X4CDH": "/products/year-of-being-9/", "B0GM28DT2C": "/products/year-of-being-10/", "B0GM7WG4PH": "/products/year-of-being-11/", "B0GM2SHZWL": "/products/year-of-being-12/", "B0FQ4DKYMD": "/products/gel-pen-set/", "B0FQ49YQZB": "/products/gel-pen-set/", "B0FQ49FYQV": "/products/gel-pen-set/", "B0FQ49XL7B": "/products/gel-pen-set/", "B0FQ4BLV6R": "/products/gel-pen-set/", "B0FQ4BLCRV": "/products/gel-pen-set/", "B0FQ4BC9B6": "/products/gel-pen-set/", "B0FQ4BK59Q": "/products/gel-pen-set/", "B0FQ4CSSJT": "/products/gel-pen-set/", "B0FQ49KCDY": "/products/gel-pen-set/", "B0FQ4CB8FR": "/products/gel-pen-set/", "B0FRYHQ97G": "/products/noisebud-earplugs/", "B0FRYLQX7N": "/products/noisebud-earplugs/", "B0FRYJGVR9": "/products/noisebud-earplugs/", "B0FRYGBW79": "/products/noisebud-earplugs/", "B0FRYJ7JTK": "/products/noisebud-earplugs/", "B0FQKZRVGD": "/products/clip-on-reading-light/", "B0FQL4SXXD": "/products/clip-on-reading-light/", "My Adventure Travel Journal": "/products/adventure-travel-journal/", "B0HNY91X4S": "/products/adventure-travel-journal/", "Our Journey Together": "/products/our-journey-together/", "B0HNXQFDD2": "/products/our-journey-together/", "The Year I Started Secondary School": "/products/started-secondary/", "B0HPGTGRH9": "/products/started-secondary/", "My Literary Wonderland": "/products/my-literary-wonderland/", "B0HX25XNNK": "/products/my-literary-wonderland/", "The Storymaker\u2019s Journal": "/products/storymakers-journal/", "B0HP8HW6B5": "/products/storymakers-journal/", "Budget Planner": "/products/budget-planner/", "B0FQ3BWF4X": "/products/budget-planner/", "The Little Words Archive": "/products/little-words-archive/", "B0GMH7FGRF": "/products/little-words-archive/", "B0GMCNFFRL": "/products/little-words-archive/", "Undated Weekly Planner": "/products/undated-weekly-planner/", "B0FQ3CQPLN": "/products/undated-weekly-planner/", "Wellness & Fitness Planner": "/products/wellness-fitness-planner/", "B0FRZC5N4Y": "/products/wellness-fitness-planner/", "The Year of Being journals": "/products/year-of-being/", "The Year of Being 7": "/products/year-of-being-7/", "The Year of Being 8": "/products/year-of-being-8/", "The Year of Being 9": "/products/year-of-being-9/", "The Year of Being 10": "/products/year-of-being-10/", "The Year of Being 11": "/products/year-of-being-11/", "The Year of Being 12": "/products/year-of-being-12/", "The Storymaker\u2019s Comic Book": "/comic/", "B0HQ58GQHC": "/comic/", "The Storymaker\u2019s Football Club Book": "/products/storymakers-football-club/", "B0HRVZGZ6W": "/products/storymakers-football-club/", "The Storymaker\u2019s Video Game Book": "/products/storymakers-video-game/", "B0HRW71GQ6": "/products/storymakers-video-game/", "The Storymaker\u2019s Theme Park Book": "/products/storymakers-theme-park/", "B0HSPHJPL1": "/products/storymakers-theme-park/", "The Storymaker\u2019s Video Channel Book": "/products/storymakers-video-channel/", "B0HSPH7BTR": "/products/storymakers-video-channel/", "A Cup of Somewhere Else": "/products/cup-of-somewhere-else/", "B0HQMNRV6L": "/products/cup-of-somewhere-else/", "Just One More Chapter": "/products/just-one-more-chapter/", "B0HR61TKFL": "/products/just-one-more-chapter/", "Cosy Little Lines": "/products/cosy-little-lines/", "B0HWL914Z8": "/products/cosy-little-lines/", "Cosy Little Christmas Lines": "/products/cosy-little-christmas-lines/", "B0HWLD65GY": "/products/cosy-little-christmas-lines/", "A Little Everyday Magic": "/products/little-everyday-magic/", "B0HR61HP7C": "/products/little-everyday-magic/", "Positive Affirmation Stickers": "/products/positive-affirmation-stickers/", "B0FY7V22J1": "/products/positive-affirmation-stickers/", "Vintage Quote Stickers": "/products/vintage-quote-stickers/", "B0FY94K1BW": "/products/vintage-quote-stickers/", "Holographic Glitter Stickers": "/products/holographic-stickers/", "B0FQ42GN9B": "/products/holographic-stickers/", "Pink Holographic Affirmation Stickers": "/products/pink-holographic-affirmation-stickers/", "B0HNR845Q3": "/products/pink-holographic-affirmation-stickers/", "Christmas Bear Stickers": "/products/christmas-bear-stickers/", "B0HNQZQ3S3": "/products/christmas-bear-stickers/", "Watercolour Christmas Stickers": "/products/watercolour-christmas-stickers/", "B0HNR3FY24": "/products/watercolour-christmas-stickers/", "Dark Romance Reader Stickers": "/products/dark-romance-stickers/", "B0FQ43L496": "/products/dark-romance-stickers/", "Aesthetic Girl Stickers": "/products/aesthetic-girl-stickers/", "B0GHYS99CP": "/products/aesthetic-girl-stickers/", "Bookish Witch Stickers": "/products/bookish-witch-stickers/", "B0GWFX6BHX": "/products/bookish-witch-stickers/", "Floral Sticker Set, 62pcs": "/products/floral-sticker-set/", "B0GSZZZPN7": "/products/floral-sticker-set/", "Funny Cat Stickers": "/products/funny-cat-stickers/", "B0FQ4596DT": "/products/funny-cat-stickers/", "Mental Health Motivational Stickers": "/products/mental-health-stickers/", "B0FQ3Z9NF2": "/products/mental-health-stickers/", "Pink Aesthetic Stickers": "/products/pink-aesthetic-stickers/", "B0FY896F8L": "/products/pink-aesthetic-stickers/", "Retro Alphabet Stickers": "/products/retro-alphabet-stickers/", "B0FYB2Z7WD": "/products/retro-alphabet-stickers/", "Retro Vintage Word Stickers": "/products/retro-vintage-word-stickers/", "B0GHZBMZ4H": "/products/retro-vintage-word-stickers/", "Sarcastic Funny Stickers": "/products/sarcastic-stickers/", "B0GWFW3K6C": "/products/sarcastic-stickers/", "Spooky Scared Cat Stickers": "/products/spooky-cat-stickers/", "B0GHZ6W4VC": "/products/spooky-cat-stickers/", "Travel Map Stickers": "/products/travel-map-stickers/", "B0GHYJQTXC": "/products/travel-map-stickers/", "Vinyl Flower Stickers": "/products/vinyl-flower-stickers/", "B0GT16VP2P": "/products/vinyl-flower-stickers/", "Motivational Quote Stickers": "/products/motivational-quote-stickers/", "B0FY817MDV": "/products/motivational-quote-stickers/", "Needle Tip Gel Pens, 3-pack": "/products/needle-tip-gel-pens/", "B0FY3R7ZVM": "/products/needle-tip-gel-pens/", "Metallic Brush Pens, 3-pack": "/products/metallic-brush-pens/", "B0FY439TS9": "/products/metallic-brush-pens/", "Gel Pen Set, 18 colours": "/products/gel-pen-set/", "Fine Point Ballpoint Pens, 10-pack": "/products/ballpoint-pens/", "B0GQ4S86TS": "/products/ballpoint-pens/", "Pattern Line Pens, 6-piece": "/products/pattern-line-pens/", "B0FY4B2PTR": "/products/pattern-line-pens/", "Sticky Index Tabs": "/products/sticky-index-tabs/", "B0FQ48NKCX": "/products/sticky-index-tabs/", "NoiseBud Ring Earplugs": "/products/noisebud-earplugs/", "Clip-On Reading Light": "/products/clip-on-reading-light/", "3D Blackout Sleep Mask": "/products/blackout-sleep-mask/", "B0GNJP5PDX": "/products/blackout-sleep-mask/", "GravityMask Weighted Sleep Mask": "/products/gravitymask-weighted-sleep-mask/", "B0FRYPBFBK": "/products/gravitymask-weighted-sleep-mask/", "Cooling Eye Mask Set": "/products/cooling-eye-mask-set/", "B0GHFY1HG6": "/products/cooling-eye-mask-set/", "Hot & Cold Weighted Eye Mask": "/products/hot-cold-eye-mask/", "B0GHG9Q2L6": "/products/hot-cold-eye-mask/", "52 Essential Conversations Cards": "/products/conversation-cards/", "B0HLXJCF7L": "/products/conversation-cards/", "52 Essential Relationship Skills Cards": "/products/relationship-skills-cards/", "B0HLXNWWLZ": "/products/relationship-skills-cards/", "52 Essential Coping Skills Cards": "/products/coping-skills-cards/", "B0HLWFY56W": "/products/coping-skills-cards/", "52 Essential Life Skills Cards": "/products/life-skills-cards/", "B0HLXS5CCZ": "/products/life-skills-cards/", "Christmas Picture Treasure Hunt": "/products/christmas-picture-treasure-hunt/", "4629703944": "/products/christmas-picture-treasure-hunt/", "Christmas Rhyming Clue Treasure Hunt": "/products/christmas-rhyming-treasure-hunt/", "4629694051": "/products/christmas-rhyming-treasure-hunt/", "Christmas Code Breaker Treasure Hunt": "/products/christmas-code-breaker-treasure-hunt/", "4629712428": "/products/christmas-code-breaker-treasure-hunt/", "The Missing Christmas Star": "/products/missing-christmas-star-escape-room/", "4629677826": "/products/missing-christmas-star-escape-room/", "The Great Gingerbread Escape": "/products/great-gingerbread-escape-room/", "4629677496": "/products/great-gingerbread-escape-room/", "The Christmas Elf Rescue": "/products/christmas-elf-rescue-escape-room/", "4629666801": "/products/christmas-elf-rescue-escape-room/", "The Enchanted Academy": "/products/enchanted-academy-escape-room/", "4629675376": "/products/enchanted-academy-escape-room/", "Escape the Dragon\u2019s Castle": "/products/dragons-castle-escape-room/", "4629665835": "/products/dragons-castle-escape-room/", "Escape the Haunted Manor": "/products/haunted-manor-escape-room/", "4629676750": "/products/haunted-manor-escape-room/", "Cosy Reading Nook Colouring Pages": "/products/cosy-reading-nook-colouring-pages/", "4647038336": "/products/cosy-reading-nook-colouring-pages/", "Bookshop and Library Colouring Pages": "/products/bookshop-library-colouring-pages/", "4647046373": "/products/bookshop-library-colouring-pages/", "Kawaii Caf\u00e9 and Bakes Colouring Pages": "/products/kawaii-cafe-colouring-pages/", "4647037930": "/products/kawaii-cafe-colouring-pages/", "Kawaii Nature and Animal Colouring Pages": "/products/kawaii-nature-colouring-pages/", "4647038160": "/products/kawaii-nature-colouring-pages/", "Kawaii Winter Colouring Pages": "/products/kawaii-winter-colouring-pages/", "4647038254": "/products/kawaii-winter-colouring-pages/"};
 const SP = x => SALES[x.a] || SALES[x.n];
 const T = x => SP(x) ? `<h3 class="t"><a class="t-link" href="${SP(x)}">${x.n}</a></h3>` : `<h3 class="t">${x.n}</h3>`;
 const MORE = x => SP(x) ? `<a class="more-link" href="${SP(x)}">Look inside and read more</a>` : '';
@@ -930,7 +1030,7 @@ const products = [
   {a:'B0FQ3CQPLN',pic:'weekly-planner',p:8.99,n:'Undated Weekly Planner',l:'Start any week you like.',d:'To-do lists, goals and a habit tracker, with no dates to fall behind on.',cat:'journals',art:'journal',c:'blue'},
   {a:'B0FRZC5N4Y',pic:'wellness-planner',p:8.99,n:'Wellness & Fitness Planner',l:'Look after you.',d:'Meals, sleep, movement and mood, tracked gently day by day.',cat:'journals',art:'journal',c:'blush'},
   {a:'B0FY3R7ZVM',p:6.99,shop:'needle-pens',n:'Needle Tip Gel Pens, 3-pack',l:'Fine lines. Clean notes.',d:'Black, blue and red 0.5mm needle tips for journals, planners and study notes.',cat:'pens',img:'pens-needle'},
-  {a:'B0FQ4DKYMD',pic:'gel-colorful-black',p:9.99,n:'Gel Pen Set, 18 colours',l:'Pick your colour.',d:'Nine 0.5mm pens with 18 colours and a visible ink level. Choose a set below.',cat:'pens',art:'pens',c:'plum',v:[['Black','B0FQ4DKYMD','#303133'],['Grey','B0FQ49YQZB','#9a9a98'],['Silver','B0FQ49FYQV','#c9c9c9'],['Gold','B0FQ49XL7B','#c9a24a'],['Beige','B0FQ4BLV6R','#d8c6ab'],['Pink','B0FQ4BLCRV','#e8a3b8'],['Magenta','B0FQ4BC9B6','#b0306f'],['Red','B0FQ4BK59Q','#b8352f'],['Orange','B0FQ4CSSJT','#e07b39'],['Turquoise','B0FQ49KCDY','#2aa6a0'],['Purple','B0FQ4CB8FR','#6d4c8f']]},
+  {a:'B0FQ4DKYMD',pic:'gel-colorful-black',p:9.99,n:'Gel Pen Set, 18 colours',l:'Pick your colour.',d:'Nine 0.5mm pens with 18 colours and a visible ink level. Choose a set below.',cat:'pens',art:'pens',c:'plum',v:[['Black','B0FQ4DKYMD','#302d30'],['Grey','B0FQ49YQZB','#9a9a98'],['Silver','B0FQ49FYQV','#c9c9c9'],['Gold','B0FQ49XL7B','#c9a24a'],['Beige','B0FQ4BLV6R','#d8c6ab'],['Pink','B0FQ4BLCRV','#e8a3b8'],['Magenta','B0FQ4BC9B6','#b0306f'],['Red','B0FQ4BK59Q','#b8352f'],['Orange','B0FQ4CSSJT','#e07b39'],['Turquoise','B0FQ49KCDY','#2aa6a0'],['Purple','B0FQ4CB8FR','#6d4c8f']]},
   {a:'B0FY439TS9',p:7.99,shop:'metallic-brush-pens',n:'Metallic Brush Pens, 3-pack',l:'A little shimmer.',d:'Gold, silver and bronze for lettering, cards and journal headings.',cat:'pens',art:'pens',c:'honey'},
   {a:'B0GQ4S86TS',pic:'ballpoint-pens',p:8.99,n:'Fine Point Ballpoint Pens, 10-pack',l:'Quiet, neutral colour.',d:'Quick-dry 0.5mm click pens in soft, earthy shades.',cat:'pens',art:'pens',c:'sage'},
   {a:'B0FY4B2PTR',pic:'pattern-line-pens',p:8.99,n:'Pattern Line Pens, 6-piece',l:'Borders in one stroke.',d:'Curve and flower tips for doodled edges and dividers.',cat:'pens',art:'pens',c:'plum'},
@@ -951,32 +1051,64 @@ const products = [
   {a:'B0FQ4596DT',pic:'funny-cat',p:7.99,n:'Funny Cat Stickers',l:'For cat people.',d:'50 waterproof cat meme stickers.',cat:'stickers',art:'stickers',c:'blue'},
   {a:'B0GHZ6W4VC',pic:'spooky-cat',p:7.99,n:'Spooky Scared Cat Stickers',l:'Cute, a bit gothic.',d:'50 spooky cartoon cat stickers in waterproof vinyl.',cat:'stickers',art:'stickers',c:'plum'},
   {a:'B0GWFW3K6C',pic:'sarcastic',p:7.99,n:'Sarcastic Funny Stickers',l:'Say it with a sticker.',d:'50 humorous quote stickers for grown-ups.',cat:'stickers',art:'stickers',c:'sage'},
+  {a:'B0HNR845Q3',pic:'pink-holo-affirmation',p:7.99,n:'Pink Holographic Affirmation Stickers',l:'Kind words that shimmer.',d:'50 pink holographic stickers with uplifting quotes for journals, planners and bottles.',cat:'stickers',art:'stickers',c:'blush'},
+  {a:'B0HNQZQ3S3',pic:'christmas-bear',p:7.99,n:'Christmas Bear Stickers',l:'Bears in Santa hats.',d:'50 matte vinyl bears, Santas and reindeer for cards, gift wrap and December journals.',cat:'stickers',art:'stickers',c:'honey'},
+  {a:'B0HNR3FY24',pic:'christmas-watercolour',p:7.99,n:'Watercolour Christmas Stickers',l:'A softer kind of festive.',d:'50 vintage-style watercolour designs for cards, gift tags and scrapbooks.',cat:'stickers',art:'stickers',c:'sage'},
   {a:'B0FQ48NKCX',pic:'index-tabs',p:8.99,n:'Sticky Index Tabs',l:'Find your place.',d:'Writable, repositionable tabs in soft Morandi colours or a big multipack.',cat:'desk',art:'tabs',c:'blue'},
   {a:'B0FQKZRVGD',pic:'reading-light',p:6.99,n:'Clip-On Reading Light',l:'One more chapter.',d:'Foldable, rechargeable book light with warm and cool settings.',cat:'rest',art:'light',c:'honey',v:[['Style 1','B0FQKZRVGD','#e7d3a8'],['Style 2','B0FQL4SXXD','#b4a69d']]},
-  {a:'B0FRYHQ97G',p:5.99,shop:'noisebud',n:'NoiseBud Ring Earplugs',l:'Turn the world down.',d:'Soft, reusable silicone rings that take the edge off everyday noise.',cat:'rest',img:'noisebud-pink',v:[['White','B0FRYHQ97G','#f4f1ec'],['Pink','B0FRYLQX7N','#eab3c0'],['Blue','B0FRYJGVR9','#8fb3d9'],['Green','B0FRYGBW79','#9cc3a0'],['Black','B0FRYJ7JTK','#303133']]},
+  {a:'B0FRYHQ97G',p:5.99,shop:'noisebud',n:'NoiseBud Ring Earplugs',l:'Turn the world down.',d:'Soft, reusable silicone rings that take the edge off everyday noise.',cat:'rest',img:'noisebud-pink',v:[['White','B0FRYHQ97G','#f4f1ec'],['Pink','B0FRYLQX7N','#eab3c0'],['Blue','B0FRYJGVR9','#8fb3d9'],['Green','B0FRYGBW79','#9cc3a0'],['Black','B0FRYJ7JTK','#302d30']]},
   {a:'B0GNJP5PDX',pic:'blackout-mask',p:7.99,n:'3D Blackout Sleep Mask',l:'Lights out, gently.',d:'Contoured so nothing presses on your eyes.',cat:'rest',art:'mask',c:'plum'},
   {a:'B0FRYPBFBK',pic:'gravitymask',p:14.99,n:'GravityMask Weighted Sleep Mask',l:'A gentle weight.',d:'Micro glass beads and a 3D contour for deeper rest.',cat:'rest',art:'mask',c:'blue'},
   {a:'B0GHFY1HG6',pic:'cooling-eye-mask',p:9.99,n:'Cooling Eye Mask Set',l:'Cool, calm eyes.',d:'A reusable ice gel mask plus a satin sleep mask.',cat:'rest',art:'mask',c:'sage'},
-  {a:'B0GHG9Q2L6',pic:'hot-cold-mask',p:8.99,n:'Hot & Cold Weighted Eye Mask',l:'Warm or cool, your call.',d:'Gel mask for the microwave or the fridge.',cat:'rest',art:'mask',c:'blush'},
+  {a:'B0GHG9Q2L6',pic:'hot-cold-mask',p:7.19,n:'Hot & Cold Weighted Eye Mask',l:'Warm or cool, your call.',d:'Gel mask for the microwave or the fridge.',cat:'rest',art:'mask',c:'blush'},
+  {a:'B0HLXJCF7L',pic:'conversation-cards',p:9.99,n:'52 Essential Conversations Cards',l:'Pick a card, start talking.',d:'More than 100 thoughtful questions for families, teens and adults, ages 14+.',cat:'cards',art:'tabs',c:'blue'},
+  {a:'B0HLXNWWLZ',pic:'relationship-cards',p:9.99,n:'52 Essential Relationship Skills Cards',l:'Listen, share, understand.',d:'Prompts for trust, empathy and working through disagreements, ages 14+.',cat:'cards',art:'tabs',c:'blush'},
+  {a:'B0HLWFY56W',pic:'coping-cards',p:9.99,n:'52 Essential Coping Skills Cards',l:'One card for a calmer moment.',d:'Short exercises for stress, worry and self-compassion, ages 14+.',cat:'cards',art:'tabs',c:'sage'},
+  {a:'B0HLXS5CCZ',pic:'life-skills-cards',p:9.99,n:'52 Essential Life Skills Cards',l:'Ready for real life.',d:'Step-by-step cooking, cleaning and budgeting activities for growing independence, ages 14+.',cat:'cards',art:'tabs',c:'honey'},
 ];
 /* shop filter groups, matching the Amazon storefront */
-const GROUP={pens:'pens',desk:'pens',journals:'journals',rest:'rest',stickers:'stickers'};
+const GROUP={pens:'pens',desk:'pens',journals:'journals',rest:'rest',stickers:'stickers',cards:'cards'};
 const books = [
-  {p:9.99,n:'My Adventure Travel Journal',a:'B0HNY91X4S',l:'One book for every holiday.',d:'Before you go, on the way and when you\'re there, with games for the boring bits.',spec:'106 pages · 6 × 9 in',img:'adventure-travel-journal'},
-  {p:9.99,n:'Our Journey Together',a:'B0HNXQFDD2',l:'Your words. Their words.',d:'A shared journal for a grown-up and child to fill in, pass back and keep.',spec:'113 pages · 6 × 9 in',img:'our-journey-together'},
-  {p:9.99,n:'The Year I Started Secondary School',a:'B0HPGTGRH9',l:'You don\'t have to have it all figured out.',d:'A private, pressure-free place for a big new chapter.',spec:'110 pages · 6 × 9 in',img:'started-secondary'},
-  {p:7.99,n:'The Storymaker\'s Journal',a:'B0HP8HW6B5',l:'Every story starts with one small idea.',d:'Draw, imagine and create your own adventures, one prompt at a time.',spec:'110 pages · 6 × 9 in',img:'storymakers-journal'},
-  {p:7.99,n:'The Storymaker\'s Comic Book',a:'B0HQ58GQHC',l:'Every hero starts with a pencil.',d:'Twelve comics to make, with panels, prompts and plenty of POW.',spec:'110 pages · A4',img:'storymakers-comic'},
-  {p:9.99,n:'The Little Words Archive',a:'B0GMH7FGRF',h:'B0GMCNFFRL',l:'The things they say, kept safe.',d:'A keepsake journal for remembering the funny, wise and wonderful words children say.',spec:'Paperback or hardcover',img:'little-words',inside:'little-words'},
-  {p:9.99,n:'The Year of Being 7',a:'B0GM15C6P8',h:'B0GM1GL82B',l:'Feelings, confidence and everyday magic.',d:'A keepsake journal for 7-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-7',inside:'year-of-being'},
-  {p:9.99,n:'The Year of Being 8',a:'B0GM5JKMCW',h:'B0GM89ZG4J',l:'Growth, self-trust and everyday moments.',d:'A keepsake journal for 8-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-8',inside:'year-of-being'},
-  {p:9.99,n:'The Year of Being 9',a:'B0GMQLBMR8',h:'B0GM7X4CDH',l:'Strength, curiosity and everyday life.',d:'A keepsake journal for 9-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-9',inside:'year-of-being'},
-  {p:9.99,n:'The Year of Being 10',a:'B0GM2SSLJB',h:'B0GM28DT2C',l:'Perspective, values and everyday life.',d:'A keepsake journal for 10-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-10',inside:'year-of-being'},
-  {p:9.99,n:'The Year of Being 11',a:'B0GM9PC4CM',h:'B0GM7WG4PH',l:'Identity, belonging and everyday life.',d:'A keepsake journal for 11-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-11',inside:'year-of-being'},
-  {p:9.99,n:'The Year of Being 12',a:'B0GM2TPC12',h:'B0GM2SHZWL',l:'Voice, independence and everyday life.',d:'A keepsake journal for 12-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-12',inside:'year-of-being'},
-  {p:9.99,n:'A Cup of Somewhere Else',a:'B0HQMNRV6L',colour:1,l:'Cosy colouring for adults.',d:'Forty little places to escape to, one page at a time.',spec:'84 pages · 8.5 × 11 in',img:'cup-of-somewhere-else'},
-  {p:9.99,n:'A Little Everyday Magic',a:'B0HR61HP7C',colour:1,l:'Ordinary things, misbehaving.',d:'Forty cosy village corners, each with a small piece of magic to find and colour.',spec:'84 pages · 8.5 × 11 in',img:'little-everyday-magic'},
-  {p:9.99,n:'Just One More Chapter',a:'B0HR61TKFL',colour:1,l:'Cosy colouring for book lovers.',d:'Forty bookish places to colour, each with its own little story.',spec:'84 pages · 8.5 × 11 in',img:'just-one-more-chapter'},
+  {p:11.99,n:'My Adventure Travel Journal',a:'B0HNY91X4S',l:'One book for every holiday.',d:'Before you go, on the way and when you\'re there, with games for the boring bits.',spec:'106 pages · 6 × 9 in',img:'adventure-travel-journal'},
+  {p:11.99,n:'Our Journey Together',a:'B0HNXQFDD2',l:'Your words. Their words.',d:'A shared journal for a grown-up and child to fill in, pass back and keep.',spec:'113 pages · 6 × 9 in',img:'our-journey-together'},
+  {p:11.99,n:'The Year I Started Secondary School',a:'B0HPGTGRH9',l:'You don\'t have to have it all figured out.',d:'A private, pressure-free place for a big new chapter.',spec:'110 pages · 6 × 9 in',img:'started-secondary'},
+  {p:11.99,n:'The Storymaker\'s Journal',a:'B0HP8HW6B5',l:'Every story starts with one small idea.',d:'Draw, imagine and create your own adventures, one prompt at a time.',spec:'110 pages · 6 × 9 in',img:'storymakers-journal'},
+  {p:9.59,n:'The Storymaker\'s Comic Book',a:'B0HQ58GQHC',l:'Every hero starts with a pencil.',d:'Twelve comics to make, with panels, prompts and plenty of POW.',spec:'110 pages · A4',img:'storymakers-comic',cr:1},
+  {p:9.59,n:'The Storymaker’s Football Club Book',a:'B0HRVZGZ6W',cr:1,l:'Every club starts with a pencil.',d:'Six football clubs to build, from the badge and kit to lifting the cup.',spec:'112 pages · A4',img:'storymakers-football-club'},
+  {p:9.59,n:'The Storymaker’s Video Game Book',a:'B0HRW71GQ6',cr:1,l:'Every game starts with a pencil.',d:'Six video games to design, from the hero and boss to the box art.',spec:'112 pages · A4',img:'storymakers-video-game'},
+  {p:9.59,n:'The Storymaker’s Theme Park Book',a:'B0HSPHJPL1',cr:1,l:'Every theme park starts with a pencil.',d:'Six theme parks to design, from the map and rollercoaster to opening day.',spec:'112 pages · A4',img:'storymakers-theme-park'},
+  {p:9.59,n:'The Storymaker’s Video Channel Book',a:'B0HSPH7BTR',cr:1,l:'Every great channel starts with a pencil.',d:'Six video channels to create on paper, from the logo to the premiere night.',spec:'112 pages · A4',img:'storymakers-video-channel'},
+  {p:13.19,n:'The Little Words Archive',a:'B0GMH7FGRF',h:'B0GMCNFFRL',l:'The things they say, kept safe.',d:'A keepsake journal for remembering the funny, wise and wonderful words children say.',spec:'Paperback or hardcover',img:'little-words',inside:'little-words'},
+  {p:13.19,n:'The Year of Being 7',a:'B0GM15C6P8',h:'B0GM1GL82B',l:'Feelings, confidence and everyday magic.',d:'A keepsake journal for 7-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-7',inside:'year-of-being'},
+  {p:13.19,n:'The Year of Being 8',a:'B0GM5JKMCW',h:'B0GM89ZG4J',l:'Growth, self-trust and everyday moments.',d:'A keepsake journal for 8-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-8',inside:'year-of-being'},
+  {p:13.19,n:'The Year of Being 9',a:'B0GMQLBMR8',h:'B0GM7X4CDH',l:'Strength, curiosity and everyday life.',d:'A keepsake journal for 9-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-9',inside:'year-of-being'},
+  {p:13.19,n:'The Year of Being 10',a:'B0GM2SSLJB',h:'B0GM28DT2C',l:'Perspective, values and everyday life.',d:'A keepsake journal for 10-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-10',inside:'year-of-being'},
+  {p:13.19,n:'The Year of Being 11',a:'B0GM9PC4CM',h:'B0GM7WG4PH',l:'Identity, belonging and everyday life.',d:'A keepsake journal for 11-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-11',inside:'year-of-being'},
+  {p:13.19,n:'The Year of Being 12',a:'B0GM2TPC12',h:'B0GM2SHZWL',l:'Voice, independence and everyday life.',d:'A keepsake journal for 12-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-12',inside:'year-of-being'},
+  {p:9.99,n:'My Literary Wonderland',a:'B0HX25XNNK',l:'Collecting stories, one chapter at a time.',d:'A reading tracker and review journal for 100 books, with a shelf to colour, tropes, ratings and favourite lines.',spec:'134 pages · 6 × 9 in',img:'my-literary-wonderland'},
+  {p:11.99,n:'A Cup of Somewhere Else',a:'B0HQMNRV6L',colour:1,l:'Cosy colouring for adults.',d:'Forty little places to escape to, one page at a time.',spec:'84 pages · 8.5 × 11 in',img:'cup-of-somewhere-else'},
+  {p:11.99,n:'A Little Everyday Magic',a:'B0HR61HP7C',colour:1,l:'Ordinary things, misbehaving.',d:'Forty cosy village corners, each with a small piece of magic to find and colour.',spec:'84 pages · 8.5 × 11 in',img:'little-everyday-magic'},
+  {p:11.99,n:'Just One More Chapter',a:'B0HR61TKFL',colour:1,l:'Cosy colouring for book lovers.',d:'Forty bookish places to colour, each with its own little story.',spec:'84 pages · 8.5 × 11 in',img:'just-one-more-chapter'},
+  {p:8.99,n:'Cosy Little Lines',a:'B0HWL914Z8',colour:1,l:'Trace it, then colour it.',d:'Forty cute kawaii doodle pages in faint grey lines to trace over and colour in.',spec:'86 pages · A4',img:'cosy-little-lines'},
+  {p:8.99,n:'Cosy Little Christmas Lines',a:'B0HWLD65GY',colour:1,l:'Christmas, one line at a time.',d:'Forty festive kawaii doodle pages to trace over and colour in.',spec:'86 pages · A4',img:'cosy-little-christmas-lines'},
+];
+/* printable games sold on Etsy (instant downloads). e = the Etsy listing number; picture in img/etsy/<e>.jpg */
+const ETSY = e => 'https://www.etsy.com/uk/listing/' + e;
+const printables = [
+  {e:'4629703944',k:'hunt',p:3.99,age:'Ages 3–5',n:'Christmas Picture Treasure Hunt',l:'No reading needed.',d:'15 bright picture clues of places around the house. Each one leads to the next, and the last leads to their surprise.'},
+  {e:'4629694051',k:'hunt',p:3.99,age:'Ages 5–8',n:'Christmas Rhyming Clue Treasure Hunt',l:'Twenty rhymes to the tree.',d:'Each little rhyme describes a hiding spot at home. Read it, work it out, find the next card.'},
+  {e:'4629712428',k:'hunt',p:3.99,age:'Ages 8–12',n:'Christmas Code Breaker Treasure Hunt',l:'Sixteen secret codes to crack.',d:'It starts with a letter from Santa. Ciphers, Morse code and riddles each point to the next hiding place.'},
+  {e:'4629677826',k:'escape',p:8.99,age:'Ages 7–12',n:'The Missing Christmas Star',l:'Bring the star home before midnight.',d:'A cosy Christmas escape room in a snowy village. Collect the star’s nine golden letters to save Christmas.'},
+  {e:'4629677496',k:'escape',p:8.99,age:'Ages 6–11',n:'The Great Gingerbread Escape',l:'Picture puzzles, very little reading.',d:'Find nine missing ingredients and bake the magical Homeward Biscuit to send a royal baker home.'},
+  {e:'4629666801',k:'escape',p:8.99,age:'Ages 8–14',n:'The Christmas Elf Rescue',l:'Free the elves. Start the sleigh.',d:'Six elves are locked in the toy factory and Santa’s list has blown away. Your family is the rescue team.'},
+  {e:'4629675376',k:'escape',p:8.99,age:'Ages 8–14',n:'The Enchanted Academy',l:'The magic is broken.',d:'Solve 12 linked puzzles to rebuild a shattered spell and escape the magic school before the final bell.'},
+  {e:'4629665835',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Dragon’s Castle',l:'One castle. One dragon. One way out.',d:'Solve 11 puzzles and rebuild the Royal Escape Key before the dragon wakes. Great for a knight party.'},
+  {e:'4629676750',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Haunted Manor',l:'Spooky, never scary.',d:'Help a forgetful ghost remember her family secret and get out of Hollowmere Manor before the clock strikes one.'},
+  {e:'4647038336',k:'colour',p:3.49,age:'Adults',n:'Cosy Reading Nook Colouring Pages',l:'For “just one more chapter” people.',d:'10 calm, detailed scenes of the cosiest places to read, from an attic library to a blanket fort. A4 and US Letter.'},
+  {e:'4647046373',k:'colour',p:3.49,age:'Adults',n:'Bookshop and Library Colouring Pages',l:'The bookshops every reader dreams of.',d:'10 detailed scenes, from a narrowboat library to a bookshop that only opens at midnight. A4 and US Letter.'},
+  {e:'4647037930',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Café and Bakes Colouring Pages',l:'Put the kettle on.',d:'10 kawaii doodle designs of teacups, buns and sweets, each as a trace page and a colour page. 20 pages.'},
+  {e:'4647038160',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Nature and Animal Colouring Pages',l:'Bees, hedgehogs and a waving octopus.',d:'10 kawaii nature designs, each as a trace page and a colour page. 20 pages.'},
+  {e:'4647038254',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Winter Colouring Pages',l:'Hats on, mittens on.',d:'10 snowy kawaii designs with snowmen, penguins and cocoa, each as a trace page and a colour page. 20 pages.'},
 ];
 const posts = [
   {t:'Five books for a slow Sunday',d:'Short, gentle reads you can finish before the roast is ready.',date:'28 Sep 2026',m:'4 min read',c:'sage',r:'4/5'},
@@ -985,11 +1117,11 @@ const posts = [
 ];
 const little = [
   {n:'Clip-On Reading Light',ours:1,a:'B0FQKZRVGD',pic:'reading-light',p:6.99,art:'light',c:'honey',w:'For reading in bed without the big light on. Rechargeable, and it folds flat into a bag.'},
-  {n:'A proper loose-leaf tea',art:'cup',c:'sage',w:'Something about a teapot makes you sit down for longer. I like a malty breakfast blend in the afternoon.'},
-  {n:'3D Blackout Sleep Mask',ours:1,a:'B0GNJP5PDX',p:7.99,art:'mask',c:'plum',w:'For lie-ins and long train journeys. The contoured shape means no pressure on your lashes.'},
-  {n:'A soy candle that smells of the outdoors',art:'candle',c:'blush',w:'Fig, cedar or fresh linen. Light it when you sit down to journal, blow it out when you are done.'},
+  {n:'A proper loose-leaf tea',q:'loose leaf breakfast tea',w:'Something about a teapot makes you sit down for longer. I like a malty breakfast blend in the afternoon.'},
+  {n:'3D Blackout Sleep Mask',ours:1,a:'B0GNJP5PDX',pic:'blackout-mask',p:7.99,w:'For lie-ins and long train journeys. The contoured shape means no pressure on your lashes.'},
+  {n:'A soy candle that smells of the outdoors',q:'fig cedar soy candle',w:'Fig, cedar or fresh linen. Light it when you sit down to journal, blow it out when you are done.'},
   {n:'NoiseBud Ring Earplugs',ours:1,a:'B0FRYHQ97G',p:5.99,img:'noisebud-pink',w:'For busy trains, noisy neighbours and writing in a café. They soften the noise without shutting the world out.'},
-  {n:'Undated Weekly Planner',ours:1,a:'B0FQ3CQPLN',p:8.99,art:'journal',c:'blue',w:'Because some weeks you plan, and some weeks you don\'t. It waits patiently either way.'},
+  {n:'Undated Weekly Planner',ours:1,a:'B0FQ3CQPLN',pic:'weekly-planner',p:8.99,w:'Because some weeks you plan, and some weeks you don\'t. It waits patiently either way.'},
 ];
 
 /* simple product art, drawn on stone mounts */
@@ -1010,7 +1142,7 @@ const svgs = {
 function paint(root){ (root||document).querySelectorAll('[data-art]').forEach(el=>{ if(el.dataset.done) return; const f=svgs[el.dataset.art]; if(f){ el.insertAdjacentHTML('afterbegin', f(el.dataset.c||'sage')); el.dataset.done=1; } }); }
 
 const price = p => '£' + p.toFixed(2);
-const AR={'storymakers-comic':.707,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773};
+const AR={'storymakers-comic':.707,'storymakers-football-club':.703,'storymakers-video-game':.703,'storymakers-theme-park':.708,'storymakers-video-channel':.708,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773,'cosy-little-lines':.773,'cosy-little-christmas-lines':.773,'my-literary-wonderland':.667};
 const artFor = x => x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
 function productCard(x){
   return `<article class="card" data-cat="${GROUP[x.cat]||x.cat}">
@@ -1026,11 +1158,13 @@ function productCard(x){
 }
 const BEST=['B0FY94K1BW','B0FY7V22J1','B0FQ42GN9B','B0FY439TS9','B0GHYJQTXC'];
 document.getElementById('journalGrid').innerHTML = products.filter(p=>p.cat==='journals').map(productCard).join('');
+document.getElementById('stickerGrid').innerHTML = products.filter(p=>GROUP[p.cat]==='stickers').map(productCard).join('');
+document.getElementById('penGrid').innerHTML = products.filter(p=>GROUP[p.cat]==='pens').map(productCard).join('');
 function bookBtns(x){
   if(x.soon||!x.a) return `<span class="btn btn-secondary" aria-disabled="true">Coming soon to Amazon</span>`;
   return `<a class="btn btn-primary" href="${AMZ(x.a)}" target="_blank" rel="noopener">${x.h?'Paperback on Amazon':'Buy on Amazon'}</a>`;
 }
-const bookCard = x=>`<article class="card" data-cat="${x.colour?'colouring':'journals'}">
+const bookCard = x=>`<article class="card" data-cat="${x.colour?'colouring':x.cr?'create':'journals'}">
     ${artFor({...x,cover:!!x.img})}
     ${T(x)}<p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${MORE(x)}
     <div class="meta">${x.p&&!x.soon?`<span class="price">${x.h?'From ':''}${price(x.p)}</span>`:''}<span class="caption">${x.h?'Paperback or hardcover':x.spec}</span>${x.h?`<a class="hc-link" href="${AMZ(x.h)}" target="_blank" rel="noopener">Hardcover</a>`:''}</div>
@@ -1038,19 +1172,30 @@ const bookCard = x=>`<article class="card" data-cat="${x.colour?'colouring':'jou
   </article>`;
 document.getElementById('homeFavs').innerHTML = BEST.map(a=>products.find(p=>p.a===a)).filter(Boolean).map(productCard).join('') + books.filter(x=>x.colour).slice(0,1).map(bookCard).join('');
 document.getElementById('shopGrid').innerHTML = books.map(bookCard).join('') + products.map(productCard).join('');
-document.getElementById('bookGrid').innerHTML = books.filter(x=>!x.colour).map(x=>`<article class="card">
+document.getElementById('createGrid').innerHTML = books.filter(x=>x.cr).map(bookCard).join('');
+document.getElementById('bookGrid').innerHTML = books.filter(x=>!x.colour&&!x.cr).map(x=>`<article class="card">
     ${artFor({...x,cover:!!x.img})}
     ${T(x)}<p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${MORE(x)}
     <div class="meta">${x.p&&!x.soon?`<span class="price">${x.h?'From ':''}${price(x.p)}</span>`:''}<span class="caption">${x.h?'Paperback or hardcover':x.spec}</span>${x.h?`<a class="hc-link" href="${AMZ(x.h)}" target="_blank" rel="noopener">Hardcover</a>`:''}</div>
     ${bookBtns(x)}
   </article>`).join('');
 document.getElementById('colourGrid').innerHTML = books.filter(x=>x.colour).map(bookCard).join('');
-document.getElementById('ltList').innerHTML = little.map(x=>`<article class="libt">
-    ${x.pic?`<div class="art"><img src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>`:x.img?`<div class="art"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy"></div>`:`<div class="art" data-art="${x.art}" data-c="${x.c}">${x.ours&&x.a?amzImg(x.a,x.n):''}</div>`}
+const printCard = x=>`<article class="card" data-cat="printables">
+    <a class="art shopimg" href="${ETSY(x.e)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="m" src="img/etsy/${x.e}.jpg" alt="" loading="lazy"><span class="tag">${x.age}</span></a>
+    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${SALES[x.e]?`<a class="more-link" href="${SALES[x.e]}">Look inside and read more</a>`:''}
+    <div class="meta"><span class="price">${price(x.p)}</span><span class="caption">Instant download</span></div>
+    <a class="btn btn-primary" href="${ETSY(x.e)}" target="_blank" rel="noopener">Buy on Etsy</a>
+  </article>`;
+document.getElementById('huntGrid').innerHTML = printables.filter(x=>x.k==='hunt').map(printCard).join('');
+document.getElementById('escapeGrid').innerHTML = printables.filter(x=>x.k==='escape').map(printCard).join('');
+document.getElementById('colourPrintGrid').innerHTML = printables.filter(x=>x.k==='colour').map(printCard).join('');
+document.getElementById('shopGrid').insertAdjacentHTML('beforeend', printables.map(printCard).join(''));
+document.getElementById('ltList').innerHTML = little.map(x=>`<article class="lt${x.pic||x.img?'':' noart'}">
+    ${x.pic?`<div class="art"><img src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>`:x.img?`<div class="art"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy"></div>`:''}
     <div class="lt-body">
       <div class="lt-top"><h3 class="t">${x.n}</h3>${x.ours?'<span class="tag">Mazo Moon</span>':''}</div>
       <p class="muted">${x.w}</p>
-      <div class="btn-row">${x.ours?`<a class="btn btn-primary" href="${AMZ(x.a)}" target="_blank" rel="noopener">Buy on Amazon</a>`:`<a class="btn btn-secondary" href="https://www.amazon.co.uk/" target="_blank" rel="noopener">Find on Amazon</a>`}</div>
+      <div class="btn-row">${x.ours?`<a class="btn btn-primary" href="${AMZ(x.a)}" target="_blank" rel="noopener">Buy on Amazon</a>`:`<a class="btn btn-secondary" href="https://www.amazon.co.uk/s?k=${encodeURIComponent(x.q||x.n)}" target="_blank" rel="noopener">Search on Amazon</a>`}</div>
     </div>
   </article>`).join('');
 paint();
@@ -1069,7 +1214,12 @@ const pages=[...document.querySelectorAll('section.page')];
 const navMap={'review':'reading'};
 const META={
   'home':['/','Mazo Moon | Journals, colouring and stationery from Yorkshire'],
-  'journals':['/journals/','Journals & colouring books | Mazo Moon'],
+  'journals':['/journals/','Journals and planners | Mazo Moon'],
+  'stickers':['/stickers/','Stickers | Mazo Moon'],
+  'pens':['/pens/','Pens and highlighters | Mazo Moon'],
+  'printables':['/printables/','Printable treasure hunts and escape rooms | Mazo Moon'],
+  'colouring':['/colouring/','Colouring books for adults | Mazo Moon'],
+  'create':['/create/','Create your own comic, football club, video game, theme park and video channel books | Mazo Moon'],
   'shop':['/shop/','Shop stickers, pens, journals and more | Mazo Moon'],
   'reading':['/reading/','The Reading Corner | Mazo Moon'],
   'little-things':['/little-things/','Little Things I Love | Mazo Moon'],
@@ -1111,10 +1261,7 @@ const ss={get(k){try{return sessionStorage.getItem(k)}catch(_){return null}},set
 /* intro: wordmark writes itself, once per visit */
 (function(){
   const el=document.getElementById('intro'); if(!el) return;
-  if(reduce||ss.get('mm-intro')){ el.remove(); return; }
-  ss.set('mm-intro','1');
-  const go=()=>{ if(el.classList.contains('lift')) return; el.classList.add('lift'); setTimeout(()=>el.remove(),600); };
-  el.addEventListener('click',go); setTimeout(go,1000);
+  el.remove();  // no intro screen: the page is usable at once (DESIGN.md)
 })();
 
 /* Yorkshire clock */
@@ -1282,7 +1429,7 @@ document.querySelectorAll('.band').forEach(b=>b.addEventListener('click',()=>b.c
   const shelf=document.getElementById('shelf'); if(!shelf) return;
   const READ=[["The Plated Prisoner", "Raven Kennedy", ["Gild", "Glint", "Gleam", "Glow", "Gold", "Goldfinch"]], ["The Kindred's Curse Saga", "Penn Cole", ["Spark of the Everflame", "Glow of the Everflame", "Heat of the Everflame", "Burn of the Everflame"]], ["A Court of Thorns and Roses", "Sarah J. Maas", ["A Court of Thorns and Roses", "A Court of Mist and Fury", "A Court of Wings and Ruin", "A Court of Frost and Starlight", "A Court of Silver Flames", "A Court of Splintered Harmony"]], ["A Demon's Guide to the Afterlife", "Kel Carpenter & Aurelia Jane", ["A Demon's Guide to the Afterlife"]], ["The Empyrean", "Rebecca Yarros", ["Fourth Wing", "Iron Flame", "Onyx Storm", "Threshing Day"]], ["The Shepherd King", "Rachel Gillig", ["One Dark Window"]], ["Lady of Darkness", "Melissa K. Roehrich", ["Lady of Darkness", "Lady of Shadows", "Lady of Ashes", "Lady of Embers", "Lady of Starfire"]], ["Red Rising", "Pierce Brown", ["Red Rising", "Golden Son", "Morning Star", "Iron Gold", "Dark Age"]], ["Shield of Sparrows", "Devney Perry", ["Shield of Sparrows", "Rites of the Starling"]], ["The Broken Kingdoms", "LJ Andrews", ["Court of Ice and Ash", "Crown of Blood and Ruin", "Night of Masks and Knives", "Game of Hate and Lies"]], ["Crystal Bloom", "Sarah A. Parker", ["To Snap a Silver Stem", "To Flame a Wild Flower"]], ["Moonfall", "Sarah A. Parker", ["When the Moon Hatched", "The Ballad of Falling Dragons"]], ["The Wolves of Ruin", "Sable Sorensen", ["Dire Bound", "Fury Bound"]], ["Split or Swallow", "Lindsay Straube", ["Kiss of the Basilisk"]], ["Ruthless Boys of the Zodiac", "Caroline Peckham & Susanne Valenti", ["Dark Fae", "Savage Fae", "Vicious Fae", "Broken Fae", "Warrior Fae"]], ["The Eating Woods", "Keri Lake", ["Anathema", "Eldritch"]], ["Wicked Games", "Kaylie Smith", ["Phantasma", "Enchantra"]], ["Villains of Lore", "Jasmine Mas", ["Blood of Hercules", "Bonds of Hercules"]], ["Deals with Demons", "Stacia Stark", ["Speak of the Demon", "Dance with the Demon", "Inner Demons", "Luck of the Demon", "Demon’s Advocate"]], ["Into Darkness", "Navessa Allen", ["Lights Out"]], ["Edge of Darkness", "Leigh Rivers", ["Insatiable", "Voracious", "Restitution"]], ["Gods & Monsters", "Amber V. Nicole", ["The Book of Azrael", "The Throne of Broken Gods", "The Dawn of the Cursed Queen", "The Wrath of the Fallen"]], ["Fae & Alchemy", "Callie Hart", ["Quicksilver", "Brimstone"]], ["Zodiac Academy", "Caroline Peckham & Susanne Valenti", ["The Awakening", "Ruthless Fae", "The Reckoning", "Shadow Princess", "Cursed Fates", "Fated Throne", "Heartless Sky", "Sorrow and Starlight (Zodiac Academy 8)", "Restless Stars"]], ["Artefacts of Ouranos", "Nisha J. Tuli", ["Rule of the Aurora King", "Fate of the Sun King", "Tale of the Heart Queen"]], ["Dance with My Demons", "Steph Macca", ["Unhinged", "Echoes"]], ["Alchemised", "SenLinYu", ["Alchemised"]], ["Flame and Thorns", "Marion Blackwood", ["Empire of Flame and Thorns", "Throne of Ice and Blood"]], ["Blood and Ash", "Jennifer L. Armentrout", ["From Blood and Ash", "A Kingdom of Flesh and Fire", "The Crown of Gilded Bones", "The War of Two Queens", "A Soul of Ash and Blood", "The Primal of Blood and Bone"]], ["The House Witch", "Delemhach", ["The House Witch: A Humorous Romantic Fantasy"]], ["Hades & Persephone", "Scarlett St. Clair", ["A Touch of Darkness", "A Touch of Ruin", "A Touch of Malice", "A Touch of Chaos"]], ["Hades Saga", "Scarlett St. Clair", ["A Game of Fate", "A Game of Retribution", "A Game of Gods"]], ["Once Upon a Broken Heart", "Stephanie Garber", ["Once Upon a Broken Heart"]], ["Throne of Glass", "Sarah J. Maas", ["Throne of Glass", "Crown of Midnight", "Heir of Fire", "Queen of Shadows", "Empire of Storms", "Tower of Dawn", "Kingdom of Ash"]], ["The Legends of Thezmarr", "Helen Scheuerer", ["Blood & Steel"]], ["The Blackened Blade", "Isla Davon", ["The Blackened Blade", "A Blackened Bond"]], ["Court of Ravens", "Liv Zander", ["Feathers So Vicious", "Shadows So Cruel"]], ["Crescent City", "Sarah J. Maas", ["House of Earth and Blood", "House of Sky and Breath", "House of Flame and Shadow"]], ["The Folk of the Air", "Holly Black", ["The Cruel Prince"]], ["Serpent & Dove", "Shelby Mahurin", ["Serpent & Dove"]], ["Hell's Belles", "Jaysea Lynn", ["For Whom the Belle Tolls"]], ["Powerless", "Lauren Roberts", ["Powerless", "Reckless", "Fearless"]], ["Flesh and Fire", "Jennifer L. Armentrout", ["A Shadow in the Ember", "A Light in the Flame", "A Fire in the Flesh", "Born of Blood and Ash"]], ["Crowns of Nyaxia", "Carissa Broadbent", ["The Serpent and the Wings of Night"]], ["The Seven Sisters", "Lucinda Riley & Harry Whittaker", ["The Seven Sisters", "The Storm Sister", "The Shadow Sister", "The Pearl Sister", "The Moon Sister", "The Sun Sister", "The Missing Sister", "Atlas: The Story of Pa Salt"]], ["The Hidden Girl", "Lucinda Riley & Harry Whittaker", ["The Hidden Girl"]], ["Lessons in Chemistry", "Bonnie Garmus", ["Lessons in Chemistry"]], ["The Reappearance of Rachel Price", "Holly Jackson", ["The Reappearance of Rachel Price"]], ["The Murders at Fleat House", "Lucinda Riley", ["The Murders at Fleat House"]], ["The Inheritance Games", "Jennifer Lynn Barnes", ["The Hawthorne Legacy"]], ["The Lightlark Saga", "Alex Aster", ["Lightlark"]], ["The Choosing Chronicles", "Elayna R. Gallea", ["A Game of Love and Betrayal"]]];
   const WHEN={"A Court of Thorns and Roses": "2024-06", "A Court of Mist and Fury": "2024-07", "A Court of Wings and Ruin": "2024-07", "A Court of Frost and Starlight": "2024-07", "A Court of Silver Flames": "2024-08", "Throne of Glass": "2025-04", "Crown of Midnight": "2025-06", "Heir of Fire": "2025-06", "Queen of Shadows": "2025-06", "Empire of Storms": "2025-06", "Tower of Dawn": "2025-07", "Kingdom of Ash": "2025-07", "House of Earth and Blood": "2025-05", "House of Sky and Breath": "2025-05", "House of Flame and Shadow": "2025-05", "Fourth Wing": "2025-03", "Iron Flame": "2025-03", "Onyx Storm": "2025-03", "Powerless": "2025-03", "Reckless": "2025-03", "Fearless": "2025-04", "From Blood and Ash": "2025-03", "A Kingdom of Flesh and Fire": "2025-04", "The Crown of Gilded Bones": "2025-04", "The War of Two Queens": "2025-04", "A Soul of Ash and Blood": "2025-04", "The Primal of Blood and Bone": "2025-09", "A Shadow in the Ember": "2025-04", "A Light in the Flame": "2025-04", "A Fire in the Flesh": "2025-04", "Born of Blood and Ash": "2025-04", "The Awakening": "2025-11", "Ruthless Fae": "2025-12", "The Reckoning": "2025-12", "Shadow Princess": "2025-12", "Cursed Fates": "2025-12", "Fated Throne": "2025-12", "Heartless Sky": "2025-12", "Sorrow and Starlight (Zodiac Academy 8)": "2026-01", "Restless Stars": "2026-01", "Dark Fae": "2026-03", "Savage Fae": "2026-04", "Vicious Fae": "2026-04", "Broken Fae": "2026-04", "Warrior Fae": "2026-04", "Lady of Darkness": "2026-08", "Lady of Shadows": "2026-08", "Lady of Ashes": "2026-08", "Lady of Embers": "2026-08", "Lady of Starfire": "2026-08", "Court of Ice and Ash": "2026-06", "Night of Masks and Knives": "2026-06", "Game of Hate and Lies": "2026-06", "The Book of Azrael": "2026-02", "The Throne of Broken Gods": "2026-02", "The Dawn of the Cursed Queen": "2026-02", "The Wrath of the Fallen": "2026-02", "Rule of the Aurora King": "2025-11", "Fate of the Sun King": "2025-11", "Tale of the Heart Queen": "2025-11", "Gild": "2025-06", "Glint": "2025-06", "Gleam": "2025-06", "Spark of the Everflame": "2025-05", "Glow of the Everflame": "2025-05", "Heat of the Everflame": "2025-06", "The Blackened Blade": "2025-06", "A Blackened Bond": "2025-06", "Feathers So Vicious": "2025-06", "Shadows So Cruel": "2025-06", "Quicksilver": "2025-04", "Brimstone": "2026-02", "When the Moon Hatched": "2026-05", "The Ballad of Falling Dragons": "2026-05", "To Snap a Silver Stem": "2026-06", "To Flame a Wild Flower": "2026-06", "Shield of Sparrows": "2026-07", "Dire Bound": "2026-05", "Fury Bound": "2026-05", "Anathema": "2026-03", "Eldritch": "2026-04", "Phantasma": "2026-04", "Enchantra": "2026-04", "Blood of Hercules": "2026-04", "Bonds of Hercules": "2026-04", "Speak of the Demon": "2026-03", "Dance with the Demon": "2026-04", "Inner Demons": "2026-04", "Luck of the Demon": "2026-04", "Demon’s Advocate": "2026-04", "Blood & Steel": "2025-07", "The Serpent and the Wings of Night": "2025-04", "The Cruel Prince": "2025-05", "Serpent & Dove": "2025-05", "For Whom the Belle Tolls": "2025-05", "Kiss of the Basilisk": "2026-05", "Once Upon a Broken Heart": "2025-08", "The House Witch: A Humorous Romantic Fantasy": "2025-09", "Empire of Flame and Thorns": "2025-10", "Throne of Ice and Blood": "2025-10", "A Touch of Darkness": "2025-09", "A Touch of Ruin": "2025-09", "A Touch of Malice": "2025-09", "A Touch of Chaos": "2025-09", "A Game of Fate": "2025-09", "A Game of Retribution": "2025-09", "A Game of Gods": "2025-09", "Red Rising": "2026-08", "Golden Son": "2026-08", "Morning Star": "2026-08", "Iron Gold": "2026-08", "Dark Age": "2026-08", "Insatiable": "2026-02", "Voracious": "2026-03", "Restitution": "2026-03", "Unhinged": "2025-11", "Echoes": "2025-11", "Lights Out": "2026-04", "The Seven Sisters": "2025-01", "The Hidden Girl": "2025-01", "Alchemised": "2025-11", "Glow": "2026-10", "Gold": "2026-10", "Goldfinch": "2026-10", "Burn of the Everflame": "2026-10", "A Court of Splintered Harmony": "2026-10", "Threshing Day": "2026-09", "One Dark Window": "2026-09", "A Demon's Guide to the Afterlife": "2026-10", "Lessons in Chemistry": "2024-11", "The Reappearance of Rachel Price": "2024-09", "The Hawthorne Legacy": "2022-02", "The Murders at Fleat House": "2022-05"};
-  const cols=['#3d3a5c','#80615f','#a9b39c','#434342','#dcbcb3','#5c4a6b','#8c6d5a','#2f4858','#b48a78','#6b7a5e','#c9a24a','#4a3f55'];
+  const cols=['#3d3a5c','#80615f','#a9b39c','#302d30','#dcbcb3','#5c4a6b','#8c6d5a','#2f4858','#b48a78','#6b7a5e','#c9a24a','#4a3f55'];
   const light=new Set(['#a9b39c','#dcbcb3','#c9a24a','#b48a78','#f1e7da','#e8ddd0']);
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], mon=w=>MON[+w.slice(5)-1]+' '+w.slice(0,4);
@@ -1455,8 +1602,8 @@ document.querySelectorAll('.band').forEach(b=>b.addEventListener('click',()=>b.c
     document.getElementById('reviewsWrap').hidden=false;
   }).catch(()=>{});
   const mini=document.getElementById('miniShelf');
-  const mcols=['#3d3a5c','#f1e7da','#a9b39c','#303133','#dcbcb3','#5c4a6b','#c9a24a','#2f4858','#e8ddd0','#6b7a5e'];
-  if(mini) mini.innerHTML=READ.slice(0,14).map(([n,a,bk],i)=>{ const c=mcols[i%mcols.length]; return `<span class="spine${i===9?' lean':''}" style="--sc:${c};${light.has(c)?'--sf:#303133;':''}--sh:${Math.min(300,180+bk.length*15)}px;--sw:${Math.min(64,34+bk.length*4)}px" aria-hidden="true"><span>${esc(n)}</span></span>`; }).join('');
+  const mcols=['#3d3a5c','#f1e7da','#a9b39c','#302d30','#dcbcb3','#5c4a6b','#c9a24a','#2f4858','#e8ddd0','#6b7a5e'];
+  if(mini) mini.innerHTML=READ.slice(0,14).map(([n,a,bk],i)=>{ const c=mcols[i%mcols.length]; return `<span class="spine${i===9?' lean':''}" style="--sc:${c};${light.has(c)?'--sf:#302d30;':''}--sh:${Math.min(300,180+bk.length*15)}px;--sw:${Math.min(64,34+bk.length*4)}px" aria-hidden="true"><span>${esc(n)}</span></span>`; }).join('');
   document.getElementById('seriesGrid').innerHTML=READ.map(([n,a,b])=>`<article class="series"><h3 class="strong-s">${esc(n)}</h3><p class="caption">${esc(a)}${span(b)?` · ${span(b)}`:''}</p><p class="small muted">${b.map(esc).join(' · ')}</p></article>`).join('');
   { const g=document.getElementById('seriesGrid'), m=document.getElementById('seriesMore'); if(READ.length>8){ g.classList.add('short'); m.hidden=false; m.textContent=`Show all ${READ.length} series`; m.addEventListener('click',()=>{ g.classList.remove('short'); m.parentNode.remove(); }); } }
 })();
@@ -1465,6 +1612,7 @@ const turn=document.getElementById('turn');
 let turning=false;
 function afterRoute(){ if(pageFromPath()[0]==='home') requestAnimationFrame(()=>playground.ensure()); requestAnimationFrame(onScroll); }
 function pageTurn(done){
+  done(); return;  // no page-turn animation between sections (DESIGN.md)
   if(reduce||turning){ done(); return; }
   turning=true; turn.classList.remove('out'); turn.style.transition='none'; turn.style.transform='translateX(105%)'; void turn.offsetWidth; turn.style.transition=''; turn.style.transform='';
   turn.classList.add('in');
