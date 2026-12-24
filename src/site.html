@@ -340,13 +340,13 @@ button.pill:hover{border-color:var(--border-strong)}
   .chip{flex:none}
 }
 @media (max-width:520px){
-  #shopGrid,#bookGrid,#journalGrid,#colourGrid,#createGrid,#stickerGrid,#penGrid,#huntGrid,#escapeGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
-  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t,#createGrid .card .t,#stickerGrid .card .t,#penGrid .card .t,#huntGrid .card .t,#escapeGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
-  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small,#createGrid .card .small,#stickerGrid .card .small,#penGrid .card .small,#huntGrid .card .small,#escapeGrid .card .small{display:none}
-  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s,#createGrid .card .strong-s,#stickerGrid .card .strong-s,#penGrid .card .strong-s,#huntGrid .card .strong-s,#escapeGrid .card .strong-s{font-size:13px}
-  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn,#createGrid .card .btn,#stickerGrid .card .btn,#penGrid .card .btn,#huntGrid .card .btn,#escapeGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
-  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta,#createGrid .card .meta,#stickerGrid .card .meta,#penGrid .card .meta,#huntGrid .card .meta,#escapeGrid .card .meta{flex-wrap:wrap;gap:4px}
-  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek,#createGrid .peek,#stickerGrid .peek,#penGrid .peek,#huntGrid .peek,#escapeGrid .peek{display:none}
+  #shopGrid,#bookGrid,#journalGrid,#colourGrid,#createGrid,#stickerGrid,#penGrid,#huntGrid,#escapeGrid,#colourPrintGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  #shopGrid .card .t,#bookGrid .card .t,#journalGrid .card .t,#colourGrid .card .t,#createGrid .card .t,#stickerGrid .card .t,#penGrid .card .t,#huntGrid .card .t,#escapeGrid .card .t,#colourPrintGrid .card .t{font-size:17px;line-height:1.25;min-height:44px}
+  #shopGrid .card .small,#bookGrid .card .small,#journalGrid .card .small,#colourGrid .card .small,#createGrid .card .small,#stickerGrid .card .small,#penGrid .card .small,#huntGrid .card .small,#escapeGrid .card .small,#colourPrintGrid .card .small{display:none}
+  #shopGrid .card .strong-s,#bookGrid .card .strong-s,#journalGrid .card .strong-s,#colourGrid .card .strong-s,#createGrid .card .strong-s,#stickerGrid .card .strong-s,#penGrid .card .strong-s,#huntGrid .card .strong-s,#escapeGrid .card .strong-s,#colourPrintGrid .card .strong-s{font-size:13px}
+  #shopGrid .card .btn,#bookGrid .card .btn,#journalGrid .card .btn,#colourGrid .card .btn,#createGrid .card .btn,#stickerGrid .card .btn,#penGrid .card .btn,#huntGrid .card .btn,#escapeGrid .card .btn,#colourPrintGrid .card .btn{padding:10px 8px;font-size:12px;letter-spacing:.02em}
+  #shopGrid .card .meta,#bookGrid .card .meta,#journalGrid .card .meta,#colourGrid .card .meta,#createGrid .card .meta,#stickerGrid .card .meta,#penGrid .card .meta,#huntGrid .card .meta,#escapeGrid .card .meta,#colourPrintGrid .card .meta{flex-wrap:wrap;gap:4px}
+  #shopGrid .peek,#bookGrid .peek,#journalGrid .peek,#colourGrid .peek,#createGrid .peek,#stickerGrid .peek,#penGrid .peek,#huntGrid .peek,#escapeGrid .peek,#colourPrintGrid .peek{display:none}
 }
 
 
@@ -745,7 +745,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   <div class="wrap page-hero rise">
     <span class="label">Printables</span>
     <h1 class="d-xl">Print it, hide it, play it tonight.</h1>
-    <p class="lead">Treasure hunts and escape room games I design for families. They're instant PDF downloads from my Etsy shop, so you can print them at home and play the same evening.</p>
+    <p class="lead">Treasure hunts, escape room games and colouring pages I design. They're instant PDF downloads from my Etsy shop, so you can print them at home and play the same evening.</p>
   </div>
   <div class="wrap sec-tight">
     <div class="sec-head"><span class="label">Christmas treasure hunts</span><h2 class="h">A trail of clues to their Christmas surprise.</h2></div>
@@ -754,6 +754,10 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
   <div class="wrap sec-tight">
     <div class="sec-head"><span class="label">Escape rooms</span><h2 class="h">One story, a pile of puzzles and about an hour on the clock.</h2></div>
     <div class="grid g3" id="escapeGrid"></div>
+  </div>
+  <div class="wrap sec-tight">
+    <div class="sec-head"><span class="label">Colouring pages</span><h2 class="h">Print a page, make a cup of tea, colour.</h2></div>
+    <div class="grid g3" id="colourPrintGrid"></div>
     <p class="note" style="margin-top:32px">These are digital downloads, so nothing is posted. You buy them on Etsy, which always shows the latest price.</p>
     <div class="btn-row" style="margin-top:16px"><a class="btn btn-secondary" href="https://www.etsy.com/uk/shop/MazoMoon" target="_blank" rel="noopener">Visit my Etsy shop</a></div>
   </div>
@@ -840,6 +844,7 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
       <button class="chip" aria-pressed="false" data-f="stickers">Stickers</button>
       <button class="chip" aria-pressed="false" data-f="pens">Pens &amp; stationery</button>
       <button class="chip" aria-pressed="false" data-f="rest">Rest &amp; relaxation</button>
+      <button class="chip" aria-pressed="false" data-f="cards">Card games</button>
       <button class="chip" aria-pressed="false" data-f="journals">Journals</button>
       <button class="chip" aria-pressed="false" data-f="create">Create your own</button>
       <button class="chip" aria-pressed="false" data-f="colouring">Colouring books</button>
@@ -1042,6 +1047,9 @@ const products = [
   {a:'B0FQ4596DT',pic:'funny-cat',p:7.99,n:'Funny Cat Stickers',l:'For cat people.',d:'50 waterproof cat meme stickers.',cat:'stickers',art:'stickers',c:'blue'},
   {a:'B0GHZ6W4VC',pic:'spooky-cat',p:7.99,n:'Spooky Scared Cat Stickers',l:'Cute, a bit gothic.',d:'50 spooky cartoon cat stickers in waterproof vinyl.',cat:'stickers',art:'stickers',c:'plum'},
   {a:'B0GWFW3K6C',pic:'sarcastic',p:7.99,n:'Sarcastic Funny Stickers',l:'Say it with a sticker.',d:'50 humorous quote stickers for grown-ups.',cat:'stickers',art:'stickers',c:'sage'},
+  {a:'B0HNR845Q3',pic:'pink-holo-affirmation',p:7.99,n:'Pink Holographic Affirmation Stickers',l:'Kind words that shimmer.',d:'50 pink holographic stickers with uplifting quotes for journals, planners and bottles.',cat:'stickers',art:'stickers',c:'blush'},
+  {a:'B0HNQZQ3S3',pic:'christmas-bear',p:7.99,n:'Christmas Bear Stickers',l:'Bears in Santa hats.',d:'50 matte vinyl bears, Santas and reindeer for cards, gift wrap and December journals.',cat:'stickers',art:'stickers',c:'honey'},
+  {a:'B0HNR3FY24',pic:'christmas-watercolour',p:7.99,n:'Watercolour Christmas Stickers',l:'A softer kind of festive.',d:'50 vintage-style watercolour designs for cards, gift tags and scrapbooks.',cat:'stickers',art:'stickers',c:'sage'},
   {a:'B0FQ48NKCX',pic:'index-tabs',p:8.99,n:'Sticky Index Tabs',l:'Find your place.',d:'Writable, repositionable tabs in soft Morandi colours or a big multipack.',cat:'desk',art:'tabs',c:'blue'},
   {a:'B0FQKZRVGD',pic:'reading-light',p:6.99,n:'Clip-On Reading Light',l:'One more chapter.',d:'Foldable, rechargeable book light with warm and cool settings.',cat:'rest',art:'light',c:'honey',v:[['Style 1','B0FQKZRVGD','#e7d3a8'],['Style 2','B0FQL4SXXD','#b4a69d']]},
   {a:'B0FRYHQ97G',p:5.99,shop:'noisebud',n:'NoiseBud Ring Earplugs',l:'Turn the world down.',d:'Soft, reusable silicone rings that take the edge off everyday noise.',cat:'rest',img:'noisebud-pink',v:[['White','B0FRYHQ97G','#f4f1ec'],['Pink','B0FRYLQX7N','#eab3c0'],['Blue','B0FRYJGVR9','#8fb3d9'],['Green','B0FRYGBW79','#9cc3a0'],['Black','B0FRYJ7JTK','#303133']]},
@@ -1049,9 +1057,13 @@ const products = [
   {a:'B0FRYPBFBK',pic:'gravitymask',p:14.99,n:'GravityMask Weighted Sleep Mask',l:'A gentle weight.',d:'Micro glass beads and a 3D contour for deeper rest.',cat:'rest',art:'mask',c:'blue'},
   {a:'B0GHFY1HG6',pic:'cooling-eye-mask',p:9.99,n:'Cooling Eye Mask Set',l:'Cool, calm eyes.',d:'A reusable ice gel mask plus a satin sleep mask.',cat:'rest',art:'mask',c:'sage'},
   {a:'B0GHG9Q2L6',pic:'hot-cold-mask',p:8.99,n:'Hot & Cold Weighted Eye Mask',l:'Warm or cool, your call.',d:'Gel mask for the microwave or the fridge.',cat:'rest',art:'mask',c:'blush'},
+  {a:'B0HLXJCF7L',pic:'conversation-cards',p:9.99,n:'52 Essential Conversations Cards',l:'Pick a card, start talking.',d:'More than 100 thoughtful questions for families, teens and adults, ages 14+.',cat:'cards',art:'tabs',c:'blue'},
+  {a:'B0HLXNWWLZ',pic:'relationship-cards',p:9.99,n:'52 Essential Relationship Skills Cards',l:'Listen, share, understand.',d:'Prompts for trust, empathy and working through disagreements, ages 14+.',cat:'cards',art:'tabs',c:'blush'},
+  {a:'B0HLWFY56W',pic:'coping-cards',p:9.99,n:'52 Essential Coping Skills Cards',l:'One card for a calmer moment.',d:'Short exercises for stress, worry and self-compassion, ages 14+.',cat:'cards',art:'tabs',c:'sage'},
+  {a:'B0HLXS5CCZ',pic:'life-skills-cards',p:9.99,n:'52 Essential Life Skills Cards',l:'Ready for real life.',d:'Step-by-step cooking, cleaning and budgeting activities for growing independence, ages 14+.',cat:'cards',art:'tabs',c:'honey'},
 ];
 /* shop filter groups, matching the Amazon storefront */
-const GROUP={pens:'pens',desk:'pens',journals:'journals',rest:'rest',stickers:'stickers'};
+const GROUP={pens:'pens',desk:'pens',journals:'journals',rest:'rest',stickers:'stickers',cards:'cards'};
 const books = [
   {p:9.99,n:'My Adventure Travel Journal',a:'B0HNY91X4S',l:'One book for every holiday.',d:'Before you go, on the way and when you\'re there, with games for the boring bits.',spec:'106 pages · 6 × 9 in',img:'adventure-travel-journal'},
   {p:9.99,n:'Our Journey Together',a:'B0HNXQFDD2',l:'Your words. Their words.',d:'A shared journal for a grown-up and child to fill in, pass back and keep.',spec:'113 pages · 6 × 9 in',img:'our-journey-together'},
@@ -1069,9 +1081,12 @@ const books = [
   {p:9.99,n:'The Year of Being 10',a:'B0GM2SSLJB',h:'B0GM28DT2C',l:'Perspective, values and everyday life.',d:'A keepsake journal for 10-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-10',inside:'year-of-being'},
   {p:9.99,n:'The Year of Being 11',a:'B0GM9PC4CM',h:'B0GM7WG4PH',l:'Identity, belonging and everyday life.',d:'A keepsake journal for 11-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-11',inside:'year-of-being'},
   {p:9.99,n:'The Year of Being 12',a:'B0GM2TPC12',h:'B0GM2SHZWL',l:'Voice, independence and everyday life.',d:'A keepsake journal for 12-year-olds to fill in, look back on and keep.',spec:'Paperback or hardcover',img:'year-of-being-12',inside:'year-of-being'},
+  {p:9.99,n:'My Literary Wonderland',a:'B0HX25XNNK',l:'Collecting stories, one chapter at a time.',d:'A reading tracker and review journal for 100 books, with a shelf to colour, tropes, ratings and favourite lines.',spec:'134 pages · 6 × 9 in',img:'my-literary-wonderland'},
   {p:9.99,n:'A Cup of Somewhere Else',a:'B0HQMNRV6L',colour:1,l:'Cosy colouring for adults.',d:'Forty little places to escape to, one page at a time.',spec:'84 pages · 8.5 × 11 in',img:'cup-of-somewhere-else'},
   {p:9.99,n:'A Little Everyday Magic',a:'B0HR61HP7C',colour:1,l:'Ordinary things, misbehaving.',d:'Forty cosy village corners, each with a small piece of magic to find and colour.',spec:'84 pages · 8.5 × 11 in',img:'little-everyday-magic'},
   {p:9.99,n:'Just One More Chapter',a:'B0HR61TKFL',colour:1,l:'Cosy colouring for book lovers.',d:'Forty bookish places to colour, each with its own little story.',spec:'84 pages · 8.5 × 11 in',img:'just-one-more-chapter'},
+  {p:8.99,n:'Cosy Little Lines',a:'B0HWL914Z8',colour:1,l:'Trace it, then colour it.',d:'Forty cute kawaii doodle pages in faint grey lines to trace over and colour in.',spec:'86 pages · A4',img:'cosy-little-lines'},
+  {p:8.99,n:'Cosy Little Christmas Lines',a:'B0HWLD65GY',colour:1,l:'Christmas, one line at a time.',d:'Forty festive kawaii doodle pages to trace over and colour in.',spec:'86 pages · A4',img:'cosy-little-christmas-lines'},
 ];
 /* printable games sold on Etsy (instant downloads). e = the Etsy listing number; picture in img/etsy/<e>.jpg */
 const ETSY = e => 'https://www.etsy.com/uk/listing/' + e;
@@ -1085,6 +1100,11 @@ const printables = [
   {e:'4629675376',k:'escape',p:8.99,age:'Ages 8–14',n:'The Enchanted Academy',l:'The magic is broken.',d:'Solve 12 linked puzzles to rebuild a shattered spell and escape the magic school before the final bell.'},
   {e:'4629665835',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Dragon’s Castle',l:'One castle. One dragon. One way out.',d:'Solve 11 puzzles and rebuild the Royal Escape Key before the dragon wakes. Great for a knight party.'},
   {e:'4629676750',k:'escape',p:8.99,age:'Ages 8–14',n:'Escape the Haunted Manor',l:'Spooky, never scary.',d:'Help a forgetful ghost remember her family secret and get out of Hollowmere Manor before the clock strikes one.'},
+  {e:'4647038336',k:'colour',p:3.49,age:'Adults',n:'Cosy Reading Nook Colouring Pages',l:'For “just one more chapter” people.',d:'10 calm, detailed scenes of the cosiest places to read, from an attic library to a blanket fort. A4 and US Letter.'},
+  {e:'4647046373',k:'colour',p:3.49,age:'Adults',n:'Bookshop and Library Colouring Pages',l:'The bookshops every reader dreams of.',d:'10 detailed scenes, from a narrowboat library to a bookshop that only opens at midnight. A4 and US Letter.'},
+  {e:'4647037930',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Café and Bakes Colouring Pages',l:'Put the kettle on.',d:'10 kawaii doodle designs of teacups, buns and sweets, each as a trace page and a colour page. 20 pages.'},
+  {e:'4647038160',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Nature and Animal Colouring Pages',l:'Bees, hedgehogs and a waving octopus.',d:'10 kawaii nature designs, each as a trace page and a colour page. 20 pages.'},
+  {e:'4647038254',k:'colour',p:3.99,age:'Teens & adults',n:'Kawaii Winter Colouring Pages',l:'Hats on, mittens on.',d:'10 snowy kawaii designs with snowmen, penguins and cocoa, each as a trace page and a colour page. 20 pages.'},
 ];
 const posts = [
   {t:'Five books for a slow Sunday',d:'Short, gentle reads you can finish before the roast is ready.',date:'28 Sep 2026',m:'4 min read',c:'sage',r:'4/5'},
@@ -1118,7 +1138,7 @@ const svgs = {
 function paint(root){ (root||document).querySelectorAll('[data-art]').forEach(el=>{ if(el.dataset.done) return; const f=svgs[el.dataset.art]; if(f){ el.insertAdjacentHTML('afterbegin', f(el.dataset.c||'sage')); el.dataset.done=1; } }); }
 
 const price = p => '£' + p.toFixed(2);
-const AR={'storymakers-comic':.707,'storymakers-football-club':.703,'storymakers-video-game':.703,'storymakers-theme-park':.708,'storymakers-video-channel':.708,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773};
+const AR={'storymakers-comic':.707,'storymakers-football-club':.703,'storymakers-video-game':.703,'storymakers-theme-park':.708,'storymakers-video-channel':.708,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773,'cosy-little-lines':.773,'cosy-little-christmas-lines':.773,'my-literary-wonderland':.667};
 const artFor = x => x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
 function productCard(x){
   return `<article class="card" data-cat="${GROUP[x.cat]||x.cat}">
@@ -1164,6 +1184,7 @@ const printCard = x=>`<article class="card" data-cat="printables">
   </article>`;
 document.getElementById('huntGrid').innerHTML = printables.filter(x=>x.k==='hunt').map(printCard).join('');
 document.getElementById('escapeGrid').innerHTML = printables.filter(x=>x.k==='escape').map(printCard).join('');
+document.getElementById('colourPrintGrid').innerHTML = printables.filter(x=>x.k==='colour').map(printCard).join('');
 document.getElementById('shopGrid').insertAdjacentHTML('beforeend', printables.map(printCard).join(''));
 document.getElementById('ltList').innerHTML = little.map(x=>`<article class="libt">
     ${x.pic?`<div class="art"><img src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>`:x.img?`<div class="art"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy"></div>`:`<div class="art" data-art="${x.art}" data-c="${x.c}">${x.ours&&x.a?amzImg(x.a,x.n):''}</div>`}
