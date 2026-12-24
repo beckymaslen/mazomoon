@@ -1,0 +1,437 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap">
+<style>
+/* Home page. Rules for every page are in DESIGN.md: Porcelain ground, Ink text, Blackberry dark sections, no beige. */
+:root{
+  --porcelain:#FAF9F7; --ink:#302D30; --ink-2:#5E585D; --blackberry:#563747; --rose:#80615F; --blush:#F3EAED; --moss:#657365;
+  --line:rgba(48,45,48,.16); --line-d:rgba(250,249,247,.22);
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Jost,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1240px; --pad:clamp(20px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--rose)}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.01em;margin:0}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--porcelain);padding:10px 14px;z-index:60}
+.skip:focus{top:12px}
+
+/* section heading label: only for genuine section headings */
+.sh{display:flex;gap:10px;align-items:baseline;font:500 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-bottom:18px}
+.sh b{font-weight:500;color:var(--ink)}
+.dark .sh{color:#D9B8C6}.dark .sh b{color:var(--porcelain)}
+
+/* buttons: rectangles for shopping, a pill only for the desk */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--porcelain);font:500 15.5px/1.2 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer}
+.btn:hover{background:#000;color:var(--porcelain)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--porcelain)}
+.dark .btn{background:var(--porcelain);color:var(--blackberry);border-color:var(--porcelain)}
+.dark .btn:hover{background:#fff;color:var(--blackberry)}
+.pill{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 15px/1.2 var(--sans)}
+.pill:hover{background:var(--ink);color:var(--porcelain)}
+.tlink{font-weight:500;text-decoration:underline}
+
+/* header */
+header.site{position:sticky;top:0;z-index:40;background:var(--porcelain);border-bottom:1px solid var(--line)}
+header.site .bar{display:flex;align-items:center;gap:32px;min-height:72px}
+.wm{display:block;width:150px;aspect-ratio:900/124;background:var(--ink);-webkit-mask:url(/desk/img/wordmark-mask.png) center/contain no-repeat;mask:url(/desk/img/wordmark-mask.png) center/contain no-repeat}
+nav.main{flex:1}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
+nav.main a{text-decoration:none;padding:6px 0;display:inline-block}
+nav.main a:hover{text-decoration:underline;color:var(--ink)}
+nav.main .ext{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--ink-2)}
+.menu-btn{display:none;margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:2px;background:transparent;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer}
+@media (max-width:1240px){
+  .menu-btn{display:inline-flex;align-items:center}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--porcelain);border-bottom:1px solid var(--line);display:none;padding:8px var(--pad) 20px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;align-items:stretch;gap:0;font-size:17px}
+  nav.main li{border-top:1px solid var(--line)}nav.main li:first-child{border-top:0}
+  nav.main a{padding:13px 0;width:100%}
+  nav.main .ext{margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap;gap:0 22px}
+}
+
+/* 1. hero: words left, real products right */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hello{width:150px;height:auto;margin:0 0 6px -4px;overflow:visible}
+.hello path{fill:none;stroke:var(--rose);stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+.hero h1{font-size:clamp(42px,5vw,70px);line-height:1;margin-bottom:22px;max-width:11em}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--ink-2);max-width:31em;margin-bottom:30px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.hero .where{margin-top:26px;font-size:14.5px;color:var(--ink-2)}
+.mosaic{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:12px}
+.mosaic a{display:block;position:relative;overflow:hidden;text-decoration:none}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic .m1{grid-row:span 2;background:var(--blush);display:grid;place-items:center;padding:12% 12% 16%}
+.mosaic .m1 img{height:auto;box-shadow:0 14px 28px -12px rgba(48,45,48,.45)}
+.mosaic .m2,.mosaic .m3{aspect-ratio:1/1}
+.mosaic figcaption{position:absolute;left:0;bottom:0;background:var(--porcelain);padding:6px 12px 7px;font-size:13.5px;color:var(--ink)}
+.mosaic .m1 figcaption{left:12%;bottom:5%;background:transparent;padding:0}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.mosaic figcaption{font-size:12.5px;padding:4px 8px}}
+
+/* 2. shop by what you're making: an index with thin lines, no boxes */
+.worlds{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.worlds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr)}
+.worlds li{border-left:1px solid var(--line)}.worlds li:first-child{border-left:0}
+.worlds a{display:grid;grid-template-rows:auto auto 1fr;gap:6px;padding:22px 18px 26px;text-decoration:none;height:100%}
+.worlds a:hover{background:var(--blush);color:var(--ink)}
+.worlds .ph{aspect-ratio:4/5;overflow:hidden;margin-bottom:10px;background:var(--blush)}
+.worlds .ph img{width:100%;height:100%;object-fit:cover}
+.worlds .ph.book{display:grid;place-items:center;padding:14% 18%}.worlds .ph.book img{height:auto;object-fit:contain;box-shadow:0 10px 20px -10px rgba(48,45,48,.5)}
+.worlds h3{font-size:25px;line-height:1.05}
+.worlds p{font-size:14.5px;color:var(--ink-2);line-height:1.45}
+@media (max-width:1000px){.worlds ul{grid-template-columns:repeat(3,1fr)}.worlds li:nth-child(4){border-left:0}.worlds li:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:560px){.worlds ul{grid-template-columns:repeat(2,1fr)}.worlds li{border-left:0;border-top:1px solid var(--line)}.worlds li:nth-child(even){border-left:1px solid var(--line)}.worlds li:nth-child(-n+2){border-top:0}.worlds a{padding:16px 12px 20px}.worlds h3{font-size:22px}}
+
+/* product tiles (reuse these everywhere) */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+.tile{display:grid;gap:4px;text-decoration:none;align-content:start}
+.tile .ph{aspect-ratio:1/1;background:var(--blush);overflow:hidden;margin-bottom:12px;display:grid;place-items:center}
+.tile .ph img{width:100%;height:100%;object-fit:cover}
+.tile .ph.book{padding:11% 22%}.tile .ph.book img{height:auto;object-fit:contain;box-shadow:0 12px 22px -12px rgba(48,45,48,.55)}
+.tile .nm{font:500 22px/1.15 var(--display)}
+.tile .ln{font-size:15px;color:var(--ink-2);line-height:1.45}
+.tile .pr{font-size:15px;font-weight:500;margin-top:6px}
+.tile:hover .nm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);gap:32px 16px}.tile .nm{font-size:20px}}
+
+/* 3. new books: heading to the side */
+.new{padding:clamp(56px,8vw,104px) 0}
+.new .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(24px,4vw,56px)}
+.new h2{font-size:clamp(34px,4vw,52px);line-height:1.02;margin-bottom:16px}
+.new .side p{color:var(--ink-2);margin-bottom:20px;font-size:16px}
+@media (max-width:900px){.new .wrap{grid-template-columns:1fr}}
+
+/* 4. the reading corner: blackberry, full width */
+.dark{background:var(--blackberry);color:var(--porcelain)}
+.dark a:hover{color:#F3D9E3}
+.reading{padding:clamp(56px,8vw,112px) 0}
+.reading .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start}
+.reading h2{font-size:clamp(46px,6vw,80px);line-height:.98;margin-bottom:22px}
+.reading .lead{font-size:19px;color:#E6D9DF;max-width:30em;margin-bottom:36px}
+.revs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line-d)}
+.revs li{border-bottom:1px solid var(--line-d)}
+.revs a{display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 0;text-decoration:none}
+.revs .t{font:500 23px/1.2 var(--display)}
+.revs .s{font-size:14.5px;color:#E6D9DF;white-space:nowrap;align-self:center}
+.revs .d{grid-column:1/-1;font-size:14.5px;color:#D7C3CC}
+.revs a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.reading figure{margin:0}
+.reading .shelf{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.reading .shelf a{display:block;text-decoration:none}
+.reading .shelf img{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 16px 30px -14px rgba(0,0,0,.6)}
+.reading .shelf .cap{display:block;margin-top:10px;font-size:14.5px;color:#E6D9DF}
+.reading .shelf .cap b{display:block;font:500 20px/1.2 var(--display);color:var(--porcelain)}
+@media (max-width:900px){.reading .wrap{grid-template-columns:1fr}}
+
+/* 5. create your own: one strong typographic statement, then a strip of covers */
+.create{padding:clamp(56px,8vw,112px) 0 clamp(48px,6vw,80px)}
+.create .top{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(32px,4vw,52px)}
+.create h2{font-size:clamp(40px,5.4vw,74px);line-height:1}
+.create h2 em{font-style:italic;color:var(--rose)}
+.create .top p{color:var(--ink-2);margin-bottom:20px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}
+.strip a{display:grid;gap:4px;padding:22px 16px 6px;border-left:1px solid var(--line);text-decoration:none}
+.strip a:first-child{border-left:0;padding-left:0}
+.strip img{width:100%;margin-bottom:12px;box-shadow:0 12px 22px -12px rgba(48,45,48,.5)}
+.strip b{font:500 20px/1.15 var(--display)}
+.strip span{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:900px){.create .top{grid-template-columns:1fr}.strip{grid-template-columns:repeat(5,64vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--pad) * -1)}.strip a{scroll-snap-align:start}}
+
+/* 6. pens and stickers: two photographic halves */
+.make{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.make .half{display:grid;grid-template-rows:auto 1fr}
+.make .half+.half{border-left:1px solid var(--line)}
+.make .photo{aspect-ratio:4/3;overflow:hidden}
+.make .photo img{width:100%;height:100%;object-fit:cover}
+.make .txt{padding:clamp(28px,4vw,48px) var(--pad) clamp(40px,5vw,64px)}
+.make h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04;margin-bottom:14px;max-width:14em}
+.make .txt>p{color:var(--ink-2);max-width:30em;margin-bottom:24px}
+.minis{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line)}
+.minis li{border-bottom:1px solid var(--line)}
+.minis a{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:center;padding:10px 0;text-decoration:none}
+.minis img{width:56px;height:56px;object-fit:cover}
+.minis .n{font-weight:500;font-size:16px;line-height:1.3}.minis .n small{display:block;font-weight:400;font-size:14px;color:var(--ink-2)}
+.minis .p{font-size:15px}
+@media (max-width:860px){.make{grid-template-columns:1fr}.make .half+.half{border-left:0;border-top:1px solid var(--line)}}
+
+/* 7. the desk: an optional, playful extra on blush */
+.desk{background:var(--blush)}
+.desk .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.desk figure{margin:0}
+.desk figure img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.desk h2{font-size:clamp(34px,4vw,54px);line-height:1.02;margin-bottom:16px}
+.desk p{color:var(--ink-2);margin-bottom:26px;max-width:28em}
+@media (max-width:860px){.desk .wrap{grid-template-columns:1fr}}
+
+/* 8. rebecca + the letter */
+.story{padding:clamp(56px,8vw,104px) 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.story figure{margin:0}.story figure img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story h2{font-size:clamp(32px,3.4vw,46px);line-height:1.05;margin-bottom:18px}
+.story .words p{color:var(--ink-2);margin-bottom:14px}
+.letter{border-top:2px solid var(--ink);padding-top:22px}
+.letter h3{font-size:28px;line-height:1.1;margin-bottom:10px}
+.letter p{color:var(--ink-2);font-size:15.5px;margin-bottom:16px}
+.letter form{display:grid;gap:10px}
+.letter input[type=email]{min-height:50px;padding:12px 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font:400 16px var(--sans);color:var(--ink)}
+.letter small{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:980px){.story .wrap{grid-template-columns:1fr 1.4fr}.letter{grid-column:1/-1}}
+@media (max-width:620px){.story .wrap{grid-template-columns:1fr}.story figure{max-width:300px}}
+
+/* footer */
+footer.site{background:var(--ink);color:var(--porcelain);padding:56px 0 28px;font-size:15px}
+footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer.site .wm{background:var(--porcelain);width:170px;margin-bottom:14px}
+footer.site h4{font:500 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 14px;color:#D9CCD2}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.site a{text-decoration:none}footer.site a:hover{text-decoration:underline;color:var(--porcelain)}
+footer.site .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:20px;border-top:1px solid rgba(250,249,247,.2);font-size:13.5px;color:#D9CCD2}
+footer.site .legal a{text-decoration:underline}
+@media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}footer.site .cols>div:first-child{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a href="/" aria-label="Mazo Moon home"><span class="wm" aria-hidden="true"></span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
+        <li><a href="/shop/">Shop</a></li>
+        <li><a href="/journals/">Journals</a></li>
+        <li><a href="/colouring/">Colouring books</a></li>
+        <li><a href="/create/">Create your own</a></li>
+        <li><a href="/reading/">The Reading Corner</a></li>
+        <li><a href="/little-things/">Little things I love</a></li>
+        <li><a href="/our-story/">Our story</a></li>
+        <li><a href="/desk/">The desk</a></li>
+        <li class="ext"><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="header">Amazon store ↗</a><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" data-where="header">Etsy ↗</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="heroT">
+  <div class="wrap">
+    <div>
+      <!--hello-->
+      <h1 id="heroT">Journals, colouring books and things worth making.</h1>
+      <p class="lead">Keepsake journals for kids and grown-ups, colouring books, make-your-own activity books for children, and the pens and stickers I actually use. Designed by Rebecca in Yorkshire.</p>
+      <div class="acts">
+        <a class="btn" href="/shop/">Browse the collection</a>
+        <a class="tlink" href="/products/">See every product</a>
+      </div>
+      <p class="where">Books, pens and stickers are sold and delivered by Amazon. Printable games are instant downloads on Etsy.</p>
+    </div>
+    <div class="mosaic">
+      <a class="m1" href="/products/little-everyday-magic/"><img src="/img/little-everyday-magic.jpg" alt="A Little Everyday Magic, a colouring book for adults" width="720" height="934" fetchpriority="high"><figcaption>A Little Everyday Magic, colouring book</figcaption></a>
+      <a class="m2" href="/pens/"><img src="/img/pens-in-use.jpg" alt="Writing a to-do list with a Mazo Moon needle tip gel pen" width="789" height="900"><figcaption>Needle tip gel pens</figcaption></a>
+      <a class="m3" href="/stickers/"><img src="/img/shop/vintage-quote-hover.jpg" alt="Vintage quote stickers on a journal page" width="800" height="800"><figcaption>Vintage quote stickers</figcaption></a>
+    </div>
+  </div>
+</section>
+
+<section class="worlds" aria-label="Shop by category">
+  <div class="wrap">
+    <ul>
+      <li><a href="/journals/"><span class="ph book"><img src="/img/our-journey-together.jpg" alt="" loading="lazy" width="500" height="750"></span><h3>Journals</h3><p>Keepsakes for kids, parents and readers.</p></a></li>
+      <li><a href="/colouring/"><span class="ph"><img src="/img/inside-cup-of-somewhere-else.jpg" alt="" loading="lazy"></span><h3>Colouring books</h3><p>Cafés, reading nooks and doodles for grown-ups.</p></a></li>
+      <li><a href="/create/"><span class="ph book"><img src="/img/storymakers-comic.jpg" alt="" loading="lazy" width="706" height="1000"></span><h3>Create your own</h3><p>Comics, football clubs and video games, ages 6 to 12.</p></a></li>
+      <li><a href="/stickers/"><span class="ph"><img src="/img/shop/dark-romance.jpg" alt="" loading="lazy"></span><h3>Stickers</h3><p>For journals, laptops and anything that needs more personality.</p></a></li>
+      <li><a href="/pens/"><span class="ph"><img src="/img/shop/metallic-brush-pens-hover.jpg" alt="" loading="lazy"></span><h3>Pens</h3><p>Gel, brush and pattern pens.</p></a></li>
+      <li><a href="/printables/"><span class="ph"><img src="/img/etsy/4629666801.jpg" alt="" loading="lazy"></span><h3>Printables</h3><p>Escape rooms and treasure hunts to print tonight.</p></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="new" aria-labelledby="newT">
+  <div class="wrap">
+    <div class="side">
+      <div class="sh">01 / <b>New books</b></div>
+      <h2 id="newT">Just out.</h2>
+      <p>The newest books from Mazo Moon, all printed and delivered by Amazon.</p>
+      <a class="tlink" href="/shop/">Shop all books</a>
+    </div>
+    <div class="tiles">
+      <!--tile:my-literary-wonderland-->
+      <!--tile:cosy-little-lines-->
+      <!--tile:storymakers-theme-park-->
+      <!--tile:just-one-more-chapter-->
+    </div>
+  </div>
+</section>
+
+<section class="dark reading" aria-labelledby="readT">
+  <div class="wrap">
+    <div>
+      <div class="sh">02 / <b>The Reading Corner</b></div>
+      <h2 id="readT">Between the pages.</h2>
+      <p class="lead">Book reviews, questionable fictional men and excellent plot twists. Honest verdicts on the romantasy and fantasy I’ve been reading (well, listening to).</p>
+      <ul class="revs">
+        <!--reviews:4-->
+      </ul>
+      <a class="btn" href="/reading/">Read the reviews</a>
+    </div>
+    <div>
+      <div class="sh"><b>For readers</b></div>
+      <div class="shelf">
+        <a href="/products/my-literary-wonderland/"><img src="/desk/img/journals/my-literary-wonderland.jpg" alt="My Literary Wonderland cover" loading="lazy"><span class="cap"><b>My Literary Wonderland</b>A reading journal for 100 books</span></a>
+        <a href="/products/dark-romance-stickers/"><img src="/img/shop/dark-romance-hover.jpg" alt="Dark romance reader stickers" loading="lazy"><span class="cap"><b>Dark Romance Reader Stickers</b>For your Kindle and your TBR</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="create" aria-labelledby="createT">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="sh">03 / <b>Create your own</b></div>
+        <h2 id="createT">Twelve comics, six football clubs and <em>one very busy pencil.</em></h2>
+      </div>
+      <div>
+        <p>Big A4 activity books for children aged 6 to 12 who would rather make the thing than read about it. Each book has the pages laid out and the prompts ready.</p>
+        <a class="btn line" href="/create/">See all six books</a>
+      </div>
+    </div>
+    <div class="strip">
+      <!--cover:storymakers-comic-->
+      <!--cover:storymakers-football-club-->
+      <!--cover:storymakers-video-game-->
+      <!--cover:storymakers-theme-park-->
+      <!--cover:storymakers-video-channel-->
+    </div>
+  </div>
+</section>
+
+<section class="make" aria-label="Pens and stickers">
+  <div class="half">
+    <div class="photo"><img src="/img/shop/metallic-brush-pens-hover.jpg" alt="Writing with a gold metallic brush pen" loading="lazy"></div>
+    <div class="txt">
+      <div class="sh">04 / <b>Pens</b></div>
+      <h2>The pens I’m currently obsessed with.</h2>
+      <p>Fine needle tips for notes, metallic brush pens for lettering, and pattern pens that draw a border in one stroke.</p>
+      <ul class="minis">
+        <!--mini:needle-tip-gel-pens-->
+        <!--mini:metallic-brush-pens-->
+        <!--mini:pattern-line-pens-->
+      </ul>
+      <a class="btn line" href="/pens/">Shop pens</a>
+    </div>
+  </div>
+  <div class="half">
+    <div class="photo"><img src="/img/shop/holographic-hover.jpg" alt="Holographic moth and moon stickers in a journal" loading="lazy"></div>
+    <div class="txt">
+      <div class="sh">05 / <b>Stickers</b></div>
+      <h2>Stickers for journals, laptops and anything that needs more personality.</h2>
+      <p>Waterproof vinyl, in packs of 50 or more. Dark romance, vintage quotes, cats, witches and affirmations.</p>
+      <ul class="minis">
+        <!--mini:dark-romance-stickers-->
+        <!--mini:holographic-stickers-->
+        <!--mini:vintage-quote-stickers-->
+      </ul>
+      <a class="btn line" href="/stickers/">Shop stickers</a>
+    </div>
+  </div>
+</section>
+
+<section class="desk" aria-labelledby="deskT">
+  <div class="wrap">
+    <figure><a href="/desk/"><img src="/desk/img/scene/day-desk.webp" alt="An illustration of Rebecca’s desk with journals, pens and a bookshelf" loading="lazy" width="3072" height="1728"></a></figure>
+    <div>
+      <div class="sh">06 / <b>The desk</b></div>
+      <h2 id="deskT">Have a look around my desk.</h2>
+      <p>An illustrated version of where Mazo Moon gets made. Open the journals, take a book off the shelf, or switch on the lamp. Entirely optional, mildly addictive.</p>
+      <a class="pill" href="/desk/">Open the desk</a>
+    </div>
+  </div>
+</section>
+
+<section class="story" aria-labelledby="storyT">
+  <div class="wrap">
+    <figure><img src="/img/rebecca-portrait.jpg" alt="Rebecca, founder of Mazo Moon" loading="lazy" width="356" height="452"></figure>
+    <div class="words">
+      <div class="sh">07 / <b>Who makes it</b></div>
+      <h2 id="storyT">Hello, I’m Rebecca.</h2>
+      <p>Mazo Moon is my small business in Yorkshire. I started it as a mum who wanted to keep hold of the little moments, and I still design every journal, colouring book and sticker myself.</p>
+      <p>I read every review, and plenty of my favourite ideas have come from customers.</p>
+      <p><a class="tlink" href="/our-story/">Read the whole story</a> or <a class="tlink" href="/our-story/#contact">get in touch</a>.</p>
+    </div>
+    <div class="letter">
+      <h3>The monthly letter</h3>
+      <p>New books, what I’m reading, and the occasional free printable. Once a month.</p>
+      <form id="newsForm" name="newsletter" method="POST" action="https://mazomoon.us2.list-manage.com/subscribe/post?u=84d0e303fbeb76a0c2b77b779&amp;id=0c0ea5d4d1&amp;f_id=00b2a0e0f0" target="_blank" novalidate>
+        <p hidden><label>Leave this empty <input name="b_84d0e303fbeb76a0c2b77b779_0c0ea5d4d1" tabindex="-1" value=""></label></p>
+        <label class="sr" for="newsEmail">Email address</label>
+        <input id="newsEmail" name="EMAIL" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+      <p id="newsOk" role="status" aria-live="polite"></p>
+      <small>Sent through Mailchimp. Every letter has an unsubscribe link. <a href="/privacy/">Privacy notice</a></small>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div><span class="wm" role="img" aria-label="Mazo Moon"></span><p style="max-width:28em;color:#E4DADF">Journals, colouring books, pens and stickers, designed by Rebecca in Yorkshire.</p></div>
+      <div>
+        <h4>Shop</h4>
+        <ul><li><a href="/journals/">Journals</a></li><li><a href="/colouring/">Colouring books</a></li><li><a href="/create/">Create your own</a></li><li><a href="/stickers/">Stickers</a></li><li><a href="/pens/">Pens</a></li><li><a href="/printables/">Printables</a></li><li><a href="/shop/">Everything</a></li></ul>
+      </div>
+      <div>
+        <h4>Mazo Moon</h4>
+        <ul><li><a href="/reading/">The Reading Corner</a></li><li><a href="/blog/">Blog</a></li><li><a href="/little-things/">Little things I love</a></li><li><a href="/our-story/">Our story and contact</a></li><li><a href="/desk/">The desk</a></li><li><a href="https://www.instagram.com/mazomoon/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://uk.pinterest.com/mazomoon/" target="_blank" rel="noopener">Pinterest</a></li></ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Mazo Moon Ltd. Registered in England, company no. 16988519. Made in Yorkshire.</span><span><a href="/privacy/">Privacy</a> · <a href="/cookies/">Cookies</a> · <a href="/cookies/" data-cookie-settings>Cookie settings</a> · <a href="/terms/">Terms</a></span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const b = document.getElementById('menuBtn'), n = document.getElementById('mainNav');
+  b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  // the handwritten "welcome" draws itself once; the page is usable the whole time
+  const s = document.querySelector('.hello');
+  if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ps = [...s.querySelectorAll('path')]; let t = 0;
+    ps.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: Math.max(120, L * 5), delay: 200 + t, fill: 'forwards', easing: 'ease-in-out' }); t += L * 5; });
+  }
+})();
+(function(){ const f=document.getElementById('newsForm'), out=document.getElementById('newsOk'), em=document.getElementById('newsEmail'), btn=f.querySelector('button'); let busy=false;
+  const say=t=>{ out.textContent=t; };
+  f.addEventListener('submit',e=>{ e.preventDefault(); if(busy) return; const v=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ say('Please check your email address.'); em.setAttribute('aria-invalid','true'); em.focus(); return; }
+    em.removeAttribute('aria-invalid'); busy=true; btn.disabled=true; say('Signing you up…');
+    const cb='mmn'+Date.now().toString(36), sc=document.createElement('script'); let over=false;
+    const end=t=>{ if(over) return; over=true; clearTimeout(tm); sc.remove(); try{ delete window[cb]; }catch(_){ window[cb]=undefined; } busy=false; btn.disabled=false; say(t); };
+    window[cb]=d=>{ const m=String(d&&d.msg||'').replace(/<[^>]*>/g,'').replace(/^\d+ - /,'');
+      if(d&&d.result==='success'){ window.mmTrack&&mmTrack('sign_up',{method:'newsletter',form_location:'home'}); end(m||'Thank you, you\'re signed up.'); f.reset(); }
+      else end(/already subscribed/i.test(m)?'That email is already on my list, so you\'re all set.':(m||'Something went wrong. Please try again, or email hello@mazomoon.com.')); };
+    const q=new URLSearchParams({EMAIL:v,'b_84d0e303fbeb76a0c2b77b779_0c0ea5d4d1':'',c:cb});
+    sc.src=f.action.replace('/subscribe/post?','/subscribe/post-json?')+'&'+q.toString();
+    sc.onerror=()=>{ end(''); f.submit(); say('Mailchimp has opened in a new tab to finish your sign-up. Please check that tab to see whether it worked.'); };
+    const tm=setTimeout(()=>end('I couldn\'t reach Mailchimp just now. Please try again in a moment, or email hello@mazomoon.com.'),12000);
+    document.head.appendChild(sc); });
+</script>

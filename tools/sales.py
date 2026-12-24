@@ -71,11 +71,11 @@ def buy_button(p, where, label=None, cls='btn btn-primary', asin=None):
 HEADER = '''<a class="skip" href="#main">Skip to the page</a>
 <header class="site">
   <div class="wrap bar">
-    <a href="/" class="wordmark" aria-label="Mazo Moon home, the desk"><span>Mazo Moon</span></a>
+    <a href="/" class="wordmark" aria-label="Mazo Moon home"><span>Mazo Moon</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="main" id="mainNav" aria-label="Main">
       <ul>
-        <li><a href="/">The desk</a></li>
+        <li><a href="/desk/">The desk</a></li>
         <li><a href="/journals/"{j}>Journals</a></li>
         <li><a href="/colouring/"{c}>Colouring Books</a></li>
         <li><a href="/create/"{k}>Create Your Own</a></li>

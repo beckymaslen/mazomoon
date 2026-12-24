@@ -2,7 +2,8 @@
 
 The Mazo Moon brand site: journals, colouring books and stationery, sold through Amazon.
 
-- **Home page (`/`) is the interactive desk.** Its markup and styles are in `src/desk-body.html`; its words, products, prices and links are in `desk/content.js`; its code is `desk/app.js`; its pictures are in `desk/img/`. `index.html` and `desk/reviews.js` are built from these, so don't edit them by hand.
+- **Home page (`/`)** is `src/home.html`, built into `index.html` by `tools/build_pages.py` (product tiles come from `content/sales/*.json` via `tools/home.py`). Read `DESIGN.md` first: it has the palette and the rules for every page.
+- **The interactive desk is at `/desk/`.** Its markup and styles are in `src/desk-body.html`; its words, products, prices and links are in `desk/content.js`; its code is `desk/app.js`; its pictures are in `desk/img/`. `desk/index.html` and `desk/reviews.js` are built from these, so don't edit them by hand.
 - **Section pages** (/shop/, /journals/, /reading/, /little-things/, /our-story/) come from `src/site.html` (pages switch with `#journals`, `#shop` ...). Products and books for them are near the top of its script (`products`, `books`, `little`).
 - `img/` holds photos, book covers, inside pages and sticker cut-outs (`img/cut/`) for the section pages.
 - The monthly letter signs people up in Mailchimp (list "Mazo Moon"). Contact forms post to FormSubmit (formsubmit.co), which emails each entry to hello@mazomoon.com.
