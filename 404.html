@@ -73,17 +73,36 @@ nav.main{flex:1}
 nav.main ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:20px;font-size:15px;white-space:nowrap}
 nav.main a{text-decoration:none;padding:6px 0;display:inline-block}
 nav.main a:hover{text-decoration:underline;color:var(--ink)}
-nav.main .ext{margin-left:auto;display:flex;gap:18px;font-size:14px;color:var(--ink-2)}
-.menu-btn{display:none;margin-left:auto;min-height:44px;padding:8px 16px;border:1px solid var(--ink);border-radius:2px;background:transparent;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer}
-@media (max-width:1240px){
-  .menu-btn{display:inline-flex;align-items:center}
-  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--porcelain);border-bottom:1px solid var(--line);display:none;padding:8px var(--pad) 20px}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;align-items:stretch;gap:0;font-size:17px}
-  nav.main li{border-top:1px solid var(--line)}nav.main li:first-child{border-top:0}
-  nav.main a{padding:13px 0;width:100%}
-  nav.main .ext{margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap;gap:0 22px}
-}
+nav.main .ext{display:none}  /* Amazon and Etsy links live in the Menu panel and the footer */
+.menu-btn{display:inline-flex;align-items:center;flex:none;margin-left:8px;min-height:44px;padding:8px 18px;border:1px solid var(--ink);border-radius:999px;background:transparent;font:500 15px/1 var(--sans);color:var(--ink);cursor:pointer}
+.menu-btn:hover{background:var(--ink);color:var(--porcelain)}
+nav.main ul{justify-content:flex-end}
+@media (max-width:1240px){nav.main{display:none}.menu-btn{margin-left:auto}}
+
+/* the menu panel, the same as the desk's: slides in from the right */
+dialog.menu{border:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(400px,100vw);max-width:100vw;padding:0;background:var(--porcelain);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog.menu::backdrop{background:rgba(48,45,48,.42)}
+dialog.menu[open]{animation:menuIn .28s cubic-bezier(.2,.8,.25,1)}
+@keyframes menuIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+html.mlock{overflow:hidden}
+.menu .in{min-height:100%;display:flex;flex-direction:column;padding:0 24px 24px}
+.mhead{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;margin:0 -24px;padding:14px 24px 10px;background:var(--porcelain);border-bottom:1px solid var(--line)}
+.mhead .sh{margin:0}
+.mx{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0}
+.mx:hover{background:var(--blush)}.mx svg{width:16px;height:16px}
+.menu ul{list-style:none;margin:0;padding:0;display:grid}
+.mgrp{margin-top:22px}
+.mgrp .sh{margin-bottom:4px}
+.menu .mgrp li>a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px;min-height:48px;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;font:500 18px/1.25 var(--sans)}
+.menu .mshop li>a{font:500 25px/1.15 var(--display);min-height:52px}
+.menu .mgrp li>a small{flex-basis:100%;font:400 14px/1.35 var(--sans);color:var(--ink-2)}
+.menu .mgrp li>a:hover{color:var(--rose)}
+.menu .mplay ul{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
+.menu .mplay a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font:500 15px/1.2 var(--sans)}
+.menu .mplay a:hover{background:var(--ink);color:var(--porcelain)}
+.mfoot{margin-top:auto;padding-top:26px;display:grid;gap:4px;font-size:13.5px;color:var(--ink-2)}
+.mfoot .mlegal{display:flex;flex-wrap:wrap;gap:4px 12px}
+@media (prefers-reduced-motion:reduce){dialog.menu[open]{animation:none}}
 
 /* 1. hero: words left, real products right */
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
@@ -233,8 +252,7 @@ footer.site .legal a{text-decoration:underline}
 <header class="site">
   <div class="wrap bar">
     <a href="/" aria-label="Mazo Moon home"><span class="wm" aria-hidden="true"></span></a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
-    <nav class="main" id="mainNav" aria-label="Main">
+        <nav class="main" id="mainNav" aria-label="Main">
       <ul>
         <li><a href="/shop/">Shop</a></li>
         <li><a href="/journals/">Journals</a></li>
@@ -247,6 +265,7 @@ footer.site .legal a{text-decoration:underline}
         <li class="ext"><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="header">Amazon store ↗</a><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" data-where="header">Etsy ↗</a></li>
       </ul>
     </nav>
+    <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog">Menu</button>
   </div>
 </header>
 
@@ -435,10 +454,31 @@ footer.site .legal a{text-decoration:underline}
   </div>
 </footer>
 
+<dialog class="menu" id="menu" aria-label="Menu"><div class="in">
+  <div class="mhead"><div class="sh"><b>Menu</b></div>
+    <button class="mx" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button></div>
+  <nav class="mgrp mshop" aria-label="Shop Mazo Moon"><div class="sh"><b>Shop Mazo Moon</b></div><ul>
+    <li><a href="/shop/">Shop all</a></li><li><a href="/stickers/">Stickers</a></li><li><a href="/pens/">Pens &amp; highlighters</a></li><li><a href="/journals/">Journals</a></li><li><a href="/colouring/">Colouring books</a></li><li><a href="/create/">Create your own</a></li><li><a href="/printables/">Printables</a></li></ul></nav>
+  <nav class="mgrp" aria-label="My shops on Amazon and Etsy"><div class="sh"><b>Shop on Amazon &amp; Etsy</b></div><ul>
+    <li><a href="https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&amp;ref_=aa_maas&amp;tag=maas" target="_blank" rel="noopener" data-where="menu">Amazon Store ↗<small>Stationery and branded products</small></a></li>
+    <li><a href="https://www.amazon.co.uk/stores/Ms-Rebecca-Maslen/author/B0GWL2D88J" target="_blank" rel="noopener" data-where="menu">Author Store ↗<small>Books, journals and colouring books</small></a></li>
+    <li><a href="https://www.etsy.com/shop/MazoMoon" target="_blank" rel="noopener" data-where="menu">Etsy ↗<small>Digital downloads, printable escape rooms and treasure hunts</small></a></li></ul></nav>
+  <nav class="mgrp" aria-label="Read and discover"><div class="sh"><b>Read &amp; discover</b></div><ul>
+    <li><a href="/reading/">The Reading Corner</a></li><li><a href="/blog/">The blog</a></li><li><a href="/little-things/">Little things I love</a></li><li><a href="/desk/#mug">What’s on Becky’s desk</a></li></ul></nav>
+  <section class="mgrp mplay" aria-label="Take a little break"><div class="sh"><b>Take a little break</b></div><ul>
+    <li><a href="/desk/#notebook">Doodle</a></li><li><a href="/desk/#stickers">Sticker playground</a></li><li><a href="/desk/#puzzle">Moon &amp; Stars</a></li><li><a href="/desk/">The desk</a></li></ul></section>
+  <nav class="mgrp" aria-label="About Mazo Moon"><div class="sh"><b>About Mazo Moon</b></div><ul>
+    <li><a href="/our-story/">Our story</a></li><li><a href="/our-story/#contact">Contact</a></li></ul></nav>
+  <div class="mfoot"><p class="mlegal"><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/cookies/" data-cookie-settings>Cookie settings</a><a href="/terms/">Terms</a></p><p>© Mazo Moon Ltd, company no. 16988519</p></div>
+</div></dialog>
+
 <script>
 (() => {
-  const b = document.getElementById('menuBtn'), n = document.getElementById('mainNav');
-  b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  // Menu opens the same panel as the desk's menu
+  const b = document.getElementById('menuBtn'), m = document.getElementById('menu');
+  b.addEventListener('click', () => { document.documentElement.classList.add('mlock'); m.showModal(); });
+  m.addEventListener('close', () => document.documentElement.classList.remove('mlock'));
+  m.addEventListener('click', e => { if (e.target === m || e.target.closest('[data-close]') || e.target.closest('[data-cookie-settings]')) m.close(); });
   // the handwritten "welcome" draws itself once; the page is usable the whole time
   const s = document.querySelector('.hello');
   if (s && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

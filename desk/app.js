@@ -1218,4 +1218,6 @@ function drawSpot(){
 // the desk has its own page now (/desk/), so visitors go straight in: no welcome screen to wait for
 intro.classList.add('gone'); intro.setAttribute('aria-hidden', 'true');
 if (store.get('mm-seen')) drawSpot(); else enterDesk(false);
+// links from the home page menu: /desk/#notebook opens the doodle notebook, #stickers the sticker playground, #puzzle Moon & Stars, #mug what's on the desk
+{ const k = location.hash.slice(1); if (k && OBJ[k]) setTimeout(() => openObj(k, $(`.hot[data-k="${k}"]`) || null), reduce ? 0 : 400); }
 })();
