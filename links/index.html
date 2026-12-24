@@ -260,7 +260,11 @@ document.getElementById('more').innerHTML=more.map((l,k)=>row(l,k,1.9)).join('')
 /* FEATURED: match the link to the post people just watched.
    Link to mazomoon.com/links/?f=pattern-pens (any key below) from a post and that product shows first.
    With no ?f=, DEFAULT_FEATURE shows (set it to '' to hide the box). Add &utm_source=tiktok or instagram to see which app sent the clicks. */
-const DEFAULT_FEATURE='literary-wonderland';
+/* No ?f=: rotate through the new (non-journal) books, switching every 3 days by itself.
+   Becky asked 24 Dec 2026. Cosy Little Christmas Lines only shows in November and December. */
+const ROTATE=['comic','storymaker','video-game','theme-park','video-channel','cup','magic','jomc','cosy-lines','cosy-christmas']
+  .filter(k=>k!=='cosy-christmas'||new Date().getMonth()>=10);
+const DEFAULT_FEATURE=ROTATE[Math.floor(Date.now()/864e5/3)%ROTATE.length];
 const DP=a=>AMZ(a);
 const F={
   /* pens */
