@@ -58,6 +58,10 @@ window.MM = {
   {
    "id": "rest",
    "name": "Rest & relaxation"
+  },
+  {
+   "id": "cards",
+   "name": "Card games"
   }
  ],
  "journals": [
@@ -350,6 +354,25 @@ window.MM = {
    ]
   },
   {
+   "name": "My Literary Wonderland",
+   "line": "Collecting stories, one chapter at a time.",
+   "about": "A reading tracker and review journal for 100 books, with a shelf to colour, tropes, ratings and favourite lines.",
+   "spec": "134 pages · 6 × 9 in",
+   "price": 9.99,
+   "asin": "B0HX25XNNK",
+   "hardcover": null,
+   "soon": false,
+   "colouring": false,
+   "cover": "/desk/img/journals/my-literary-wonderland.jpg",
+   "pages": [
+    "/desk/img/journals/pages/mlw-006.jpg",
+    "/desk/img/journals/pages/mlw-014.jpg",
+    "/desk/img/journals/pages/mlw-022.jpg",
+    "/desk/img/journals/pages/mlw-023.jpg",
+    "/desk/img/journals/pages/mlw-128.jpg"
+   ]
+  },
+  {
    "name": "A Cup of Somewhere Else",
    "line": "Cosy colouring for adults.",
    "about": "Forty little places to escape to, one page at a time.",
@@ -404,6 +427,44 @@ window.MM = {
     "/desk/img/journals/pages/jomc-015.jpg",
     "/desk/img/journals/pages/jomc-021.jpg",
     "/desk/img/journals/pages/jomc-031.jpg"
+   ]
+  },
+  {
+   "name": "Cosy Little Lines",
+   "line": "Trace it, then colour it.",
+   "about": "Forty cute kawaii doodle pages in faint grey lines to trace over and colour in.",
+   "spec": "86 pages · A4",
+   "price": 8.99,
+   "asin": "B0HWL914Z8",
+   "hardcover": null,
+   "soon": false,
+   "colouring": true,
+   "cover": "/desk/img/journals/cosy-little-lines.jpg",
+   "pages": [
+    "/desk/img/journals/pages/cll-005.jpg",
+    "/desk/img/journals/pages/cll-009.jpg",
+    "/desk/img/journals/pages/cll-015.jpg",
+    "/desk/img/journals/pages/cll-021.jpg",
+    "/desk/img/journals/pages/cll-031.jpg"
+   ]
+  },
+  {
+   "name": "Cosy Little Christmas Lines",
+   "line": "Christmas, one line at a time.",
+   "about": "Forty festive kawaii doodle pages to trace over and colour in.",
+   "spec": "86 pages · A4",
+   "price": 8.99,
+   "asin": "B0HWLD65GY",
+   "hardcover": null,
+   "soon": false,
+   "colouring": true,
+   "cover": "/desk/img/journals/cosy-little-christmas-lines.jpg",
+   "pages": [
+    "/desk/img/journals/pages/ccl-005.jpg",
+    "/desk/img/journals/pages/ccl-009.jpg",
+    "/desk/img/journals/pages/ccl-015.jpg",
+    "/desk/img/journals/pages/ccl-021.jpg",
+    "/desk/img/journals/pages/ccl-031.jpg"
    ]
   }
  ],
@@ -691,6 +752,33 @@ window.MM = {
    "img": "/desk/img/products/sarcastic.jpg"
   },
   {
+   "name": "Pink Holographic Affirmation Stickers",
+   "line": "Kind words that shimmer.",
+   "about": "50 pink holographic stickers with uplifting quotes for journals, planners and bottles.",
+   "price": 7.99,
+   "asin": "B0HNR845Q3",
+   "cat": "stickers",
+   "img": "/desk/img/products/pink-holo-affirmation.jpg"
+  },
+  {
+   "name": "Christmas Bear Stickers",
+   "line": "Bears in Santa hats.",
+   "about": "50 matte vinyl bears, Santas and reindeer for cards, gift wrap and December journals.",
+   "price": 7.99,
+   "asin": "B0HNQZQ3S3",
+   "cat": "stickers",
+   "img": "/desk/img/products/christmas-bear.jpg"
+  },
+  {
+   "name": "Watercolour Christmas Stickers",
+   "line": "A softer kind of festive.",
+   "about": "50 vintage-style watercolour designs for cards, gift tags and scrapbooks.",
+   "price": 7.99,
+   "asin": "B0HNR3FY24",
+   "cat": "stickers",
+   "img": "/desk/img/products/christmas-watercolour.jpg"
+  },
+  {
    "name": "Sticky Index Tabs",
    "line": "Find your place.",
    "about": "Writable, repositionable tabs in soft Morandi colours or a big multipack.",
@@ -791,6 +879,42 @@ window.MM = {
    "asin": "B0GHG9Q2L6",
    "cat": "rest",
    "img": "/desk/img/products/hot-cold-mask.jpg"
+  },
+  {
+   "name": "52 Essential Conversations Cards",
+   "line": "Pick a card, start talking.",
+   "about": "More than 100 thoughtful questions for families, teens and adults, ages 14+.",
+   "price": 9.99,
+   "asin": "B0HLXJCF7L",
+   "cat": "cards",
+   "img": "/desk/img/products/conversation-cards.jpg"
+  },
+  {
+   "name": "52 Essential Relationship Skills Cards",
+   "line": "Listen, share, understand.",
+   "about": "Prompts for trust, empathy and working through disagreements, ages 14+.",
+   "price": 9.99,
+   "asin": "B0HLXNWWLZ",
+   "cat": "cards",
+   "img": "/desk/img/products/relationship-cards.jpg"
+  },
+  {
+   "name": "52 Essential Coping Skills Cards",
+   "line": "One card for a calmer moment.",
+   "about": "Short exercises for stress, worry and self-compassion, ages 14+.",
+   "price": 9.99,
+   "asin": "B0HLWFY56W",
+   "cat": "cards",
+   "img": "/desk/img/products/coping-cards.jpg"
+  },
+  {
+   "name": "52 Essential Life Skills Cards",
+   "line": "Ready for real life.",
+   "about": "Step-by-step cooking, cleaning and budgeting activities for growing independence, ages 14+.",
+   "price": 9.99,
+   "asin": "B0HLXS5CCZ",
+   "cat": "cards",
+   "img": "/desk/img/products/life-skills-cards.jpg"
   }
  ],
  "shelf": [

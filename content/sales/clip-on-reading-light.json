@@ -1,0 +1,167 @@
+{
+ "slug": "clip-on-reading-light",
+ "name": "Clip-On Reading Light",
+ "asin": "B0FQKZRVGD",
+ "price": 6.99,
+ "kind": "product",
+ "group": "rest",
+ "order": 70,
+ "variants": [
+  {
+   "name": "Style 1",
+   "asin": "B0FQKZRVGD",
+   "colour": "#e7d3a8"
+  },
+  {
+   "name": "Style 2",
+   "asin": "B0FQL4SXXD",
+   "colour": "#b4a69d"
+  }
+ ],
+ "variant_label": "Choose a style",
+ "label": "Rechargeable book light · warm and cool",
+ "title": "Clip-On Reading Light: USB rechargeable book light, warm and cool | Mazo Moon",
+ "description": "A foldable, rechargeable clip-on reading light with a 360° rotating head, 3 brightness levels and warm or cool light, for reading in bed.",
+ "card": "One more chapter, without the big light.",
+ "h1": "One more <em>chapter</em>",
+ "lead": "A tiny rechargeable book light with warm and cool settings, so you can read in bed without waking anyone.",
+ "for": [
+  "For reading in bed next to a sleeping partner",
+  "For travel, camping and long journeys",
+  "For colouring and journaling in the evening"
+ ],
+ "proofbar": "3 brightness levels · warm and cool · USB rechargeable",
+ "hero": [
+  "/img/sales/clip-on-reading-light/01.jpg",
+  "The clip-on reading light"
+ ],
+ "problem": {
+  "h": "The big light ruins the mood",
+  "p": [
+   "The lamp is too bright, the phone torch is awkward and someone else is trying to sleep.",
+   "Reading in bed should feel cosy, not like a negotiation."
+  ]
+ },
+ "approach": {
+  "h": "A soft light just for your page",
+  "p": [
+   "Clip it to your book, angle the head and pick warm or cool light.",
+   "It folds flat, charges by USB and lasts for chapters."
+  ]
+ },
+ "offer": {
+  "h": "Small light, big difference",
+  "p": "Everything you need for reading in the dark.",
+  "features": [
+   [
+    "Warm or cool light",
+    "Two tones and three brightness levels."
+   ],
+   [
+    "360° rotating head",
+    "Point the light exactly where you need it."
+   ],
+   [
+    "USB rechargeable",
+    "No batteries to buy."
+   ]
+  ]
+ },
+ "gallery": [
+  [
+   "/img/sales/clip-on-reading-light/02.jpg",
+   "Compact size and flexible angles"
+  ],
+  [
+   "/img/sales/clip-on-reading-light/03.jpg",
+   "3 brightness levels, warm and cool light"
+  ],
+  [
+   "/img/sales/clip-on-reading-light/04.jpg",
+   "Built-in USB charging"
+  ],
+  [
+   "/img/sales/clip-on-reading-light/05.jpg",
+   "Lighting up a book at night"
+  ],
+  [
+   "/img/sales/clip-on-reading-light/06.jpg",
+   "Reading in bed"
+  ]
+ ],
+ "proof": {
+  "label": "Take a closer look",
+  "h": "See it up close",
+  "p": "Photos from the listing.",
+  "note": [
+   "This is the light I read with every night.",
+   "Warm light is my favourite for bedtime."
+  ]
+ },
+ "inside": {
+  "label": "In the pack",
+  "h": "What you get",
+  "items": [
+   "1 clip-on reading light",
+   "USB charging cable",
+   "Built-in rechargeable battery"
+  ]
+ },
+ "specs": [
+  [
+   "Light",
+   "Warm and cool, 3 brightness levels"
+  ],
+  [
+   "Power",
+   "USB rechargeable"
+  ],
+  [
+   "Head",
+   "360° rotating"
+  ],
+  [
+   "Brand",
+   "Mazo Moon"
+  ],
+  [
+   "Sold by",
+   "Amazon UK"
+  ]
+ ],
+ "decision": {
+  "h": "One pack, one price, delivered by Amazon",
+  "points": [
+   "Bought and delivered through Amazon, so checkout and tracking work the way you’re used to.",
+   "No subscription and no sign-up on this site.",
+   "If something isn’t right, Amazon’s returns process covers it."
+  ]
+ },
+ "faq": [
+  [
+   "Will it clip on a thick book?",
+   "Yes, the clip opens wide enough for most paperbacks and hardbacks."
+  ],
+  [
+   "How do I charge it?",
+   "With the USB cable. There are no batteries to buy."
+  ],
+  [
+   "Can it stand on its own?",
+   "Yes, it can stand on a table as a little night light."
+  ],
+  [
+   "Is there another style?",
+   "Yes, there are two styles. Choose below."
+  ]
+ ],
+ "close": {
+  "h": "Read on",
+  "p": "The big light can stay off."
+ },
+ "related": [
+  "blackout-sleep-mask",
+  "bookish-witch-stickers",
+  "just-one-more-chapter"
+ ]
+}
