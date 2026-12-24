@@ -25,7 +25,8 @@ SITE = 'https://www.mazomoon.com'
 MAAS = 'maas=maas_adg_5620BE20E00531051704C67F4D1D438F_afap_abs&ref_=aa_maas&tag=maas'
 STORE = 'https://www.amazon.co.uk/stores/MazoMoon/page/298754B3-2DA8-49CE-B163-4EA6E7FEA0E0?' + MAAS
 GROUPS = [('journals', 'Journals'), ('create', 'Create your own'), ('colouring', 'Colouring books'), ('stickers', 'Stickers'),
-          ('pens', 'Pens'), ('rest', 'Rest and relaxation')]
+          ('pens', 'Pens'), ('rest', 'Rest and relaxation'), ('cards', 'Card games'), ('printables', 'Printables')]
+ETSY = 'https://www.etsy.com/uk/listing/'  # products sold on Etsy have "etsy": "<listing number>" instead of "asin"
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -58,9 +59,10 @@ def price(p):
 def buy_button(p, where, label=None, cls='btn btn-primary', asin=None):
     if p.get('soon'):  # not on Amazon yet: the button goes to the "tell me when it's out" sign-up
         return f'<a class="{cls}" href="#notify">Tell me when it’s out</a>'
-    label = label or 'Buy on Amazon'
+    label = label or ('Buy on Etsy' if p.get('etsy') else 'Buy on Amazon')
     pr = f' <small>{price(p["price"])}</small>' if p.get('price') else ''
-    return (f'<a class="{cls}" href="{e(amz(asin or p["asin"]))}" target="_blank" rel="noopener" '
+    link = ETSY + p['etsy'] if p.get('etsy') and not asin else amz(asin or p['asin'])
+    return (f'<a class="{cls}" href="{e(link)}" target="_blank" rel="noopener" '
             f'data-product="{e(p["name"])}" data-where="{e(where)}">{e(label)}{pr}</a>')
 
 
@@ -213,6 +215,8 @@ def page(p, by_slug):
              'brand': {'@type': 'Brand', 'name': 'Mazo Moon'}}
     if p.get('asin'):
         thing['sameAs'] = f'https://www.amazon.co.uk/dp/{p["asin"]}'
+    elif p.get('etsy'):
+        thing['sameAs'] = ETSY + p['etsy']
     if is_book:
         thing.update({'author': {'@type': 'Person', 'name': 'Rebecca Maslen'},
                       'publisher': {'@type': 'Organization', 'name': 'Mazo Moon', 'url': SITE + '/'},
@@ -262,14 +266,14 @@ def page(p, by_slug):
     <ul class="for">{for_list}</ul>
     {variants}
     <div class="btn-row">{buy_button(p, where + ': hero', p.get('buy_label'))}{hc}<a class="btn btn-text" href="#proof">{e(p.get('peek', 'Take a look inside'))}</a></div>
-    <p class="caption">{'Coming soon to Amazon. Leave your email and I’ll tell you the day it’s out.' if p.get('soon') else 'Sold and delivered by Amazon, so checkout, delivery and returns are the ones you already know.'}</p>
+    <p class="caption">{'Coming soon to Amazon. Leave your email and I’ll tell you the day it’s out.' if p.get('soon') else 'An instant download from my Etsy shop: buy it, print it at home and play the same day.' if p.get('etsy') else 'Sold and delivered by Amazon, so checkout, delivery and returns are the ones you already know.'}</p>
   </div>
   <div class="hero-art">
     <figure class="{stage_cls}"><img id="heroImg" src="{e(hero_img[0])}" alt="{e(hero_img[1])}" width="1200" height="1200" fetchpriority="high"></figure>
     {thumbs}
   </div>
 </section>
-<div class="proofbar"><div class="wrap"><span>{'Written and designed by Rebecca' if is_book else 'Chosen by Rebecca'}, in Yorkshire</span><span>{e(p['proofbar'])}</span>{'<span>Coming soon to Amazon</span>' if p.get('soon') else f'<a href="{e(amz(p["asin"], True))}" target="_blank" rel="noopener" data-product="{e(p["name"])}" data-where="{where}: reviews">Read the reviews on Amazon</a>'}</div></div>'''
+<div class="proofbar"><div class="wrap"><span>{'Written and designed by Rebecca' if is_book else 'Designed by Rebecca' if p.get('etsy') else 'Chosen by Rebecca'}, in Yorkshire</span><span>{e(p['proofbar'])}</span>{'<span>Coming soon to Amazon</span>' if p.get('soon') else f'<a href="{e(ETSY + p["etsy"] + "#reviews")}" target="_blank" rel="noopener" data-product="{e(p["name"])}" data-where="{where}: reviews">Read the reviews on Etsy</a>' if p.get('etsy') else f'<a href="{e(amz(p["asin"], True))}" target="_blank" rel="noopener" data-product="{e(p["name"])}" data-where="{where}: reviews">Read the reviews on Amazon</a>'}</div></div>'''
 
     # 02 problem, 03 approach
     prob = p['problem']
@@ -354,7 +358,7 @@ def page(p, by_slug):
         <p class="t">{e(p['name'])}</p>
         <p class="bigprice">{price(p['price']) if p.get('price') else ''}<small>{e(p['decision'].get('price_note', 'planned price' if p.get('soon') else 'at the time of writing'))}</small></p>
         {opts}
-        {NOTIFY if p.get('soon') else f'<div class="btn-col">{buy_button(p, where + ": decision", p.get("buy_label"))}{hc2}</div><p class="caption">Amazon shows today’s price and delivery date before you pay. Prices can change, and Amazon’s page is always the right one.</p>'}
+        {NOTIFY if p.get('soon') else f'<div class="btn-col">{buy_button(p, where + ": decision", p.get("buy_label"))}{hc2}</div><p class="caption">{"Etsy shows today’s price before you pay, and your download is ready straight away." if p.get("etsy") else "Amazon shows today’s price and delivery date before you pay. Prices can change, and Amazon’s page is always the right one."}</p>'}
       </div>
     </div>
   </div>
@@ -385,7 +389,7 @@ def page(p, by_slug):
   </div>
 </section>
 {rel_html}
-<div class="buybar" aria-hidden="false"><span class="bb-name">{e(p['name'])}</span>{buy_button(p, where + ': phone bar', 'Buy on Amazon')}</div>'''
+<div class="buybar" aria-hidden="false"><span class="bb-name">{e(p['name'])}</span>{buy_button(p, where + ': phone bar')}</div>'''
 
     title = p['title']
     body = '\n'.join([hero, problem, offer, proof, inside, decision, faqs, close])
@@ -495,6 +499,8 @@ def asin_pages():
             continue
         if p.get('asin'):
             m[p['asin']] = url
+        if p.get('etsy'):
+            m[p['etsy']] = url
         if p.get('hardcover'):
             m[p['hardcover']] = url
     return m

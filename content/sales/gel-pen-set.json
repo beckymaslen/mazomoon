@@ -1,0 +1,213 @@
+{
+ "slug": "gel-pen-set",
+ "name": "Gel Pen Set, 18 colours",
+ "asin": "B0FQ4DKYMD",
+ "price": 9.99,
+ "kind": "product",
+ "group": "pens",
+ "order": 40,
+ "variants": [
+  {
+   "name": "Black",
+   "asin": "B0FQ4DKYMD",
+   "colour": "#303133"
+  },
+  {
+   "name": "Grey",
+   "asin": "B0FQ49YQZB",
+   "colour": "#9a9a98"
+  },
+  {
+   "name": "Silver",
+   "asin": "B0FQ49FYQV",
+   "colour": "#c9c9c9"
+  },
+  {
+   "name": "Gold",
+   "asin": "B0FQ49XL7B",
+   "colour": "#c9a24a"
+  },
+  {
+   "name": "Beige",
+   "asin": "B0FQ4BLV6R",
+   "colour": "#d8c6ab"
+  },
+  {
+   "name": "Pink",
+   "asin": "B0FQ4BLCRV",
+   "colour": "#e8a3b8"
+  },
+  {
+   "name": "Magenta",
+   "asin": "B0FQ4BC9B6",
+   "colour": "#b0306f"
+  },
+  {
+   "name": "Red",
+   "asin": "B0FQ4BK59Q",
+   "colour": "#b8352f"
+  },
+  {
+   "name": "Orange",
+   "asin": "B0FQ4CSSJT",
+   "colour": "#e07b39"
+  },
+  {
+   "name": "Turquoise",
+   "asin": "B0FQ49KCDY",
+   "colour": "#2aa6a0"
+  },
+  {
+   "name": "Purple",
+   "asin": "B0FQ4CB8FR",
+   "colour": "#6d4c8f"
+  }
+ ],
+ "variant_label": "Choose a colour set",
+ "label": "Gel pens · 9 pens, 18 colours",
+ "title": "Gel Pen Set: 0.5mm coloured gel pens, 9 pens in 18 colours | Mazo Moon",
+ "description": "Nine 0.5mm gel pens with 18 colours and a visible ink level, for journaling, cards, doodling and notes. Choose from eleven colour sets.",
+ "card": "Nine pens, 18 colours and a visible ink level.",
+ "h1": "Pick <em>your colour</em>",
+ "lead": "Nine smooth 0.5mm gel pens with 18 colours and a see-through barrel, so you always know how much ink is left.",
+ "for": [
+  "For colourful journal spreads and planners",
+  "For handmade cards and doodles",
+  "For notes that are nicer to read back"
+ ],
+ "proofbar": "9 pens · 18 colours · 0.5mm tip",
+ "hero": [
+  "/img/sales/gel-pen-set/01.jpg",
+  "A set of gel pens in their case"
+ ],
+ "problem": {
+  "h": "Most colour pens run out or skip",
+  "p": [
+   "You find the perfect shade, and halfway through a heading it starts to fade.",
+   "And a pen with no ink left looks just like a full one."
+  ]
+ },
+ "approach": {
+  "h": "Big ink, fine tip, clear barrel",
+  "p": [
+   "These pens hold a lot of ink, write in a smooth 0.5mm line and show you exactly how much is left.",
+   "Choose a colour family that suits you, from soft neutrals to bright brights."
+  ]
+ },
+ "offer": {
+  "h": "A colour for every page",
+  "p": "Pick the set that matches your style.",
+  "features": [
+   [
+    "18 colours in 9 pens",
+    "Plenty of shades for colour-coding and doodles."
+   ],
+   [
+    "Visible ink level",
+    "See the ink through the barrel, so nothing runs out by surprise."
+   ],
+   [
+    "Smooth 0.5mm tip",
+    "Fine enough for neat notes, bold enough for headings."
+   ]
+  ]
+ },
+ "gallery": [
+  [
+   "/img/sales/gel-pen-set/02.jpg",
+   "Nine pens in a colour series"
+  ],
+  [
+   "/img/sales/gel-pen-set/03.jpg",
+   "Large ink capacity and a durable clip"
+  ],
+  [
+   "/img/sales/gel-pen-set/04.jpg",
+   "Great for writing and colouring"
+  ],
+  [
+   "/img/sales/gel-pen-set/05.jpg",
+   "Lots of ways to use them"
+  ],
+  [
+   "/img/sales/gel-pen-set/06.jpg",
+   "Journaling with gel pens"
+  ],
+  [
+   "/img/sales/gel-pen-set/07.jpg",
+   "Planner pages in colour"
+  ]
+ ],
+ "proof": {
+  "label": "Take a closer look",
+  "h": "See it up close",
+  "p": "Photos from the listing, so you can see the pens and the colours.",
+  "note": [
+   "I use these for headings and doodles in my own journals.",
+   "Choose a colour set below. Each one has its own Amazon page."
+  ]
+ },
+ "inside": {
+  "label": "In the pack",
+  "h": "What you get",
+  "items": [
+   "9 gel pens",
+   "18 colours",
+   "0.5mm medium tip",
+   "See-through barrel with visible ink"
+  ]
+ },
+ "specs": [
+  [
+   "Pens",
+   "9"
+  ],
+  [
+   "Colours",
+   "18"
+  ],
+  [
+   "Tip",
+   "0.5mm"
+  ],
+  [
+   "Brand",
+   "Mazo Moon"
+  ],
+  [
+   "Sold by",
+   "Amazon UK"
+  ]
+ ],
+ "decision": {
+  "h": "One pack, one price, delivered by Amazon",
+  "points": [
+   "Bought and delivered through Amazon, so checkout and tracking work the way you’re used to.",
+   "No subscription and no sign-up on this site.",
+   "If something isn’t right, Amazon’s returns process covers it."
+  ]
+ },
+ "faq": [
+  [
+   "Which set should I choose?",
+   "Pick the colour family you like best. Each set below opens its own Amazon page."
+  ],
+  [
+   "Do they bleed through paper?",
+   "On most journal paper they do not. Very thin paper may show a little."
+  ],
+  [
+   "Are they good for colouring?",
+   "Yes, for small areas and details. Use pencils for big areas."
+  ]
+ ],
+ "close": {
+  "h": "Add some colour",
+  "p": "Nine pens, eighteen colours, one happy page."
+ },
+ "related": [
+  "needle-tip-gel-pens",
+  "pattern-line-pens",
+  "ballpoint-pens"
+ ]
+}

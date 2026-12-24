@@ -1178,7 +1178,7 @@ document.getElementById('bookGrid').innerHTML = books.filter(x=>!x.colour&&!x.cr
 document.getElementById('colourGrid').innerHTML = books.filter(x=>x.colour).map(bookCard).join('');
 const printCard = x=>`<article class="card" data-cat="printables">
     <a class="art shopimg" href="${ETSY(x.e)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="m" src="img/etsy/${x.e}.jpg" alt="" loading="lazy"><span class="tag">${x.age}</span></a>
-    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>
+    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${SALES[x.e]?`<a class="more-link" href="${SALES[x.e]}">Look inside and read more</a>`:''}
     <div class="meta"><span class="price">${price(x.p)}</span><span class="caption">Instant download</span></div>
     <a class="btn btn-primary" href="${ETSY(x.e)}" target="_blank" rel="noopener">Buy on Etsy</a>
   </article>`;
