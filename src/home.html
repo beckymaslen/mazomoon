@@ -156,8 +156,8 @@ html.mlock{overflow:hidden}
 .bk .cv{display:flex;align-items:flex-end;justify-content:center}
 .bk .cv img{max-height:100%;width:auto;max-width:100%;box-shadow:0 -2px 18px -10px rgba(0,0,0,.45);transition:transform .25s ease}
 .bk:hover .cv img{transform:translateY(-6px)}
-.bk .talk{margin-top:26px;font:500 21px/1.1 var(--hand);color:var(--rose)}
-.bk .nm{margin-top:6px;font:500 18px/1.15 var(--display)}
+.bk .talk{display:none}
+.bk .nm{margin-top:22px;font:500 18px/1.15 var(--display)}
 .bk .pr{font-size:14.5px;font-weight:500;margin-top:4px}
 .bk:hover .nm{text-decoration:underline}
 .shelf .more{margin-top:28px}
@@ -180,7 +180,7 @@ html.mlock{overflow:hidden}
 .feat img{width:100%;box-shadow:0 26px 50px -24px rgba(0,0,0,.6)}
 .feat .kick{font-size:15px;color:#EADFE4;margin-bottom:14px}
 .feat h3{font-size:clamp(34px,4vw,58px);line-height:1}
-.feat .tail{font:italic 500 clamp(26px,2.8vw,40px)/1.1 var(--display);color:#F0C9D7;margin:8px 0 22px}
+.feat .tail{font:500 clamp(26px,2.8vw,40px)/1.1 var(--display);color:#F0C9D7;margin:8px 0 22px}
 .feat .ex{font:500 clamp(19px,1.6vw,23px)/1.5 var(--display);color:#F6EFF2;max-width:32em;margin-bottom:22px}
 .feat:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .revs{list-style:none;margin:clamp(32px,4vw,56px) 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(20px,3vw,40px);border-top:1px solid var(--line-d)}
@@ -195,7 +195,7 @@ html.mlock{overflow:hidden}
 .create{padding:var(--gap) 0}
 .create .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:start}
 .create h2{font-size:clamp(38px,4.4vw,62px);line-height:1;margin-bottom:18px}
-.create h2 em{font-style:italic;color:var(--rose)}
+.create h2 em{font-style:normal}
 .create .open{margin:0}
 .create .open img{width:100%}
 .create .open figcaption{margin-top:10px;font-size:14.5px;color:var(--ink-2)}
@@ -268,7 +268,7 @@ html.mlock{overflow:hidden}
 .album{list-style:none;margin:32px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .album figure{margin:0}
 .album img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.album figcaption{margin-top:8px;font:500 19px/1.1 var(--hand);color:var(--rose)}
+.album figcaption{margin-top:8px;font-size:14.5px;line-height:1.35;color:var(--ink-2)}
 .letter{margin-top:var(--gap);border-top:2px solid var(--ink);padding:26px 0 var(--gap)}
 .letter .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,80px);align-items:start}
 .letter h3{font-size:clamp(30px,2.8vw,40px);line-height:1.05}
@@ -277,7 +277,7 @@ html.mlock{overflow:hidden}
 .letter input[type=email]{flex:1;min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font:400 16px var(--sans);color:var(--ink)}
 .letter small{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 @media (max-width:860px){.story .wrap,.letter .wrap{grid-template-columns:1fr}.story .me{position:static;max-width:420px}}
-@media (max-width:520px){.letter form{flex-direction:column}.album{gap:8px}.album figcaption{font-size:17px}}
+@media (max-width:520px){.letter form{flex-direction:column}.album{gap:8px}}
 
 /* footer */
 footer.site{background:var(--ink);color:var(--white);padding:56px 0 28px;font-size:15px}
@@ -289,6 +289,38 @@ footer.site a{text-decoration:none}footer.site a:hover{text-decoration:underline
 footer.site .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:44px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:13.5px;color:#DCD6D6}
 footer.site .legal a{text-decoration:underline}
 @media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr}footer.site .cols>div:first-child{grid-column:1/-1}}
+
+.hero .lead+.lead{margin-top:-14px}
+.bk .ds{font-size:14.5px;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.books.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);--cvh:clamp(240px,24vw,340px)}
+.reading .top{align-items:start}
+.reading .top h2{font-size:clamp(40px,4.6vw,66px);line-height:1;max-width:12em}
+.reading .top .intro{max-width:30em}
+.reading .top .intro p{font-size:17.5px;color:#EADFE4;max-width:none}
+.reading .top .intro p+p{margin-top:12px}
+.forbook{margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--line-d);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 40px}
+.forbook h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05}
+.forbook ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.row{display:grid;grid-template-columns:56px 1fr auto;gap:16px;align-items:start;text-decoration:none}
+.row img{width:56px;height:76px;object-fit:cover}
+.row .n{font:500 20px/1.2 var(--display)}.row .n small{display:block;margin-top:4px;font:400 14.5px/1.45 var(--sans);color:#E3D5DB}
+.row .p{font-size:15px}
+.row:hover .n{text-decoration:underline}
+.create .side>p{margin-bottom:12px}
+.create .side>p:last-of-type{margin-bottom:22px}
+.studio .head p+p{margin-top:12px}
+.pic .nm b{font-weight:500;color:var(--ink-2);margin-left:6px}
+.pic .ln{margin-top:2px;line-height:1.45}
+.stickers .txt p{margin-bottom:14px}.stickers .txt p:last-of-type{margin-bottom:24px}
+.packs.three{grid-template-columns:repeat(3,1fr)}
+.packs .art.photo img{position:static;width:78%;margin:4% auto 0;aspect-ratio:1/1;object-fit:cover;border:6px solid #fff;transform:rotate(-3deg);filter:none;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
+.packs a:hover .art.photo img{transform:rotate(0)}
+.packs .ds{display:block;margin-top:6px;font-size:14.5px;line-height:1.45;color:#DCD6D6}
+.desk p+p{margin-top:-14px}
+.story .words .btn{margin-top:8px}
+.letter p+p{margin-top:-6px}
+@media (max-width:900px){.books.four{grid-template-columns:repeat(4,62vw);--cvh:80vw}.forbook,.forbook ul{grid-template-columns:1fr}.packs.three{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.packs.three{grid-template-columns:1fr}.packs.three .art{height:46vw}.packs.three .art.photo{height:auto}.packs .art.photo img{width:60%}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -326,29 +358,31 @@ footer.site .legal a{text-decoration:underline}
   </figure>
   <div class="words">
     <!--hello-->
-    <h1 id="heroT">Journals, colouring books and things worth making.</h1>
-    <p class="lead">Keepsake journals for kids and grown-ups, colouring books, make-your-own activity books for children, and the pens and stickers I actually use. Designed by Rebecca in Yorkshire.</p>
+    
+    <h1 id="heroT">Good ideas deserve more than a blank page.</h1>
+    <p class="lead">Journals to fill with memories. Colouring books for switching off. Activity books for big imaginations. Plus stickers and pens you’ll keep finding excuses to use.</p>
+    <p class="lead">Created by Rebecca in Yorkshire, for people who love making things their own.</p>
     <div class="acts">
-      <a class="btn" href="/shop/">Browse the collection</a>
-      <a class="tlink" href="/products/">See every product</a>
+      <a class="btn" href="/shop/">Shop Mazo Moon</a>
+      <a class="tlink" href="/products/">Explore the collections</a>
     </div>
-    <p class="where">Books, pens and stickers are sold and delivered by Amazon. Printable games are instant downloads on Etsy.</p>
+    <p class="where">Books, pens and stickers are available on Amazon. Printable games are available on Etsy.</p>
   </div>
 </section>
 
 <section class="cats" aria-labelledby="catsT">
   <div class="wrap">
     <div class="head">
-      <h2 id="catsT">Shop by what you’re making</h2>
-      <p>Memories, a colouring night in, a comic, a sticker-covered laptop. Start with the thing, not the category.</p>
+      <h2 id="catsT">Find your next favourite thing.</h2>
+      <p>Something to write in, colour, create or stick absolutely everywhere. Start with whatever takes your fancy.</p>
     </div>
     <div class="cg">
-      <div class="c-jo"><a href="/journals/"><span class="im"><img src="/img/year-of-being-8.jpg" alt="" loading="lazy"><img src="/img/our-journey-together.jpg" alt="" loading="lazy"><img src="/img/little-words.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Journals</h3><span>Keepsakes for kids, parents and readers</span></span></a></div>
-      <div class="c-st"><a href="/stickers/"><span class="im"><img src="/img/sales/dark-romance-stickers/02.jpg" alt="" loading="lazy" style="object-position:50% 40%"></span><span class="tx"><h3>Stickers</h3><span>Packs of 50, waterproof vinyl</span></span></a></div>
-      <div class="c-pe"><a href="/pens/"><span class="im"><img src="/img/shop/needle-pens-hover.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Pens</h3><span>Gel, brush and pattern</span></span></a></div>
-      <div class="c-co"><a href="/colouring/"><span class="im"><img src="/img/inside-cup-of-somewhere-else.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Colouring books</h3><span>For grown-ups</span></span></a></div>
-      <div class="c-cr"><a href="/create/"><span class="im"><img src="/img/sales/storymakers-football-club/spread-018.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Create your own</h3><span>Comics, clubs and games, ages 6 to 12</span></span></a></div>
-      <div class="c-pr"><a href="/printables/"><img src="/img/etsy/4629666801.jpg" alt="" loading="lazy"><span class="tx"><h3>Printables</h3><span>Escape rooms and treasure hunts to print tonight. Instant download from Etsy.</span></span></a></div>
+      <div class="c-jo"><a href="/journals/"><span class="im"><img src="/img/year-of-being-8.jpg" alt="" loading="lazy"><img src="/img/our-journey-together.jpg" alt="" loading="lazy"><img src="/img/little-words.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Journals</h3><span>For memories worth keeping, books worth remembering and thoughts worth writing down.</span></span></a></div>
+      <div class="c-st"><a href="/stickers/"><span class="im"><img src="/img/sales/dark-romance-stickers/02.jpg" alt="" loading="lazy" style="object-position:50% 40%"></span><span class="tx"><h3>Stickers</h3><span>Bookish, spooky, colourful and occasionally a little dramatic. Find the ones that feel like you.</span></span></a></div>
+      <div class="c-pe"><a href="/pens/"><span class="im"><img src="/img/shop/needle-pens-hover.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Pens</h3><span>Fine lines, metallic lettering and colourful patterns. Because ordinary pens can be rather boring.</span></span></a></div>
+      <div class="c-co"><a href="/colouring/"><span class="im"><img src="/img/inside-cup-of-somewhere-else.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Colouring books</h3><span>From cosy cafés to bookish hideaways. Pick your colours and forget about your to-do list for a bit.</span></span></a></div>
+      <div class="c-cr"><a href="/create/"><span class="im"><img src="/img/sales/storymakers-football-club/spread-018.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Create your own</h3><span>Comic books, football clubs, video games and theme parks. We provide the pages. They invent the rest.</span></span></a></div>
+      <div class="c-pr"><a href="/printables/"><img src="/img/etsy/4629666801.jpg" alt="" loading="lazy"><span class="tx"><h3>Printables</h3><span>Treasure hunts, escape rooms and games you can print at home. Especially handy when someone announces they’re bored.</span></span></a></div>
     </div>
   </div>
 </section>
@@ -356,35 +390,42 @@ footer.site .legal a{text-decoration:underline}
 <section class="shelf" aria-labelledby="newT">
   <div class="wrap">
     <div class="head">
-      <h2 id="newT">New on the shelf, <em>still warm.</em></h2>
-      <p>The newest Mazo Moon books, for readers, doodlers and very determined colourers. Printed and delivered by Amazon.</p>
+      <h2 id="newT">Fresh from the bookshelf.</h2>
+      <p>The latest journals, colouring books and creative activity books I’ve been working on. Have a look at what’s new.</p>
     </div>
     <div class="shelfx">
-      <ul class="books">
-        <!--book:my-literary-wonderland-->
-        <!--book:cosy-little-lines-->
-        <!--book:cosy-little-christmas-lines-->
-        <!--book:just-one-more-chapter-->
-        <!--book:cup-of-somewhere-else-->
-        <!--book:storymakers-theme-park-->
-        <!--book:storymakers-video-channel-->
+      <ul class="books four">
+        <!--book:my-literary-wonderland|A reading journal for 100 books, with space to remember the stories, characters and moments that stayed with you.-->
+        <!--book:cosy-little-lines|40 cute doodle pages to trace, colour and make your own. No artistic qualifications required.-->
+        <!--book:storymakers-theme-park|Six theme parks to dream up and design. From the first ride to the final attraction, every decision is theirs.-->
+        <!--book:just-one-more-chapter|40 bookish places to colour, from dreamy reading corners to cosy little escapes.-->
       </ul>
     </div>
-    <p class="more"><a class="tlink" href="/shop/">See every book</a></p>
+    <p class="more"><a class="btn line" href="/shop/">Browse all books</a></p>
   </div>
 </section>
 
 <section class="dark reading" aria-labelledby="readT">
   <div class="wrap">
     <div class="top">
-      <h2 id="readT">The Reading Corner</h2>
-      <p>Book reviews, questionable fictional men and excellent plot twists.</p>
+      <h2 id="readT">For people who get far too attached to fictional characters.</h2>
+      <div class="intro">
+        <p>Fantasy, romantasy, morally questionable love interests and the occasional book that completely ruins my emotional stability.</p>
+        <p>I read, I listen, I get ridiculously invested, and then I write about it. Expect honest reviews, strong opinions and absolutely no pretending I loved something when I didn’t.</p>
+      </div>
     </div>
     <!--featured-->
     <ul class="revs">
       <!--reviews:3:1-->
     </ul>
-    <a class="btn" href="/reading/">All the reviews</a>
+    <a class="btn" href="/reading/">Enter The Reading Corner</a>
+    <div class="forbook">
+      <h3>For the book-obsessed.</h3>
+      <ul>
+        <li><!--row:my-literary-wonderland|Keep track of the books you’ve loved, the characters you’ve fallen for and the endings you’re still recovering from.--></li>
+        <li><!--row:dark-romance-stickers|For readers who appreciate red flags, fictional villains and a dangerously long TBR.--></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -397,16 +438,20 @@ footer.site .legal a{text-decoration:underline}
       <figcaption class="second-c">Each comic starts with a cover to design, then pages with the panels drawn in.</figcaption>
     </figure>
     <div class="side">
-      <h2 id="createT">Twelve comics, six football clubs and <em>one very busy pencil.</em></h2>
-      <p>Big A4 activity books for children aged 6 to 12 who would rather make the thing than read about it. The pages are laid out and the prompts are ready.</p>
+      
+      <h2 id="createT">Their ideas. Their rules. Their entire world.</h2>
+      <p>These aren’t books children simply read. They’re books they make.</p>
+      <p>Every page gives them somewhere to start, whether that’s inventing a comic-book character, designing a football club, creating a video game or building their dream theme park.</p>
+      <p>The prompts and layouts are ready. The ideas are entirely theirs.</p>
+      <p>Made for children aged 6–12 who’d rather create the adventure than follow someone else’s.</p>
       <ul class="minis">
-        <!--mini:storymakers-comic-->
-        <!--mini:storymakers-football-club-->
-        <!--mini:storymakers-video-game-->
-        <!--mini:storymakers-theme-park-->
-        <!--mini:storymakers-video-channel-->
+        <!--mini:storymakers-comic|Twelve comics to create. Their characters, their dialogue, their plot twists.-->
+        <!--mini:storymakers-football-club|Six football clubs to invent, from the team name and kit to the players and stadium.-->
+        <!--mini:storymakers-video-game|Six video games to dream up, with worlds, characters and adventures to design.-->
+        <!--mini:storymakers-theme-park|Six theme parks to build on paper. Rides, attractions, layouts and everything in between.-->
+        <!--mini:storymakers-video-channel|Six video channels to create, plan and design. All the fun of being a creator, starting on paper.-->
       </ul>
-      <a class="btn line" href="/create/">See all six books</a>
+      <a class="btn line" href="/create/">Explore the Storymaker’s books</a>
     </div>
   </div>
 </section>
@@ -414,30 +459,34 @@ footer.site .legal a{text-decoration:underline}
 <section class="studio" aria-labelledby="pensT">
   <div class="wrap">
     <div class="head">
-      <h2 id="pensT">The pens I’m currently obsessed with.</h2>
-      <p>Fine needle tips for notes, metallic brush pens for lettering, and pattern pens that draw a whole border in one stroke.</p>
+      <h2 id="pensT">Yes, you probably have enough pens. But look at these.</h2>
+      <div>
+        <p>I have a weakness for a good pen, especially one that makes writing, doodling or decorating a page a little more satisfying.</p>
+        <p>From fine needle tips to metallic brush pens and colourful pattern rollers, these are the sorts of stationery finds that make you want to start a new notebook.</p>
+      </div>
     </div>
     <div class="sheet">
-      <div style="--f:1.15" class="pic-w"><!--pic:needle-tip-gel-pens:/img/pens-in-use.jpg--></div>
-      <div style="--f:1.4" class="pic-w"><!--pic:pattern-line-pens:/img/sales/pattern-line-pens/04.jpg--></div>
-      <div style="--f:1" class="pic-w"><!--pic:metallic-brush-pens:/img/shop/metallic-brush-pens.jpg--></div>
+      <div style="--f:1.15" class="pic-w"><!--pic:needle-tip-gel-pens:/img/pens-in-use.jpg|Fine tips for neat notes, detailed writing and the satisfying business of putting pen to paper.--></div>
+      <div style="--f:1" class="pic-w"><!--pic:metallic-brush-pens:/img/shop/metallic-brush-pens.jpg|Gold, silver and bronze for lettering, handmade cards and adding a metallic finish to your creations.--></div>
+      <div style="--f:1.4" class="pic-w"><!--pic:pattern-line-pens:/img/sales/pattern-line-pens/04.jpg|Six colourful pens that draw decorative borders and patterns in a single stroke.--></div>
     </div>
-    <p class="acts"><a class="btn line" href="/pens/">Shop pens</a></p>
+    <p class="acts"><a class="btn line" href="/pens/">Shop Pens &amp; Highlighters</a></p>
   </div>
 </section>
 
 <section class="stickers" aria-labelledby="stT">
   <div class="wrap">
     <div class="txt">
-      <h2 id="stT">Stickers for journals, laptops and anything that needs more personality.</h2>
-      <p>Waterproof vinyl, 50 or more to a pack. These are a few from each.</p>
-      <a class="btn" href="/stickers/">Shop all stickers</a>
+      
+      <h2 id="stT">Some things are better covered in stickers.</h2>
+      <p>Books, laptops, journals, water bottles. If there’s an empty space, there’s probably a sticker for it.</p>
+      <p>From dark romance and holographic moths to vintage quotes and positive reminders, there’s a little something for every personality.</p>
+      <a class="btn" href="/stickers/">Explore the sticker collections</a>
     </div>
-    <ul class="packs">
-      <li><a href="/products/dark-romance-stickers/"><span class="art"><img src="/img/cut/dr10.webp" alt="" loading="lazy"><img src="/img/cut/dr21.webp" alt="" loading="lazy"></span><span class="nm"><b>Dark Romance Reader</b><span><!--price:dark-romance-stickers--></span></span></a></li>
-      <li><a href="/products/vintage-quote-stickers/"><span class="art"><img src="/img/cut/vq05.webp" alt="" loading="lazy"><img src="/img/cut/vq17.webp" alt="" loading="lazy"><img src="/img/cut/vq36.webp" alt="" loading="lazy"></span><span class="nm"><b>Vintage Quotes</b><span><!--price:vintage-quote-stickers--></span></span></a></li>
-      <li><a href="/products/travel-map-stickers/"><span class="art"><img src="/img/cut/tm07.webp" alt="" loading="lazy"><img src="/img/cut/tm14.webp" alt="" loading="lazy"><img src="/img/cut/tm38.webp" alt="" loading="lazy"></span><span class="nm"><b>Travel Map</b><span><!--price:travel-map-stickers--></span></span></a></li>
-      <li><a href="/products/positive-affirmation-stickers/"><span class="art"><img src="/img/cut/aff02.webp" alt="" loading="lazy"><img src="/img/cut/aff10.webp" alt="" loading="lazy"><img src="/img/cut/aff28.webp" alt="" loading="lazy"></span><span class="nm"><b>Positive Affirmations</b><span><!--price:positive-affirmation-stickers--></span></span></a></li>
+    <ul class="packs three">
+      <li><a href="/products/dark-romance-stickers/"><span class="art"><img src="/img/cut/dr10.webp" alt="" loading="lazy"><img src="/img/cut/dr21.webp" alt="" loading="lazy"></span><span class="nm"><b>Dark Romance Reader Stickers</b><span><!--price:dark-romance-stickers--></span></span><span class="ds">For readers who like their fictional men morally grey and their book collections slightly concerning.</span></a></li>
+      <li><a href="/products/holographic-stickers/"><span class="art photo"><img src="/img/sales/holographic-stickers/01.jpg" alt="" loading="lazy"></span><span class="nm"><b>Holographic Glitter Stickers</b><span><!--price:holographic-stickers--></span></span><span class="ds">Moths, moons, crystals and shimmering designs that look different every time they catch the light.</span></a></li>
+      <li><a href="/products/vintage-quote-stickers/"><span class="art"><img src="/img/cut/vq05.webp" alt="" loading="lazy"><img src="/img/cut/vq17.webp" alt="" loading="lazy"><img src="/img/cut/vq36.webp" alt="" loading="lazy"></span><span class="nm"><b>Vintage Quote Stickers</b><span><!--price:vintage-quote-stickers--></span></span><span class="ds">Old-fashioned words, bookish charm and little sayings worth keeping close.</span></a></li>
     </ul>
   </div>
 </section>
@@ -446,9 +495,12 @@ footer.site .legal a{text-decoration:underline}
   <div class="wrap">
     <figure><a href="/desk/"><img src="/desk/img/scene/day-desk.webp" alt="An illustration of Rebecca’s desk with journals, pens and a bookshelf" loading="lazy" width="3072" height="1728"></a></figure>
     <div>
-      <h2 id="deskT">Have a look around my desk.</h2>
-      <p>An illustrated version of where Mazo Moon gets made. Open the journals, take a book off the shelf, or switch on the lamp. Entirely optional, mildly addictive.</p>
-      <a class="pill" href="/desk/">Open the desk</a>
+      
+      <h2 id="deskT">Come and have a nosey around my desk.</h2>
+      <p>There’s an illustrated version of my workspace hidden away on the website, and quite a few things to investigate.</p>
+      <p>Open the journals, explore the books, switch on the lamp and see what you discover.</p>
+      <p>It’s completely unnecessary. I made it anyway.</p>
+      <a class="pill" href="/desk/">Explore the desk</a>
     </div>
   </div>
 </section>
@@ -457,30 +509,35 @@ footer.site .legal a{text-decoration:underline}
   <div class="wrap">
     <figure class="me"><img src="/img/rebecca-large.jpg" alt="Rebecca, who designs everything at Mazo Moon" loading="lazy" width="800" height="1000"></figure>
     <div class="words">
+      
       <h2 id="storyT">Hello, I’m Rebecca.</h2>
-      <p class="big">I’m the person behind Mazo Moon: a mum, a designer and someone who usually has another idea before she’s finished the last one.</p>
-      <p>Mazo Moon is my small business in Yorkshire. I started it as a mum who wanted to keep hold of the little moments, and I still design every journal, colouring book and sticker myself. I read every review, and plenty of my favourite ideas have come from customers.</p>
+      <p class="big">I’m a mum, a reader, a serial starter of creative projects and the person behind Mazo Moon.</p>
+      <p>I started the business because I wanted to create things that people would actually enjoy using. Journals that become keepsakes, books that give children room for their own ideas, and stationery that makes ordinary moments a bit more interesting.</p>
+      <p>I design the journals, colouring books and stickers myself here in Yorkshire, and I’m usually working on at least three new ideas when I should probably be finishing one.</p>
+      <p>Mazo Moon is a small business, and I genuinely love seeing what people make with the things I’ve created.</p>
       <ul class="album">
         <li><figure><img src="/desk/img/story/dungeon.jpg" alt="Me and my daughters pulling scared faces at the York Dungeon at Halloween" loading="lazy"><figcaption>A little adventure, please.</figcaption></figure></li>
         <li><figure><img src="/desk/img/story/lake.jpg" alt="Me with a baby in a sling, holding a toddler’s hand at the edge of a turquoise mountain lake" loading="lazy"><figcaption>Somewhere with a little magic.</figcaption></figure></li>
         <li><figure><img src="/desk/img/story/shopping.jpg" alt="A mirror selfie with my two daughters on a shopping day" loading="lazy"><figcaption>The everyday favourites.</figcaption></figure></li>
       </ul>
-      <p><a class="tlink" href="/our-story/">Read the whole story</a> or <a class="tlink" href="/our-story/#contact">get in touch</a>.</p>
+      <a class="btn line" href="/our-story/">A bit more about me</a>
     </div>
   </div>
   <div class="letter">
     <div class="wrap">
-      <h3>The monthly letter</h3>
+      <h3>A little something for your inbox.</h3>
       <div>
-        <p>New books, what I’m reading, and the occasional free printable. Once a month.</p>
+        <p>Once a month, I’ll share what I’ve been making, what I’ve been reading and anything new coming to Mazo Moon.</p>
+        <p>There might even be a free printable now and then.</p>
+        <p>No daily emails. Nobody needs another chore disguised as a newsletter.</p>
         <form id="newsForm" name="newsletter" method="POST" action="https://mazomoon.us2.list-manage.com/subscribe/post?u=84d0e303fbeb76a0c2b77b779&amp;id=0c0ea5d4d1&amp;f_id=00b2a0e0f0" target="_blank" novalidate>
           <p hidden><label>Leave this empty <input name="b_84d0e303fbeb76a0c2b77b779_0c0ea5d4d1" tabindex="-1" value=""></label></p>
           <label class="sr" for="newsEmail">Email address</label>
           <input id="newsEmail" name="EMAIL" type="email" required placeholder="Your email address" autocomplete="email">
-          <button class="btn" type="submit">Sign up</button>
+          <button class="btn" type="submit">Count me in</button>
         </form>
         <p id="newsOk" role="status" aria-live="polite"></p>
-        <small>Sent through Mailchimp. Every letter has an unsubscribe link. <a href="/privacy/">Privacy notice</a></small>
+        <small>Sent through Mailchimp. Unsubscribe whenever you like. <a href="/privacy/">Privacy notice</a></small>
       </div>
     </div>
   </div>
@@ -491,7 +548,7 @@ footer.site .legal a{text-decoration:underline}
 <footer class="site">
   <div class="wrap">
     <div class="cols">
-      <div><span class="wm" role="img" aria-label="Mazo Moon"></span><p style="max-width:28em;color:#DCD6D6">Journals, colouring books, pens and stickers, designed by Rebecca in Yorkshire.</p></div>
+      <div><span class="wm" role="img" aria-label="Mazo Moon"></span><p style="max-width:30em;color:#DCD6D6">An independent Yorkshire business creating journals, colouring books, activity books, stickers and stationery for people with ideas worth putting on paper.</p><p style="max-width:30em;color:#DCD6D6;margin-top:10px">Made with curiosity, creativity and a rather large collection of pens.</p></div>
       <div>
         <h4>Shop</h4>
         <ul><li><a href="/journals/">Journals</a></li><li><a href="/colouring/">Colouring books</a></li><li><a href="/create/">Create your own</a></li><li><a href="/stickers/">Stickers</a></li><li><a href="/pens/">Pens</a></li><li><a href="/printables/">Printables</a></li><li><a href="/shop/">Everything</a></li></ul>
