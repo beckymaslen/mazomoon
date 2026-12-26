@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof vinyl · about 5 to 7 cm",
  "hero": [
-  "/img/sales/spooky-cat-stickers/01.jpg",
-  "The full pack of spooky cat stickers"
+  "/img/mockups/stickers/spooky-scared-cat-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Most cat stickers are just too sweet",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/spooky-cat-stickers/01.jpg",
+   "The full pack of spooky cat stickers"
+  ],
   [
    "/img/sales/spooky-cat-stickers/02.jpg",
    "A handful of spooky cats"

@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof pvc · about 4 to 6 cm",
  "hero": [
-  "/img/sales/aesthetic-girl-stickers/01.jpg",
-  "The full pack of aesthetic stickers"
+  "/img/mockups/stickers/aesthetic-girl-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Self-care is easy to forget",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/aesthetic-girl-stickers/01.jpg",
+   "The full pack of aesthetic stickers"
+  ],
   [
    "/img/sales/aesthetic-girl-stickers/02.jpg",
    "A handful of stickers"
