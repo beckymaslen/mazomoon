@@ -59,6 +59,10 @@ p,h1,h2,h3{margin:0}
 @keyframes rise{from{opacity:0;transform:translateY(26px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-4deg)}}
 @keyframes rise2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .book.spread{animation-name:rise2}
+/* standing-book mockup (cut out, brings its own floor shadow) */
+.book.mock:not(.spread){width:clamp(320px,96vw,620px);border-radius:0;overflow:visible;transform:none;box-shadow:none;animation-name:rise2;margin:-6% 0 -10%}
+.book.mock:not(.spread)::before,.book.mock:not(.spread)::after{display:none}
+.show:has(.book.mock:not(.spread))::after{display:none}
 
 .buy{padding:24px 20px 28px;display:flex;flex-direction:column;gap:16px;animation:rise2 .6s .3s ease-out both}
 .buy h1{font-family:var(--display);font-weight:500;font-size:32px;line-height:34px;letter-spacing:-.005em;text-wrap:balance}
