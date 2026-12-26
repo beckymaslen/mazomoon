@@ -2,8 +2,8 @@
    Same design as the hand-written /comic/ page. Block colour and ink can be set per product in luxe.block / luxe.ink. */
 :root{
   --block:#563747; --block-deep:#452b39; --ink:#e3c49a;
-  --surface:#faf9f7; --sunken:#f3eaed; --text:#302d30; --muted:#5e585d; --soft:#7a7178; --accent:#80615f;
-  --hairline:#e2dadd; --on-block:#f3eaed; --action:#302d30; --on-action:#faf9f7; --focus:#80615f;
+  --surface:#ffffff; --sunken:#f4f3f3; --text:#262323; --muted:#585252; --soft:#6f6a6a; --accent:#80615f;
+  --hairline:#e4e2e2; --on-block:#f4f3f3; --action:#262323; --on-action:#ffffff; --focus:#80615f;
   --display:"Cormorant Garamond",Georgia,serif; --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -25,7 +25,7 @@ p,h1,h2,h3{margin:0}
 
 /* buttons */
 .cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 20px;border-radius:4px;background:var(--action);color:var(--on-action);text-decoration:none;font-weight:500;font-size:15px;letter-spacing:.02em;transition:transform .12s ease,background-color .2s ease}
-.cta:hover{background:#302d30}
+.cta:hover{background:#262323}
 .cta:active{transform:scale(.98)}
 .cta svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
 .cta:hover svg{transform:translateX(3px)}
@@ -94,8 +94,8 @@ h2.serif{font-size:30px;line-height:34px}
 .track img{width:100%;aspect-ratio:1200/861;object-fit:cover;border-radius:6px;box-shadow:0 24px 34px -16px rgba(5,4,20,.7)}
 .track figcaption{font-size:14px;line-height:21px}
 .flip-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(250,249,247,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
-.flip-nav button:hover{background:rgba(250,249,247,.1)}
+.flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
+.flip-nav button:hover{background:rgba(255,255,255,.1)}
 .flip-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:27px;line-height:34px;text-wrap:balance}
 .who{display:flex;align-items:center;gap:12px;margin-top:18px}

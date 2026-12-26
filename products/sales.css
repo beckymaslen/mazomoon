@@ -1,21 +1,21 @@
-/* Mazo Moon product sales pages (/products/...). Palette and rules: DESIGN.md (Porcelain, Ink, Blackberry, Faded Blush). */
+/* Mazo Moon product sales pages (/products/...). Palette and rules: DESIGN.md (white and ink, rose and blackberry accents). */
 :root{
-  --surface:#faf9f7; --surface-raised:#ffffff; --surface-sunken:#f3eaed; --surface-inverse:#302d30;
-  --surface-feature:#563747; --text:#302d30; --text-muted:#5e585d; --text-accent:#80615f;
-  --text-on-inverse:#faf9f7; --text-on-feature:#faf9f7; --accent:#80615f;
-  --action:#302d30; --on-action:#faf9f7; --hairline:#e2dadd; --border-strong:#8c8389; --focus:#80615f;
+  --surface:#ffffff; --surface-raised:#ffffff; --surface-sunken:#f4f3f3; --surface-inverse:#262323;
+  --surface-feature:#563747; --text:#262323; --text-muted:#585252; --text-accent:#80615f;
+  --text-on-inverse:#ffffff; --text-on-feature:#ffffff; --accent:#80615f;
+  --action:#262323; --on-action:#ffffff; --hairline:#e4e2e2; --border-strong:#8c8389; --focus:#80615f;
   --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
   --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
   --r-sm:2px; --wrap:1120px; color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --surface:#302d30; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#faf9f7;
-  --text:#faf9f7; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#302d30;
-  --accent:#e1c4d0; --action:#faf9f7; --on-action:#302d30; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0; color-scheme:dark}}
+  --surface:#262323; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#ffffff;
+  --text:#ffffff; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#262323;
+  --accent:#e1c4d0; --action:#ffffff; --on-action:#262323; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --surface:#302d30; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#faf9f7;
-  --text:#faf9f7; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#302d30;
-  --accent:#e1c4d0; --action:#faf9f7; --on-action:#302d30; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0; color-scheme:dark}
+  --surface:#262323; --surface-raised:#3b373b; --surface-sunken:#3b373b; --surface-inverse:#ffffff;
+  --text:#ffffff; --text-muted:#cfc6cb; --text-accent:#e1c4d0; --text-on-inverse:#262323;
+  --accent:#e1c4d0; --action:#ffffff; --on-action:#262323; --hairline:#4f4a4f; --border-strong:#9a9096; --focus:#e1c4d0; color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
