@@ -7,7 +7,9 @@ Markers in src/home.html:
   <!--reviews:N-->    the newest N book reviews (<!--reviews:N:S--> skips the newest S)
   <!--book:slug-->    a cover standing on the bookshop shelf, with a handwritten shelf note, name and price
   <!--pic:slug:/img/x.jpg-->  a product photo with its name and price under it
+  <!--row:slug|text-->  a small row (thumbnail, name, Rebecca's line, price) for the Reading Corner picks
   <!--price:slug-->   just the price
+  Markers for book, mini, pic and row take "|your own line" at the end to replace the product's short line.
   <!--featured-->     the newest review, large, with its Pinterest picture and excerpt
   <!--hello-->        the handwritten "welcome" (the same strokes as the desk's welcome)
 """
@@ -47,11 +49,11 @@ def cover(slug):
             f'<b>{e(name)}</b><span>{e(p.get("card"))} {price(p)}</span></a>')
 
 
-def mini(slug):
+def mini(slug, text=None):
     p = product(slug)
     img, alt = (p.get('hero') or ['', ''])[:2]
     return (f'<li><a href="/products/{e(slug)}/"><img src="{e(img)}" alt="" loading="lazy">'
-            f'<span class="n">{e(p["name"])}<small>{e(p.get("card"))}</small></span><span class="p">{price(p)}</span></a></li>')
+            f'<span class="n">{e(p["name"])}<small>{e(text or p.get("card"))}</small></span><span class="p">{price(p)}</span></a></li>')
 
 
 def newest(posts):
@@ -66,17 +68,25 @@ def split_title(t):
     return re.sub(r' Review$', '', head), tail[:1].upper() + tail[1:]
 
 
-def book(slug):
+def book(slug, text=None):
     p = product(slug)
     img, alt = (p.get('hero') or ['', ''])[:2]
+    ds = f'<span class="ds">{e(text)}</span>' if text else ''
     return (f'<li><a class="bk" href="/products/{e(slug)}/"><span class="cv"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>'
-            f'<span class="talk">{e(p.get("card"))}</span><span class="nm">{e(p["name"])}</span><span class="pr">{price(p)}</span></a></li>')
+            f'<span class="talk">{e(p.get("card"))}</span><span class="nm">{e(p["name"])}</span>{ds}<span class="pr">{price(p)}</span></a></li>')
 
 
-def pic(slug, src):
+def row(slug, text=None):
+    p = product(slug)
+    img = (p.get('hero') or [''])[0]
+    return (f'<a class="row" href="/products/{e(slug)}/"><img src="{e(img)}" alt="" loading="lazy">'
+            f'<span class="n">{e(p["name"])}<small>{e(text or p.get("card"))}</small></span><span class="p">{price(p)}</span></a>')
+
+
+def pic(slug, src, text=None):
     p = product(slug)
     return (f'<a class="pic" href="/products/{e(slug)}/"><span class="ph"><img src="{e(src)}" alt="{e(p["name"])}" loading="lazy"></span>'
-            f'<span class="nm">{e(p["name"])}</span><span class="ln">{e(p.get("card"))} <b>{price(p)}</b></span></a>')
+            f'<span class="nm">{e(p["name"])} <b>{price(p)}</b></span><span class="ln">{e(text or p.get("card"))}</span></a>')
 
 
 def featured(posts):
@@ -113,10 +123,11 @@ def hello():
 def fill(src, posts):
     src = re.sub(r'<!--tile:([\w-]+)-->', lambda m: tile(m.group(1)), src)
     src = re.sub(r'<!--cover:([\w-]+)-->', lambda m: cover(m.group(1)), src)
-    src = re.sub(r'<!--mini:([\w-]+)-->', lambda m: mini(m.group(1)), src)
+    src = re.sub(r'<!--mini:([\w-]+)(?:\|([^>]*?))?-->', lambda m: mini(m.group(1), m.group(2)), src)
+    src = re.sub(r'<!--row:([\w-]+)(?:\|([^>]*?))?-->', lambda m: row(m.group(1), m.group(2)), src)
     src = re.sub(r'<!--reviews:(\d+)(?::(\d+))?-->', lambda m: reviews(posts, int(m.group(1)), int(m.group(2) or 0)), src)
-    src = re.sub(r'<!--book:([\w-]+)-->', lambda m: book(m.group(1)), src)
-    src = re.sub(r'<!--pic:([\w-]+):([^>]+?)-->', lambda m: pic(m.group(1), m.group(2)), src)
+    src = re.sub(r'<!--book:([\w-]+)(?:\|([^>]*?))?-->', lambda m: book(m.group(1), m.group(2)), src)
+    src = re.sub(r'<!--pic:([\w-]+):([^>|]+?)(?:\|([^>]*?))?-->', lambda m: pic(m.group(1), m.group(2), m.group(3)), src)
     src = re.sub(r'<!--price:([\w-]+)-->', lambda m: price(product(m.group(1))), src)
     src = src.replace('<!--featured-->', featured(posts), 1)
     return src.replace('<!--hello-->', hello(), 1)

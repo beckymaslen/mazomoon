@@ -97,7 +97,7 @@ h2.serif{font-size:30px;line-height:34px}
 .flip-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--surface);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .2s ease}
 .flip-nav button:hover{background:rgba(255,255,255,.1)}
 .flip-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-blockquote{margin:0;font-family:var(--display);font-style:italic;font-size:27px;line-height:34px;text-wrap:balance}
+blockquote{margin:0;font-family:var(--display);font-style:normal;font-size:27px;line-height:34px;text-wrap:balance}
 .who{display:flex;align-items:center;gap:12px;margin-top:18px}
 .who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 .who b{display:block;font-weight:500;font-size:14px;line-height:20px}
@@ -208,3 +208,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
 .soon-form .btn{min-height:52px;border:0;border-radius:4px;background:var(--action);color:var(--on-action);font:500 15px var(--sans);cursor:pointer}
 .soon-form .caption{font-size:13px;color:var(--muted);line-height:20px}
 .soon-form .strong-s{font-weight:500}
+
+/* Becky, 26 Dec: no eyebrow labels, no italics */
+.label{display:none!important}
+em{font-style:normal}
