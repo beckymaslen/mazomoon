@@ -259,8 +259,10 @@ html.mlock{overflow:hidden}
 .story{padding:var(--gap) 0 0}
 .story .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .story .me{margin:0;position:sticky;top:96px}
-.story .me img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .me{max-width:320px;justify-self:end;width:100%}
+.story .me img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
 .story h2{font-size:clamp(48px,6vw,92px);line-height:.95;margin-bottom:24px}
+.story .who{font:500 clamp(20px,1.8vw,24px)/1.2 var(--sans);color:var(--ink);margin:-8px 0 22px}
 .story .big{font:500 clamp(22px,2vw,28px)/1.4 var(--display);margin-bottom:20px;max-width:30em}
 .story .words>p:not(.big){color:var(--ink-2);margin-bottom:14px;max-width:36em}
 .album{list-style:none;margin:32px 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -274,7 +276,7 @@ html.mlock{overflow:hidden}
 .letter form{display:flex;gap:10px}
 .letter input[type=email]{flex:1;min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font:400 16px var(--sans);color:var(--ink)}
 .letter small{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
-@media (max-width:860px){.story .wrap,.letter .wrap{grid-template-columns:1fr}.story .me{position:static;max-width:420px}}
+@media (max-width:860px){.story .wrap,.letter .wrap{grid-template-columns:1fr}.story .me{position:static;max-width:300px;justify-self:start}}
 @media (max-width:520px){.letter form{flex-direction:column}.album{gap:8px}}
 
 /* footer */
@@ -521,14 +523,15 @@ footer.site .legal a{text-decoration:underline}
 
 <section class="story" aria-labelledby="storyT">
   <div class="wrap">
-    <figure class="me"><img src="/img/rebecca-large.jpg" alt="Rebecca, who designs everything at Mazo Moon" loading="lazy" width="800" height="1000"></figure>
+    <figure class="me"><img src="/img/rebecca-large.jpg" alt="Becky Maslen, author and founder of Mazo Moon" loading="lazy" width="800" height="1000"></figure>
     <div class="words">
       
-      <h2 id="storyT">Hello, I’m Rebecca.</h2>
-      <p class="big">I’m a mum, a reader, a serial starter of creative projects and the person behind Mazo Moon.</p>
-      <p>I started the business because I wanted to create things that people would actually enjoy using. Journals that become keepsakes, books that give children room for their own ideas, and stationery that makes ordinary moments a bit more interesting.</p>
-      <p>I design the journals, colouring books and stickers myself here in Yorkshire, and I’m usually working on at least three new ideas when I should probably be finishing one.</p>
-      <p>Mazo Moon is a small business, and I genuinely love seeing what people make with the things I’ve created.</p>
+      <h2 id="storyT">About the author</h2>
+      <p class="who">Ms Rebecca Maslen</p>
+      <p class="big">Hi, I’m Becky Maslen, a mum, designer and the founder of Mazo Moon. I live with my daughters in the Yorkshire countryside, where I create keepsake journals, activity books for kids and cosy colouring books for grown-ups.</p>
+      <p>My experience of AuDHD shapes how I design. I know how much easier it can be to get started when the first step feels small, so I use simple prompts, uncluttered pages and plenty of room to do things your own way. Whether you’re a child dreaming up a comic or designing your own video game, or a grown-up squeezing in ten quiet minutes of colouring, there’s no pressure to get it “right”.</p>
+      <p>When I’m away from my desk, I’m usually lost in a fantasy audiobook, plotting my next room makeover or heading for a rollercoaster with my daughters.</p>
+      <p>I hope my books give you somewhere to put the good stuff: the stories you dream up, the memories you want to keep and the things you made just because it was fun.</p>
       <ul class="album">
         <li><figure><img src="/desk/img/story/dungeon.jpg" alt="Me and my daughters pulling scared faces at the York Dungeon at Halloween" loading="lazy"><figcaption>A little adventure, please.</figcaption></figure></li>
         <li><figure><img src="/desk/img/story/lake.jpg" alt="Me with a baby in a sling, holding a toddler’s hand at the edge of a turquoise mountain lake" loading="lazy"><figcaption>Somewhere with a little magic.</figcaption></figure></li>
