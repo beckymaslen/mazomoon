@@ -259,7 +259,8 @@ html.mlock{overflow:hidden}
 .story{padding:var(--gap) 0 0}
 .story .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
 .story .me{margin:0;position:sticky;top:96px}
-.story .me img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story .me{max-width:320px;justify-self:end;width:100%}
+.story .me img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
 .story h2{font-size:clamp(48px,6vw,92px);line-height:.95;margin-bottom:24px}
 .story .who{font:500 clamp(20px,1.8vw,24px)/1.2 var(--sans);color:var(--ink);margin:-8px 0 22px}
 .story .big{font:500 clamp(22px,2vw,28px)/1.4 var(--display);margin-bottom:20px;max-width:30em}
@@ -275,7 +276,7 @@ html.mlock{overflow:hidden}
 .letter form{display:flex;gap:10px}
 .letter input[type=email]{flex:1;min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--ink);border-radius:2px;background:#fff;font:400 16px var(--sans);color:var(--ink)}
 .letter small{display:block;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
-@media (max-width:860px){.story .wrap,.letter .wrap{grid-template-columns:1fr}.story .me{position:static;max-width:420px}}
+@media (max-width:860px){.story .wrap,.letter .wrap{grid-template-columns:1fr}.story .me{position:static;max-width:300px;justify-self:start}}
 @media (max-width:520px){.letter form{flex-direction:column}.album{gap:8px}}
 
 /* footer */
