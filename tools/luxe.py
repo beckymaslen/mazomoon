@@ -122,6 +122,9 @@ def page(p, by_slug, url, ld, amz, price, maas_store, css_v):
     soon = bool(p.get('soon'))  # not on Amazon yet: every Buy button goes to the 'tell me when it's out' form
     buy = '#notify' if soon else e(amz(p['asin']))
     cover = (p.get('hero') or p['gallery'][0])[0]
+    bar_cover = cover  # the small flat cover in the sticky Buy bar
+    if p.get('mockup'):  # the standing-book mockup, cut out so it stands on the page colour
+        cover = f'/img/mockups/{p["mockup"]}.webp'
     cw, ch = _size(cover)
     spreads = [g for g in p['gallery'] if len(g) > 2 and g[2] == 'spread']
     word = L['word']
@@ -276,7 +279,7 @@ def page(p, by_slug, url, ld, amz, price, maas_store, css_v):
       <div class="speclabels label"><span>{e(L['specs'][0])}</span><span>{e(L['specs'][1])}</span></div>
       <p class="big" aria-hidden="true" style="--n:{max(len(word), 5)}">{e(word)}</p>
       <div class="show">
-        <div class="book{'' if is_book else ' obj'}" id="book"><img id="bookImg" src="{e(cover)}" alt="{e(name)}{' cover' if is_book else ''}" width="{cw}" height="{ch}" fetchpriority="high"></div>
+        <div class="book{'' if is_book else ' obj'}{' mock' if p.get('mockup') else ''}" id="book"><img id="bookImg" src="{e(cover)}" alt="{e(name)}{' cover' if is_book else ''}" width="{cw}" height="{ch}" fetchpriority="high"></div>
       </div>
     </div>
 
@@ -344,7 +347,7 @@ def page(p, by_slug, url, ld, amz, price, maas_store, css_v):
 </footer>
 
 <div class="buybar" id="buybar">
-  <img src="{e(cover)}" alt="">
+  <img src="{e(bar_cover)}" alt="">
   <div><b>{e(name)}</b><span id="barFmt">{e(bar_fmt)}</span></div>
   <a data-buy href="{buy}" target="_blank" rel="noopener" data-product="{e(name)}" data-where="{e(where)}: bar">Buy</a>
 </div>

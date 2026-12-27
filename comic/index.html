@@ -80,6 +80,10 @@ p,h1,h2,h3{margin:0}
 @keyframes rise{from{opacity:0;transform:translateY(26px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-4deg)}}
 @keyframes rise2{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .book.spread{animation-name:rise2}
+.book.mock:not(.spread){width:clamp(320px,96vw,620px);border-radius:0;overflow:visible;transform:none;box-shadow:none;animation-name:rise2;margin:-6% 0 -10%}
+.book.mock:not(.spread) img{aspect-ratio:1/1}
+.book.mock:not(.spread)::before,.book.mock:not(.spread)::after{display:none}
+.show:has(.book.mock:not(.spread))::after{display:none}
 
 .buy{padding:24px 20px 28px;display:flex;flex-direction:column;gap:16px;animation:rise2 .6s .3s ease-out both}
 .buy h1{font-family:var(--display);font-weight:500;font-size:32px;line-height:34px;letter-spacing:-.005em;text-wrap:balance}
@@ -211,7 +215,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
       <div class="specs label"><span>A4 · Paperback</span><span>110 pp · 12 comics</span></div>
       <p class="big" aria-hidden="true">COMICS</p>
       <div class="show">
-        <div class="book" id="book"><img id="bookImg" src="/img/storymakers-comic.jpg" alt="The Storymaker’s Comic Book cover" width="706" height="1000" fetchpriority="high"></div>
+        <div class="book mock" id="book"><img id="bookImg" src="/img/mockups/storymakers-comic.webp" alt="The Storymaker’s Comic Book cover" width="1000" height="1000" fetchpriority="high"></div>
       </div>
     </div>
 
@@ -223,7 +227,7 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margi
       <div class="row">
         <div><div class="price">£9.59</div><div class="fmt">Paperback</div></div>
         <div class="thumbs" role="group" aria-label="Look inside">
-          <button type="button" aria-pressed="true" aria-label="Show the cover" data-src="/img/storymakers-comic.jpg" data-alt="The Storymaker’s Comic Book cover"><img src="/img/storymakers-comic.jpg" alt=""></button>
+          <button type="button" aria-pressed="true" aria-label="Show the cover" data-src="/img/mockups/storymakers-comic.webp" data-alt="The Storymaker’s Comic Book cover"><img src="/img/storymakers-comic.jpg" alt=""></button>
           <button type="button" aria-pressed="false" aria-label="Show the comic panels" data-src="/img/sales/storymakers-comic/spread-010.jpg" data-alt="Two pages of ready-drawn comic panels in different layouts"><img src="/img/sales/storymakers-comic/spread-010.jpg" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="Show the character sheet and sound effects" data-src="/img/sales/storymakers-comic/spread-006.jpg" data-alt="A character sheet and a page of sound effect bursts"><img src="/img/sales/storymakers-comic/spread-006.jpg" alt="" loading="lazy"></button>
           <button type="button" aria-pressed="false" aria-label="Show the certificate" data-src="/img/sales/storymakers-comic/spread-108.jpg" data-alt="A sketch page and the official Comic Creator certificate"><img src="/img/sales/storymakers-comic/spread-108.jpg" alt="" loading="lazy"></button>

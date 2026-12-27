@@ -379,6 +379,8 @@ button.pill:hover{border-color:var(--border-strong)}
 .art.shopimg .h{opacity:0;transform:scale(1.04)}
 .card:hover .art.shopimg .h,.card:focus-within .art.shopimg .h{opacity:1;transform:scale(1)}
 .card:hover .art.shopimg .m{transform:scale(1.03)}
+.art.shopimg.mock .h{transform:none}
+.card:hover .art.shopimg.mock .m{transform:none;opacity:0}
 .art.book3d{perspective:1600px}
 .art.book3d .bk{--t:16px;position:absolute;left:50%;top:50%;height:76%;aspect-ratio:var(--ar,.667);transform:translate(-54%,-52%) rotateY(-14deg);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.4,0,.2,1)}
 .art.book3d .bk::after{content:"";position:absolute;left:-6%;right:-18%;bottom:-5%;height:9%;background:radial-gradient(closest-side,rgba(48,49,51,.32),transparent);transform:translateZ(-40px);filter:blur(4px)}
@@ -641,13 +643,13 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
         <p class="small muted">Sleep masks, NoiseBuds and a clip-on reading light for slow evenings.</p>
       </a>
       <a class="cat" href="#shop" data-goto-filter="journals">
-        <div class="art cover"><img src="img/adventure-travel-journal.jpg" alt="My Adventure Travel Journal cover" loading="lazy"></div>
+        <div class="art"><img src="img/mockups/adventure-travel-journal.jpg" alt="My Adventure Travel Journal" loading="lazy"></div>
         <h3 class="t">Journals</h3>
         <p class="strong-s">Make it personal.</p>
         <p class="small muted">Keepsake journals for trips, school years and stories, plus planners for the everyday.</p>
       </a>
       <a class="cat" href="#shop" data-goto-filter="colouring">
-        <div class="art cover"><img src="img/cup-of-somewhere-else.jpg" alt="A Cup of Somewhere Else colouring book cover" loading="lazy"></div>
+        <div class="art"><img src="img/mockups/cup-of-somewhere-else.jpg" alt="A Cup of Somewhere Else colouring book" loading="lazy"></div>
         <h3 class="t">Colouring books</h3>
         <p class="strong-s">A quiet half hour.</p>
         <p class="small muted">Cosy places to escape to, one page at a time, with a cup of tea going cold beside you.</p>
@@ -1142,7 +1144,9 @@ function paint(root){ (root||document).querySelectorAll('[data-art]').forEach(el
 
 const price = p => '£' + p.toFixed(2);
 const AR={'storymakers-comic':.707,'storymakers-football-club':.703,'storymakers-video-game':.703,'storymakers-theme-park':.708,'storymakers-video-channel':.708,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773,'cosy-little-lines':.773,'cosy-little-christmas-lines':.773,'my-literary-wonderland':.667};
-const artFor = x => x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
+// standing-book mockups (img/mockups/<key>.jpg) and the open book shown on hover (<key>-open.jpg)
+const MOCK=new Set(["year-of-being-7", "year-of-being-8", "year-of-being-9", "year-of-being-10", "year-of-being-11", "year-of-being-12", "little-words", "adventure-travel-journal", "our-journey-together", "started-secondary", "my-literary-wonderland", "cup-of-somewhere-else", "little-everyday-magic", "just-one-more-chapter", "cosy-little-lines", "cosy-little-christmas-lines", "storymakers-journal", "storymakers-comic", "storymakers-football-club", "storymakers-video-game", "storymakers-theme-park", "storymakers-video-channel"]);
+const artFor = x => (x.img && x.cover && MOCK.has(x.img)) ? `<div class="art shopimg mock"><img class="m" src="img/mockups/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><img class="h" src="img/mockups/${x.img}-open.jpg" alt="" loading="lazy" aria-hidden="true"><span class="peek">Peek inside</span></div>` : x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
 function productCard(x){
   return `<article class="card" data-cat="${GROUP[x.cat]||x.cat}">
     ${artFor(x)}

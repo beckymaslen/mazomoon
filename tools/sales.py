@@ -202,6 +202,15 @@ def paras(xs):
     return ''.join(f'<p>{x}</p>' for x in xs)  # copy may hold simple <em>/<strong>, written by us
 
 
+def card_art(r):
+    """picture for a product card: the standing-book mockup (and the open book on hover) where there is one"""
+    if r.get('mockup'):
+        m = r['mockup']
+        return (f'<span class="art mock"><img src="/img/mockups/{m}.jpg" alt="" loading="lazy">'
+                f'<img class="open" src="/img/mockups/{m}-open.jpg" alt="" loading="lazy"></span>')
+    return f'<span class="art{" cover" if r.get("hero_cover") else ""}"><img src="{e((r.get("hero") or r["gallery"][0])[0])}" alt="" loading="lazy"></span>'
+
+
 def page(p, by_slug):
     url = f'{SITE}/products/{p["slug"]}/'
     gal = p['gallery']
@@ -241,6 +250,8 @@ def page(p, by_slug):
         return luxe.page(p, by_slug, url, [thing, crumbs, faq], amz, price, STORE, LUXE_V)
 
     # 01 opening
+    if p.get('mockup'):
+        hero_img = [f'/img/mockups/{p["mockup"]}.jpg', hero_img[1]]
     thumbs = ''
     tgal = [g for g in gal if not (len(g) > 2 and g[2] == 'aplus')]  # A+ panels are too wide for the hero stage
     if len(tgal) > 1:
@@ -248,6 +259,8 @@ def page(p, by_slug):
             f'<button type="button" data-src="{e(s)}" data-alt="{e(a)}" aria-pressed="{str(i == 0).lower()}" aria-label="Show: {e(a)}"><img src="{e(s)}" alt="" loading="lazy" width="80" height="80"></button>'
             for i, (s, a) in enumerate((g[0], g[1]) for g in [hero_img] + [g for g in tgal if g[0] != hero_img[0]][:5])) + '</div>'
     stage_cls = 'stage cover' if p.get('hero_cover') else 'stage'
+    if p.get('mockup'):  # the standing-book mockup is a finished square picture: no padding or extra shadow
+        stage_cls = 'stage'
     variants = ''
     if p.get('variants'):
         variants = (f'<div class="variants"><p class="strong-s">{e(p.get("variant_label", "Choose"))}</p><div class="var-row">' +
@@ -304,7 +317,7 @@ def page(p, by_slug):
     fam = [by_slug[x] for x in p.get('family', []) if x in by_slug]
     if fam:
         offer += (f'<section class="wrap sec-tight" data-where="{where}: family"><div class="sec-head"><p class="label">{e(p.get("family_label", "Choose one"))}</p><h2 class="h">{e(p.get("family_h", "Find the right one"))}</h2></div><div class="rel">' + ''.join(
-            f'<a class="relcard" href="{href(r)}"><span class="art{" cover" if r.get("hero_cover") else ""}"><img src="{e((r.get("hero") or r["gallery"][0])[0])}" alt="" loading="lazy"></span><span class="t">{e(r["name"])}</span><span class="small muted">{e(r["card"])}</span></a>'
+            f'<a class="relcard" href="{href(r)}">{card_art(r)}<span class="t">{e(r["name"])}</span><span class="small muted">{e(r["card"])}</span></a>'
             for r in fam) + '</div></section>')
 
     # 05 proof
@@ -380,7 +393,7 @@ def page(p, by_slug):
     rel_html = ''
     if rel:
         rel_html = '<section class="wrap sec" data-where="' + where + ': related"><div class="sec-head"><p class="label">You might also like</p><h2 class="h">More from the desk</h2></div><div class="rel">' + ''.join(
-            f'<a class="relcard" href="{href(r)}"><span class="art{" cover" if r.get("hero_cover") else ""}"><img src="{e((r.get("hero") or r["gallery"][0])[0])}" alt="" loading="lazy"></span><span class="t">{e(r["name"])}</span><span class="small muted">{e(r["card"])}</span></a>'
+            f'<a class="relcard" href="{href(r)}">{card_art(r)}<span class="t">{e(r["name"])}</span><span class="small muted">{e(r["card"])}</span></a>'
             for r in rel) + '</div></section>'
     close = f'''<section class="close" data-where="{where}: close">
   <div class="wrap sec narrow center">
@@ -445,7 +458,7 @@ def index_page(items):
         if not xs:
             continue
         blocks += f'<section class="wrap sec-tight"><h2 class="h">{e(name)}</h2><div class="rel">' + ''.join(
-            f'<a class="relcard" href="{href(p)}"><span class="art{" cover" if p.get("hero_cover") else ""}"><img src="{e((p.get("hero") or p["gallery"][0])[0])}" alt="" loading="lazy"></span><span class="t">{e(p["name"])}</span><span class="small muted">{e(p["card"])}</span></a>'
+            f'<a class="relcard" href="{href(p)}">{card_art(p)}<span class="t">{e(p["name"])}</span><span class="small muted">{e(p["card"])}</span></a>'
             for p in xs) + '</div></section>'
     ld = {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'Mazo Moon products', 'itemListElement': [
         {'@type': 'ListItem', 'position': i, 'url': SITE + href(p), 'name': p['name']} for i, p in enumerate(items, 1)]}
