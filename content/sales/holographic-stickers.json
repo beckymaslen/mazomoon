@@ -19,8 +19,8 @@
  ],
  "proofbar": "40 stickers · clear base · holographic foil",
  "hero": [
-  "/img/sales/holographic-stickers/01.jpg",
-  "Holographic stickers of moths, crystals and moons"
+  "/img/mockups/stickers/holographic-glitter-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Most glitter stickers look a bit cheap",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/holographic-stickers/01.jpg",
+   "Holographic stickers of moths, crystals and moons"
+  ],
   [
    "/img/sales/holographic-stickers/02.jpg",
    "Every angle, a new colour"

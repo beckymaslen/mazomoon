@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof vinyl · about 5 to 7 cm",
  "hero": [
-  "/img/sales/vinyl-flower-stickers/01.jpg",
-  "The full pack of flower stickers"
+  "/img/mockups/stickers/vinyl-flower-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Real flowers do not last on a water bottle",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/vinyl-flower-stickers/01.jpg",
+   "The full pack of flower stickers"
+  ],
   [
    "/img/sales/vinyl-flower-stickers/02.jpg",
    "Sticker size, about 5 to 7 cm"

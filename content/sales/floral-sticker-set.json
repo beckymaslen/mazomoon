@@ -19,8 +19,8 @@
  ],
  "proofbar": "62 stickers · waterproof vinyl · about 5 to 7 cm",
  "hero": [
-  "/img/sales/floral-sticker-set/01.jpg",
-  "The floral sticker set"
+  "/img/mockups/stickers/floral-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "One floral pack is never enough",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/floral-sticker-set/01.jpg",
+   "The floral sticker set"
+  ],
   [
    "/img/sales/floral-sticker-set/02.jpg",
    "Sticker size, about 5 to 7 cm"

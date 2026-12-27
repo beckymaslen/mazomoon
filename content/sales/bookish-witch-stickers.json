@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof vinyl · about 5 cm",
  "hero": [
-  "/img/sales/bookish-witch-stickers/01.jpg",
-  "The full pack of bookish witch stickers"
+  "/img/mockups/stickers/bookish-witch-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Bookish stickers are usually a bit twee",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/bookish-witch-stickers/01.jpg",
+   "The full pack of bookish witch stickers"
+  ],
   [
    "/img/sales/bookish-witch-stickers/02.jpg",
    "A handful of stickers"

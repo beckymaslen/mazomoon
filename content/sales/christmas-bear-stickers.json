@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · matte pvc vinyl · 3 to 6 cm",
  "hero": [
-  "/img/sales/christmas-bear-stickers/01.jpg",
-  "The Christmas bear sticker pack"
+  "/img/mockups/stickers/christmas-bear-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Shop-bought gift tags all look the same",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/christmas-bear-stickers/01.jpg",
+   "The Christmas bear sticker pack"
+  ],
   [
    "/img/sales/christmas-bear-stickers/02.jpg",
    "Stickers on Christmas gift bags"

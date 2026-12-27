@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 designs · no duplicates · waterproof",
  "hero": [
-  "/img/sales/positive-affirmation-stickers/01.jpg",
-  "Positive Affirmation Stickers, a pile of pastel reminder notes"
+  "/img/mockups/stickers/positive-affirmation-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "The voice in your head isn’t always kind",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/positive-affirmation-stickers/01.jpg",
+   "Positive Affirmation Stickers, a pile of pastel reminder notes"
+  ],
   [
    "/img/sales/positive-affirmation-stickers/02.jpg",
    "Reminder stickers on a laptop"

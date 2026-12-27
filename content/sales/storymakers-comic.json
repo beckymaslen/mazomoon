@@ -24,6 +24,7 @@
   "The Storymaker’s Comic Book cover"
  ],
  "hero_cover": true,
+ "mockup": "storymakers-comic",
  "problem": {
   "h": "Drawing panels by hand takes forever",
   "p": [

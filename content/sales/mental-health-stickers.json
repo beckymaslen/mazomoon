@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof vinyl",
  "hero": [
-  "/img/sales/mental-health-stickers/01.jpg",
-  "The full pack of 50 stickers"
+  "/img/mockups/stickers/mental-health-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Hard days need small reminders",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/mental-health-stickers/01.jpg",
+   "The full pack of 50 stickers"
+  ],
   [
    "/img/sales/mental-health-stickers/02.jpg",
    "Every design in the pack"

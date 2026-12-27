@@ -19,8 +19,8 @@
  ],
  "proofbar": "30 stickers · waterproof pvc · about 3 to 6 cm",
  "hero": [
-  "/img/sales/retro-vintage-word-stickers/01.jpg",
-  "The full pack of retro stickers"
+  "/img/mockups/stickers/retro-vintage-word-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Collage pages take a lot of collecting",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/retro-vintage-word-stickers/01.jpg",
+   "The full pack of retro stickers"
+  ],
   [
    "/img/sales/retro-vintage-word-stickers/02.jpg",
    "A handful of vintage designs"

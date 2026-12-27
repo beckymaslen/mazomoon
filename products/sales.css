@@ -198,6 +198,12 @@ dl.facts dd{margin:0}
 .relcard .art img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .relcard .art.cover img{object-fit:contain;padding:10% 14%;filter:drop-shadow(0 10px 14px rgba(48,49,51,.18))}
 .relcard:hover .art img{transform:scale(1.03)}
+.relcard .art.mock{position:relative}
+.relcard .art.mock img{position:absolute;inset:0;transition:opacity .45s ease}
+.relcard .art.mock .open{opacity:0}
+.relcard:hover .art.mock img{transform:none}
+.relcard:hover .art.mock .open,.relcard:focus-visible .art.mock .open{opacity:1}
+@media (prefers-reduced-motion:reduce){.relcard .art.mock img{transition:none}}
 .relcard:hover .t{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
 @media (max-width:900px){.rel,.sec .rel{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 

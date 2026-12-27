@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · black, red and pink",
  "hero": [
-  "/img/sales/dark-romance-stickers/01.jpg",
-  "Dark Romance Reader Stickers, the full pack"
+  "/img/mockups/stickers/dark-romance-reader-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Your Kindle case says nothing about you",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/dark-romance-stickers/01.jpg",
+   "Dark Romance Reader Stickers, the full pack"
+  ],
   [
    "/img/sales/dark-romance-stickers/02.jpg",
    "In a reading journal",
