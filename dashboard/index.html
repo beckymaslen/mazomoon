@@ -2022,8 +2022,10 @@ html { scroll-behavior: smooth; }
     box.append(ol); el.append(box);
   }
   const LEAD = 21;   // Becky's restock lead time in days
-  // Becky 27 Dec 2026: the 9-pack Gel Pen Sets aren't being restocked. They sell out, then the listing closes, so no reorder alerts.
-  const SELL_OUT = new Set(['B0FQ4DKYMD', 'B0FQ4BDXBQ', 'B0FQ4BLV6R', 'B0FQ49XL7B', 'B0FQ4BC9B6', 'B0FQ4BZM2S', 'B0FQ4CSSJT', 'B0FQ49FYQV', 'B0FQ4CG6JX', 'B0FQ4BDXBR',
+  // Becky 27 Dec 2026: products outside the new range sell out and aren't replaced, so no reorder alerts.
+  // First the 9-pack Gel Pen Sets, then skills cards, Funny Cat + Pink Aesthetic stickers, reading lights and page tabs.
+  const SELL_OUT = new Set(['B0HLXJCF7L', 'B0HLWFY56W', 'B0HLXS5CCZ', 'B0HLXNWWLZ', 'B0FQ4596DT', 'B0FY896F8L', 'B0FQKZRVGD', 'B0FQL4SXXD', 'B0FQ48NKCX',
+    'B0FQ4DKYMD', 'B0FQ4BDXBQ', 'B0FQ4BLV6R', 'B0FQ49XL7B', 'B0FQ4BC9B6', 'B0FQ4BZM2S', 'B0FQ4CSSJT', 'B0FQ49FYQV', 'B0FQ4CG6JX', 'B0FQ4BDXBR',
     'B0FQ4C7F22', 'B0FQ49YQZB', 'B0FQ4B5Q5K', 'B0FQ49KCDY', 'B0GNH9PXR3', 'B0FQ4CB8FR', 'B0FQ4BK59Q', 'B0FQ4BLCRV', 'B0FQ49VRTH']);
   function stockPanel() {
     const el = $('kpStock'), sub = $('kpStockSub'); el.replaceChildren();
