@@ -37,7 +37,7 @@
  "buy_label": "Age 8 paperback on Amazon",
  "label": "Keepsake journals for ages 7 to 12",
  "title": "The Year of Being 7, 8, 9, 10, 11 or 12: keepsake journals for kids | Mazo Moon",
- "description": "A keepsake journal for each year from 7 to 12: feelings, school, friends and a day in my life, to fill in and look back on. Paperback or hardcover, 102 pages.",
+ "description": "A keepsake journal for each year from 7 to 12: feelings, school, friends and a day in my life, to fill in and look back on. Paperback, 102 pages.",
  "card": "One keepsake journal for each age, 7 to 12.",
  "h1": "A journal for <em>this</em> year of growing up",
  "lead": "A keepsake journal for each age from 7 to 12, to fill in, look back on and keep.",
@@ -46,7 +46,7 @@
   "For children who like to write, draw and think things through",
   "For parents who want each year remembered in their child’s own words"
  ],
- "proofbar": "Ages 7 to 12 · paperback or hardcover",
+ "proofbar": "Ages 7 to 12 · paperback",
  "hero": [
   "/img/year-of-being-8.jpg",
   "The Year of Being 8 cover"
@@ -149,7 +149,7 @@
   ],
   [
    "Formats",
-   "Paperback or hardcover"
+   "Paperback"
   ],
   [
    "Pages",
@@ -169,11 +169,10 @@
   ]
  ],
  "decision": {
-  "h": "Pick their age, then paperback or hardcover",
-  "price_note": "paperback, at the time of writing",
+  "h": "Pick their age",
+  "price_note": "at the time of writing",
   "points": [
    "Each age is its own book. Choose the one for the year they’re in now.",
-   "Hardcover links are below each age, for a sturdier keepsake.",
    "Printed and delivered by Amazon, with Amazon’s usual returns."
   ]
  },
@@ -185,10 +184,6 @@
   [
    "Are the journals different for each age?",
    "Yes. Each age has its own theme and questions, from feelings and confidence at 7 to voice and independence at 12, all in the same style."
-  ],
-  [
-   "Paperback or hardcover?",
-   "The pages are the same. Hardcover is sturdier and lasts better on a shelf, and paperback is lighter and a little cheaper."
   ],
   [
    "Can they fill it in on their own?",
@@ -207,32 +202,6 @@
   "little-words-archive",
   "started-secondary",
   "our-journey-together"
- ],
- "hardcovers": [
-  {
-   "name": "Age 7",
-   "asin": "B0GM1GL82B"
-  },
-  {
-   "name": "Age 8",
-   "asin": "B0GM89ZG4J"
-  },
-  {
-   "name": "Age 9",
-   "asin": "B0GM7X4CDH"
-  },
-  {
-   "name": "Age 10",
-   "asin": "B0GM28DT2C"
-  },
-  {
-   "name": "Age 11",
-   "asin": "B0GM7WG4PH"
-  },
-  {
-   "name": "Age 12",
-   "asin": "B0GM2SHZWL"
-  }
  ],
  "hub": true,
  "family": [
