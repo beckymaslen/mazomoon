@@ -105,8 +105,7 @@ html.mlock{overflow:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch;border-bottom:1px solid var(--line)}
 .hero .shot{position:relative;margin:0;min-height:min(78vh,720px);overflow:hidden}
 .hero .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
-.hero .shot .book{position:absolute;right:7%;bottom:7%;width:30%;max-width:230px;text-decoration:none;transform:rotate(3deg);box-shadow:0 22px 40px -18px rgba(0,0,0,.55)}
-.hero .shot .book img{width:100%}
+.hero .shot .book{position:absolute;right:7%;bottom:7%;width:30%;max-width:240px;text-decoration:none;transform:rotate(3deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
 .hero .shot figcaption{position:absolute;left:var(--pad);bottom:20px;font-size:14px;line-height:1.4;background:var(--white);padding:8px 12px;max-width:60%}
 .hero .shot figcaption a{text-decoration:underline}
 .hero .words{padding:clamp(32px,5vw,72px) var(--pad) clamp(32px,4vw,56px) clamp(28px,4vw,64px);display:flex;flex-direction:column;justify-content:center;max-width:620px}
@@ -142,12 +141,11 @@ html.mlock{overflow:hidden}
 /* journals: three covers fanned out, the only category that is a stack of books */
 .cg{grid-template-rows:clamp(300px,27vw,390px) clamp(300px,27vw,390px) auto}
 .c-jo{grid-column:1/6;grid-row:1/3}
-.c-jo .im{background:#f3f2f2;display:block}
-.c-jo .im img{position:absolute;inset:auto;width:40%;height:auto;object-fit:contain;box-shadow:0 18px 30px -16px rgba(0,0,0,.5)}
-.c-jo .im img:nth-child(1){left:9%;top:24%;transform:rotate(-6deg)}
-.c-jo .im img:nth-child(2){left:30%;top:18%;z-index:2}
-.c-jo .im img:nth-child(3){left:51%;top:26%;transform:rotate(5deg);z-index:1}
-.c-jo a:hover .im img{transform:none}
+.c-jo .im{background:#fff;display:block;border-bottom:12px solid var(--ink)}
+.c-jo .stand{position:absolute;left:0;right:0;bottom:0;align-items:flex-end;display:flex;justify-content:center}
+.cg .c-jo .stand img{position:relative;inset:auto;width:80%;height:auto;object-fit:contain;margin:0 -26% -12.6%;transition:transform .3s ease}
+.cg .c-jo .stand img:nth-child(2){z-index:2}
+.cg .c-jo a:hover .stand img{transform:none}.cg .c-jo a:hover .stand img:nth-child(2){transform:translateY(-8px)}
 .c-st{grid-column:6/10;grid-row:1}
 .c-pe{grid-column:10/13;grid-row:1}
 .c-co{grid-column:6/9;grid-row:2}.c-co .im img{object-position:top}
@@ -346,6 +344,22 @@ footer.site .legal a{text-decoration:underline}
 @media (max-width:900px){.books.four{grid-template-columns:repeat(4,62vw);--cvh:80vw}.forbook,.forbook ul{grid-template-columns:1fr}.packs.three{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.packs.three{grid-template-columns:1fr}.packs.three .art{height:46vw}.packs.three .art.photo{height:auto}.packs .art.photo img{width:60%}}
 
+/* real-looking books: the standing mockups (img/mockups), cropped to the book by tools/home.py */
+.bm{display:block;overflow:hidden;position:relative}
+.bm img{display:block;max-width:none;width:var(--iw);margin-left:var(--il);margin-top:var(--it)}
+.bm.flat img{width:100%;margin:0}
+.minis .bm{width:44px}.minis .bm img{height:auto;object-fit:fill}
+.minis a{grid-template-columns:44px 1fr auto}
+.row .bm{width:56px}.row .bm img{height:auto;object-fit:fill}
+/* shelf: every book in the same 700x800 window of its mockup, so sizes stay true to scale */
+.bk{grid-template-rows:auto}
+.bk .cv.mock{display:block;position:relative;aspect-ratio:7/8}
+.bk .cv.mock img{position:absolute;z-index:1;max-width:none;max-height:none;width:142.857%;left:-21.43%;top:-12.5%;box-shadow:none;pointer-events:none}
+.bk .cv.mock::after{content:"";position:absolute;z-index:0;top:92.75%;height:12px;left:calc(var(--g) / -2 - 1px);right:calc(var(--g) / -2 - 1px);background:var(--ink)}
+.bk:hover .cv.mock img{transform:translateY(-6px)}
+.books.four{--g:clamp(24px,3vw,48px)}
+.books.four::before{display:none}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -377,7 +391,7 @@ footer.site .legal a{text-decoration:underline}
 <section class="hero" aria-labelledby="heroT">
   <figure class="shot">
     <img src="/img/shop/metallic-brush-pens-hover.jpg" alt="Lettering ‘Brainstorm ideas’ in gold with a Mazo Moon metallic brush pen" width="800" height="800" fetchpriority="high">
-    <a class="book" href="/products/little-everyday-magic/"><img src="/desk/img/journals/little-everyday-magic.jpg" alt="A Little Everyday Magic, a colouring book for adults" width="720" height="934"></a>
+    <a class="book" href="/products/little-everyday-magic/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/little-everyday-magic.webp" alt="A Little Everyday Magic, a colouring book for adults" loading="lazy"></span></a>
     <figcaption><a href="/products/metallic-brush-pens/">Metallic Brush Pens</a>, £7.99 and <a href="/products/little-everyday-magic/">A Little Everyday Magic</a>, £11.99</figcaption>
   </figure>
   <div class="words">
@@ -401,7 +415,7 @@ footer.site .legal a{text-decoration:underline}
       <p>Something to write in, colour, create or stick absolutely everywhere. Start with whatever takes your fancy.</p>
     </div>
     <div class="cg">
-      <div class="c-jo"><a href="/journals/"><span class="im"><img src="/img/year-of-being-8.jpg" alt="" loading="lazy"><img src="/img/our-journey-together.jpg" alt="" loading="lazy"><img src="/img/little-words.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Journals</h3><span>For memories worth keeping, books worth remembering and thoughts worth writing down.</span></span></a></div>
+      <div class="c-jo"><a href="/journals/"><span class="im"><span class="stand"><img src="/img/mockups/year-of-being-8.webp" alt="" loading="lazy" width="1000" height="1000"><img src="/img/mockups/our-journey-together.webp" alt="" loading="lazy" width="1000" height="1000"><img src="/img/mockups/little-words.webp" alt="" loading="lazy" width="1000" height="1000"></span></span><span class="tx"><h3>Journals</h3><span>For memories worth keeping, books worth remembering and thoughts worth writing down.</span></span></a></div>
       <div class="c-st"><a href="/stickers/"><span class="im"><img src="/img/sales/dark-romance-stickers/02.jpg" alt="" loading="lazy" style="object-position:50% 40%"></span><span class="tx"><h3>Stickers</h3><span>Bookish, spooky, colourful and occasionally a little dramatic. Find the ones that feel like you.</span></span></a></div>
       <div class="c-pe"><a href="/pens/"><span class="im"><img src="/img/shop/needle-pens-hover.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Pens</h3><span>Fine lines, metallic lettering and colourful patterns. Because ordinary pens can be rather boring.</span></span></a></div>
       <div class="c-co"><a href="/colouring/"><span class="im"><img src="/img/inside-cup-of-somewhere-else.jpg" alt="" loading="lazy"></span><span class="tx"><h3>Colouring books</h3><span>From cosy cafés to bookish hideaways. Pick your colours and forget about your to-do list for a bit.</span></span></a></div>
@@ -419,10 +433,10 @@ footer.site .legal a{text-decoration:underline}
     </div>
     <div class="shelfx">
       <ul class="books four">
-        <li><a class="bk" href="/products/my-literary-wonderland/"><span class="cv"><img src="/desk/img/journals/my-literary-wonderland.jpg" alt="My Literary Wonderland cover" loading="lazy"></span><span class="talk">A reading journal for 100 books.</span><span class="nm">My Literary Wonderland</span><span class="ds">A reading journal for 100 books, with space to remember the stories, characters and moments that stayed with you.</span><span class="pr">£9.99</span></a></li>
-        <li><a class="bk" href="/products/cosy-little-lines/"><span class="cv"><img src="/desk/img/journals/cosy-little-lines.jpg" alt="Cosy Little Lines cover" loading="lazy"></span><span class="talk">Forty kawaii doodle pages to trace, then colour.</span><span class="nm">Cosy Little Lines</span><span class="ds">40 cute doodle pages to trace, colour and make your own. No artistic qualifications required.</span><span class="pr">£8.99</span></a></li>
-        <li><a class="bk" href="/products/storymakers-theme-park/"><span class="cv"><img src="/img/storymakers-theme-park.jpg" alt="The Storymaker’s Theme Park Book cover" loading="lazy"></span><span class="talk">Six theme parks to design, start to finish.</span><span class="nm">The Storymaker’s Theme Park Book</span><span class="ds">Six theme parks to dream up and design. From the first ride to the final attraction, every decision is theirs.</span><span class="pr">£9.59</span></a></li>
-        <li><a class="bk" href="/products/just-one-more-chapter/"><span class="cv"><img src="/desk/img/journals/just-one-more-chapter.jpg" alt="Just One More Chapter cover" loading="lazy"></span><span class="talk">Forty bookish places to colour.</span><span class="nm">Just One More Chapter</span><span class="ds">40 bookish places to colour, from dreamy reading corners to cosy little escapes.</span><span class="pr">£11.99</span></a></li>
+        <li><a class="bk" href="/products/my-literary-wonderland/"><span class="cv mock"><img src="/img/mockups/my-literary-wonderland.webp" alt="My Literary Wonderland cover" loading="lazy" width="1000" height="1000"></span><span class="talk">A reading journal for 100 books.</span><span class="nm">My Literary Wonderland</span><span class="ds">A reading journal for 100 books, with space to remember the stories, characters and moments that stayed with you.</span><span class="pr">£9.99</span></a></li>
+        <li><a class="bk" href="/products/cosy-little-lines/"><span class="cv mock"><img src="/img/mockups/cosy-little-lines.webp" alt="Cosy Little Lines cover" loading="lazy" width="1000" height="1000"></span><span class="talk">Forty kawaii doodle pages to trace, then colour.</span><span class="nm">Cosy Little Lines</span><span class="ds">40 cute doodle pages to trace, colour and make your own. No artistic qualifications required.</span><span class="pr">£8.99</span></a></li>
+        <li><a class="bk" href="/products/storymakers-theme-park/"><span class="cv mock"><img src="/img/mockups/storymakers-theme-park.webp" alt="The Storymaker’s Theme Park Book cover" loading="lazy" width="1000" height="1000"></span><span class="talk">Six theme parks to design, start to finish.</span><span class="nm">The Storymaker’s Theme Park Book</span><span class="ds">Six theme parks to dream up and design. From the first ride to the final attraction, every decision is theirs.</span><span class="pr">£9.59</span></a></li>
+        <li><a class="bk" href="/products/just-one-more-chapter/"><span class="cv mock"><img src="/img/mockups/just-one-more-chapter.webp" alt="Just One More Chapter cover" loading="lazy" width="1000" height="1000"></span><span class="talk">Forty bookish places to colour.</span><span class="nm">Just One More Chapter</span><span class="ds">40 bookish places to colour, from dreamy reading corners to cosy little escapes.</span><span class="pr">£11.99</span></a></li>
       </ul>
     </div>
     <p class="more"><a class="btn line" href="/shop/">Browse all books</a></p>
@@ -448,8 +462,8 @@ footer.site .legal a{text-decoration:underline}
     <div class="forbook">
       <h3>For the book-obsessed.</h3>
       <ul>
-        <li><a class="row" href="/products/my-literary-wonderland/"><img src="/desk/img/journals/my-literary-wonderland.jpg" alt="" loading="lazy"><span class="n">My Literary Wonderland<small>Keep track of the books you’ve loved, the characters you’ve fallen for and the endings you’re still recovering from.</small></span><span class="p">£9.99</span></a></li>
-        <li><a class="row" href="/products/dark-romance-stickers/"><img src="/img/sales/dark-romance-stickers/01.jpg" alt="" loading="lazy"><span class="n">Dark Romance Reader Stickers<small>For readers who appreciate red flags, fictional villains and a dangerously long TBR.</small></span><span class="p">£7.99</span></a></li>
+        <li><a class="row" href="/products/my-literary-wonderland/"><span class="bm" style="aspect-ratio:378/549;--iw:264.55%;--il:-80.42%;--it:-77.51%"><img src="/img/mockups/my-literary-wonderland.webp" alt="" loading="lazy"></span><span class="n">My Literary Wonderland<small>Keep track of the books you’ve loved, the characters you’ve fallen for and the endings you’re still recovering from.</small></span><span class="p">£9.99</span></a></li>
+        <li><a class="row" href="/products/dark-romance-stickers/"><span class="bm flat"><img src="/img/sales/dark-romance-stickers/01.jpg" alt="" loading="lazy"></span><span class="n">Dark Romance Reader Stickers<small>For readers who appreciate red flags, fictional villains and a dangerously long TBR.</small></span><span class="p">£7.99</span></a></li>
       </ul>
     </div>
   </div>
@@ -471,11 +485,11 @@ footer.site .legal a{text-decoration:underline}
       <p>The prompts and layouts are ready. The ideas are entirely theirs.</p>
       <p>Made for children aged 6–12 who’d rather create the adventure than follow someone else’s.</p>
       <ul class="minis">
-        <li><a href="/products/storymakers-comic/"><img src="/img/storymakers-comic.jpg" alt="" loading="lazy"><span class="n">The Storymaker’s Comic Book<small>Twelve comics to create. Their characters, their dialogue, their plot twists.</small></span><span class="p">£9.59</span></a></li>
-        <li><a href="/products/storymakers-football-club/"><img src="/img/storymakers-football-club.jpg" alt="" loading="lazy"><span class="n">The Storymaker’s Football Club Book<small>Six football clubs to invent, from the team name and kit to the players and stadium.</small></span><span class="p">£9.59</span></a></li>
-        <li><a href="/products/storymakers-video-game/"><img src="/img/storymakers-video-game.jpg" alt="" loading="lazy"><span class="n">The Storymaker’s Video Game Book<small>Six video games to dream up, with worlds, characters and adventures to design.</small></span><span class="p">£9.59</span></a></li>
-        <li><a href="/products/storymakers-theme-park/"><img src="/img/storymakers-theme-park.jpg" alt="" loading="lazy"><span class="n">The Storymaker’s Theme Park Book<small>Six theme parks to build on paper. Rides, attractions, layouts and everything in between.</small></span><span class="p">£9.59</span></a></li>
-        <li><a href="/products/storymakers-video-channel/"><img src="/img/storymakers-video-channel.jpg" alt="" loading="lazy"><span class="n">The Storymaker’s Video Channel Book<small>Six video channels to create, plan and design. All the fun of being a creator, starting on paper.</small></span><span class="p">£9.59</span></a></li>
+        <li><a href="/products/storymakers-comic/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/storymakers-comic.webp" alt="" loading="lazy"></span><span class="n">The Storymaker’s Comic Book<small>Twelve comics to create. Their characters, their dialogue, their plot twists.</small></span><span class="p">£9.59</span></a></li>
+        <li><a href="/products/storymakers-football-club/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/storymakers-football-club.webp" alt="" loading="lazy"></span><span class="n">The Storymaker’s Football Club Book<small>Six football clubs to invent, from the team name and kit to the players and stadium.</small></span><span class="p">£9.59</span></a></li>
+        <li><a href="/products/storymakers-video-game/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/storymakers-video-game.webp" alt="" loading="lazy"></span><span class="n">The Storymaker’s Video Game Book<small>Six video games to dream up, with worlds, characters and adventures to design.</small></span><span class="p">£9.59</span></a></li>
+        <li><a href="/products/storymakers-theme-park/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/storymakers-theme-park.webp" alt="" loading="lazy"></span><span class="n">The Storymaker’s Theme Park Book<small>Six theme parks to build on paper. Rides, attractions, layouts and everything in between.</small></span><span class="p">£9.59</span></a></li>
+        <li><a href="/products/storymakers-video-channel/"><span class="bm" style="aspect-ratio:520/712;--iw:192.31%;--il:-45.19%;--it:-25.00%"><img src="/img/mockups/storymakers-video-channel.webp" alt="" loading="lazy"></span><span class="n">The Storymaker’s Video Channel Book<small>Six video channels to create, plan and design. All the fun of being a creator, starting on paper.</small></span><span class="p">£9.59</span></a></li>
       </ul>
       <a class="btn line" href="/create/">Explore the Storymaker’s books</a>
     </div>

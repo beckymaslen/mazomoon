@@ -8,6 +8,7 @@ Markers in src/home.html:
   <!--book:slug-->    a cover standing on the bookshop shelf, with a handwritten shelf note, name and price
   <!--pic:slug:/img/x.jpg-->  a product photo with its name and price under it
   <!--row:slug|text-->  a small row (thumbnail, name, Rebecca's line, price) for the Reading Corner picks
+  <!--bookimg:slug|alt-->  the book as a real-looking standing book (img/mockups), cropped to the book
   <!--price:slug-->   just the price
   Markers for book, mini, pic and row take "|your own line" at the end to replace the product's short line.
   <!--featured-->     the newest review, large, with its Pinterest picture and excerpt
@@ -19,6 +20,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MOCK_KEYS = {'little-words-archive': 'little-words', 'year-of-being': 'year-of-being-8'}
 e = lambda t: html.escape(str(t or ''), quote=True)
 
 
@@ -31,6 +33,28 @@ def product(slug):
 
 def price(p):
     return f'£{float(p["price"]):.2f}' if p.get('price') else ''
+
+
+def mock_path(slug):
+    """The standing-book mockup (img/mockups/<key>.webp, 1000x1000, cut out, every book on the same floor line), or ''."""
+    key = MOCK_KEYS.get(slug, slug)
+    return f'/img/mockups/{key}.webp' if os.path.exists(os.path.join(ROOT, 'img', 'mockups', key + '.webp')) else ''
+
+
+def book_img(slug, alt='', cls='bm'):
+    """A real-looking book: the mockup cropped tight to the book (spine edge and pages included).
+    Falls back to the flat cover when there is no mockup yet."""
+    p = product(slug)
+    src = mock_path(slug)
+    if not src:
+        img = (p.get('hero') or [''])[0]
+        return f'<span class="{cls} flat"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>'
+    from PIL import Image
+    a = Image.open(os.path.join(ROOT, src.lstrip('/'))).split()[-1].point(lambda v: 255 if v > 250 else 0)
+    l, t, r, b = a.getbbox()
+    w, h = r - l, b - t
+    style = f'aspect-ratio:{w}/{h};--iw:{100000 / w:.2f}%;--il:{-100 * l / w:.2f}%;--it:{-100 * t / w:.2f}%'
+    return f'<span class="{cls}" style="{style}"><img src="{e(src)}" alt="{e(alt)}" loading="lazy"></span>'
 
 
 def tile(slug):
@@ -52,7 +76,8 @@ def cover(slug):
 def mini(slug, text=None):
     p = product(slug)
     img, alt = (p.get('hero') or ['', ''])[:2]
-    return (f'<li><a href="/products/{e(slug)}/"><img src="{e(img)}" alt="" loading="lazy">'
+    pic = book_img(slug) if p.get('kind') == 'book' else f'<img src="{e(img)}" alt="" loading="lazy">'
+    return (f'<li><a href="/products/{e(slug)}/">{pic}'
             f'<span class="n">{e(p["name"])}<small>{e(text or p.get("card"))}</small></span><span class="p">{price(p)}</span></a></li>')
 
 
@@ -72,14 +97,17 @@ def book(slug, text=None):
     p = product(slug)
     img, alt = (p.get('hero') or ['', ''])[:2]
     ds = f'<span class="ds">{e(text)}</span>' if text else ''
-    return (f'<li><a class="bk" href="/products/{e(slug)}/"><span class="cv"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>'
+    m = mock_path(slug)
+    cv = (f'<span class="cv mock"><img src="{e(m)}" alt="{e(alt)}" loading="lazy" width="1000" height="1000"></span>' if m
+          else f'<span class="cv"><img src="{e(img)}" alt="{e(alt)}" loading="lazy"></span>')
+    return (f'<li><a class="bk" href="/products/{e(slug)}/">{cv}'
             f'<span class="talk">{e(p.get("card"))}</span><span class="nm">{e(p["name"])}</span>{ds}<span class="pr">{price(p)}</span></a></li>')
 
 
 def row(slug, text=None):
     p = product(slug)
     img = (p.get('hero') or [''])[0]
-    return (f'<a class="row" href="/products/{e(slug)}/"><img src="{e(img)}" alt="" loading="lazy">'
+    return (f'<a class="row" href="/products/{e(slug)}/">{book_img(slug)}'
             f'<span class="n">{e(p["name"])}<small>{e(text or p.get("card"))}</small></span><span class="p">{price(p)}</span></a>')
 
 
@@ -130,4 +158,5 @@ def fill(src, posts):
     src = re.sub(r'<!--pic:([\w-]+):([^>|]+?)(?:\|([^>]*?))?-->', lambda m: pic(m.group(1), m.group(2), m.group(3)), src)
     src = re.sub(r'<!--price:([\w-]+)-->', lambda m: price(product(m.group(1))), src)
     src = src.replace('<!--featured-->', featured(posts), 1)
+    src = re.sub(r'<!--bookimg:([\w-]+)(?:\|([^>]*?))?-->', lambda m: book_img(m.group(1), m.group(2) or ''), src)
     return src.replace('<!--hello-->', hello(), 1)
