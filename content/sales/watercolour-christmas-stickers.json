@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · matte pvc vinyl · 3 to 6 cm",
  "hero": [
-  "/img/sales/watercolour-christmas-stickers/01.jpg",
-  "The watercolour Christmas sticker pack"
+  "/img/mockups/stickers/watercolour-christmas-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Christmas decorations can be very loud",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/watercolour-christmas-stickers/01.jpg",
+   "The watercolour Christmas sticker pack"
+  ],
   [
    "/img/sales/watercolour-christmas-stickers/02.jpg",
    "A watercolour Christmas, sticker by sticker"

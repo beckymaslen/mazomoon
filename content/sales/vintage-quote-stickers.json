@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · 4 to 7 cm",
  "hero": [
-  "/img/sales/vintage-quote-stickers/01.jpg",
-  "Vintage Quote Stickers in sepia and cream"
+  "/img/mockups/stickers/vintage-quote-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Bright stickers don’t suit every page",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/vintage-quote-stickers/01.jpg",
+   "Vintage Quote Stickers in sepia and cream"
+  ],
   [
    "/img/sales/vintage-quote-stickers/02.jpg",
    "On a desk with coffee and candlelight"

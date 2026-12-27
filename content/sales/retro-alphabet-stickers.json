@@ -19,8 +19,8 @@
  ],
  "proofbar": "52 stickers · waterproof vinyl · about 2 to 3 cm",
  "hero": [
-  "/img/sales/retro-alphabet-stickers/01.jpg",
-  "The retro alphabet stickers"
+  "/img/mockups/stickers/retro-alphabet-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Random letter packs never have the letter you need",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/retro-alphabet-stickers/01.jpg",
+   "The retro alphabet stickers"
+  ],
   [
    "/img/sales/retro-alphabet-stickers/02.jpg",
    "Letters on a laptop"

@@ -19,8 +19,8 @@
  ],
  "proofbar": "50 stickers · waterproof material · about 5 cm",
  "hero": [
-  "/img/sales/sarcastic-stickers/01.jpg",
-  "The full pack of sarcastic stickers"
+  "/img/mockups/stickers/sarcastic-funny-stickers.jpg",
+  "A selection of stickers from the pack"
  ],
  "problem": {
   "h": "Some days you cannot say it out loud",
@@ -55,6 +55,10 @@
   ]
  },
  "gallery": [
+  [
+   "/img/sales/sarcastic-stickers/01.jpg",
+   "The full pack of sarcastic stickers"
+  ],
   [
    "/img/sales/sarcastic-stickers/02.jpg",
    "A handful of funny stickers"
