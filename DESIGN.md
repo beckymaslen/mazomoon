@@ -28,10 +28,10 @@ backgrounds. Porcelain `#FAF9F7` and Faded Blush `#F3EAED` from the first round 
 - Headlines: Cormorant Garamond 500, sentence case. Jost 500 for some headings, so the page
   doesn't repeat one hierarchy everywhere.
 - Body and interface: Jost 400/500, 17px body on desktop, never below 15px.
-- Caveat (handwriting) for the "welcome" signature, bookshop shelf notes and photo captions
-  in Rebecca's own words. Small, rose, sparing.
-- No `01 / NAME` numbered labels or small uppercase kickers above headings. A section's own
-  heading says what it is.
+- Caveat (handwriting) only for the "welcome" signature.
+- No eyebrows of any kind (Becky, 26 Dec): no `01 / NAME` labels, no small uppercase or italic
+  lead-ins above headings. A section's own heading says what it is.
+- No italics: headings, emphasis, subtitles and captions stay upright.
 
 ## Layout: design moments, not sections
 
