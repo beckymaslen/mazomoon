@@ -1784,7 +1784,7 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
     if (s.etsy > 0) stars.push(`Etsy added **${g(s.etsy)}**`);
     if (stars.length) { const x = stars.join(', and '); sent.push(x[0].toUpperCase() + x.slice(1) + '.'); }
     // 5. stock
-    const low = items.filter((i) => num(i, 'u30') > 0 && cover(i) < LEAD).sort((x, y) => cover(x) - cover(y));
+    const low = items.filter((i) => num(i, 'u30') > 0 && !SELL_OUT.has(i.asin) && cover(i) < LEAD).sort((x, y) => cover(x) - cover(y));
     if (low.length) { const nm = brief(low[0].name) || low[0].asin, more = low.length > 1 ? `, and ${low.length - 1} more ${low.length === 2 ? 'is' : 'are'} running low` : ''; sent.push(cover(low[0]) < 1 ? `**${nm}** is out of stock${more}.` : `Stock is running low on **${nm}**${more.replace(' running low', '')}.`); }
     else if (items.length) sent.push('Stock looks healthy everywhere.');
 
@@ -2320,6 +2320,11 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
     box.append(ol); el.append(box);
   }
   const LEAD = 21;   // Becky's restock lead time in days
+  // Becky 27 Dec 2026: products outside the new range sell out and aren't replaced, so no reorder alerts.
+  // First the 9-pack Gel Pen Sets, then skills cards, Funny Cat + Pink Aesthetic stickers, reading lights, page tabs and satin pillowcases.
+  const SELL_OUT = new Set(['B0HLXJCF7L', 'B0HLWFY56W', 'B0HLXS5CCZ', 'B0HLXNWWLZ', 'B0FQ4596DT', 'B0FY896F8L', 'B0FQKZRVGD', 'B0FQL4SXXD', 'B0FQ48NKCX', 'B0GGC3PWC3', 'B0GGBTB4V9', 'B0GGBX5MP5', 'B0GGC84SN6',
+    'B0FQ4DKYMD', 'B0FQ4BDXBQ', 'B0FQ4BLV6R', 'B0FQ49XL7B', 'B0FQ4BC9B6', 'B0FQ4BZM2S', 'B0FQ4CSSJT', 'B0FQ49FYQV', 'B0FQ4CG6JX', 'B0FQ4BDXBR',
+    'B0FQ4C7F22', 'B0FQ49YQZB', 'B0FQ4B5Q5K', 'B0FQ49KCDY', 'B0GNH9PXR3', 'B0FQ4CB8FR', 'B0FQ4BK59Q', 'B0FQ4BLCRV', 'B0FQ49VRTH']);
   function stockPanel() {
     const el = $('kpStock'), sub = $('kpStockSub'); el.replaceChildren();
     const items = stock && Array.isArray(stock.items) ? stock.items : [];
@@ -2334,7 +2339,7 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
     const tone = (left) => left < LEAD ? 'low' : left < LEAD + 7 ? 'mid' : '';
     const toneCol = (t) => t === 'low' ? 'var(--warn)' : t === 'mid' ? 'var(--ads)' : 'var(--total)';
     // reorder strip: everything under lead time + a week, most urgent first
-    const urgent = sold.map((i) => Object.assign({ i }, cover(i))).filter((c) => c.left < LEAD + 7).sort((x, y) => x.left - y.left);
+    const urgent = sold.map((i) => Object.assign({ i }, cover(i))).filter((c) => c.left < LEAD + 7 && !SELL_OUT.has(c.i.asin)).sort((x, y) => x.left - y.left);
     if (urgent.length) {
       const hd = h('div', 'rank'); hd.append(h('h3', null, `Reorder soon · ${urgent.length}`)); el.append(hd);
       const strip = h('div', 'reorder');
