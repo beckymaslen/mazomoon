@@ -2,16 +2,15 @@
  "slug": "little-words-archive",
  "name": "The Little Words Archive",
  "asin": "B0GMH7FGRF",
- "hardcover": "B0GMCNFFRL",
- "price": 13.19,
+ "price": 9.95,
  "kind": "book",
  "group": "journals",
  "order": 60,
  "pages_count": 102,
- "buy_label": "Paperback on Amazon",
+ "buy_label": "Buy on Amazon",
  "label": "Keepsake journal for the things children say",
  "title": "The Little Words Archive: keepsake journal for funny things kids say | Mazo Moon",
- "description": "A keepsake journal for remembering the funny, wise and wonderful things children say. Paperback or hardcover, 102 pages, 6 × 9 in. By Mazo Moon.",
+ "description": "A keepsake journal for remembering the funny, wise and wonderful things children say. Paperback, 102 pages, 6 × 9 in. By Mazo Moon.",
  "card": "The things they say, kept safe.",
  "h1": "The things they say, <em>kept safe</em>",
  "lead": "A keepsake journal for remembering the funny, wise and wonderful words children say.",
@@ -20,7 +19,7 @@
   "For grandparents who want to remember every “pasghetti”",
   "For a baby shower, a first birthday or a christening gift"
  ],
- "proofbar": "102 pages · paperback or hardcover",
+ "proofbar": "102 pages · paperback",
  "hero": [
   "/img/little-words.jpg",
   "The Little Words Archive cover"
@@ -108,7 +107,7 @@
  "specs": [
   [
    "Formats",
-   "Paperback or hardcover"
+   "Paperback"
   ],
   [
    "Pages",
@@ -128,22 +127,17 @@
   ]
  ],
  "decision": {
-  "h": "Paperback or hardcover, it’s your choice",
-  "price_note": "paperback, at the time of writing",
+  "h": "A paperback to fill in and keep",
+  "price_note": "at the time of writing",
   "points": [
-   "The paperback is lighter and easy to keep in a kitchen drawer.",
-   "The hardcover is sturdier, a good choice for a gift or a book meant to last years.",
-   "Both have exactly the same pages, printed and delivered by Amazon."
+   "A light paperback, easy to fill in at the kitchen table or take on holiday.",
+   "Printed and delivered by Amazon, with Amazon’s usual returns."
   ]
  },
  "faq": [
   [
    "What age is it for?",
    "It’s for the grown-up to fill in, from the first words in toddlerhood right through the funny things primary school children come out with."
-  ],
-  [
-   "Should I choose the paperback or the hardcover?",
-   "The pages are the same. Choose hardcover for a gift or if you want it to last on a shelf for years, and paperback if you’d like it lighter and a little cheaper."
   ],
   [
    "Is it a good baby shower gift?",
@@ -170,7 +164,7 @@
  "luxe": {
   "word": "WORDS",
   "specs": [
-   "6 × 9 in · Paperback or hardcover",
+   "6 × 9 in · Paperback",
    "102 pp"
   ],
   "strip": [
