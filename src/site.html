@@ -317,18 +317,9 @@ button.pill:hover{border-color:var(--border-strong)}
 .pill.go.show{transform:none;opacity:1}
 @media (max-width:820px){.play{grid-template-columns:1fr;gap:28px;padding-block:28px 40px}.board{height:min(118vw,520px)}}
 
-/* reminder band */
-.band{overflow:hidden;background:var(--surface-sunken);border-block:1px solid var(--hairline);padding-block:18px}
-.band-track{display:flex;width:max-content;animation:mmBand 48s linear infinite}
-.band:hover .band-track{animation-play-state:paused}
-.band span{font:500 clamp(22px,2.6vw,32px)/1.2 var(--display);white-space:nowrap;padding-inline:22px;color:var(--text)}
-.band span i{font-style:normal;color:var(--accent);font-size:.6em;vertical-align:middle;padding-left:44px}
-@keyframes mmBand{to{transform:translateX(-50%)}}
 /* review fixes */
 .hint-m{display:none}
 .scrollcue{display:none}
-.band{cursor:pointer}
-.band.paused .band-track{animation-play-state:paused}
 .chips{position:sticky;top:calc(var(--hdr,72px) + 8px);z-index:5;background:var(--surface);padding-block:10px;margin-top:-10px}
 @media (max-width:820px){
   .hint-d{display:none}.hint-m{display:flex;margin-top:-12px}
@@ -554,7 +545,6 @@ footer.site .giant .wordmark{width:100%;max-width:none;background:var(--text-on-
 footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 @media (prefers-reduced-motion:reduce){
-  .band-track{animation:none}
   .stk,.journal,.spine,.card .art,.turn{transition:none!important}
   .colourin{height:auto}.colourin .sticky{position:static}
   .floaty img{animation:none}
@@ -620,7 +610,6 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
     <p class="hint hint-m"><span class="star">✦</span> Drag a sticker onto the journal to give it a little personality.</p>
   </div>
 
-  <div class="band" aria-hidden="true"><div class="band-track"><span>Make a little space for you<i>✦</i></span><span>One page at a time<i>✦</i></span><span>Little reminders, everyday spaces<i>✦</i></span><span>The kettle's on<i>✦</i></span><span>Make a little space for you<i>✦</i></span><span>One page at a time<i>✦</i></span><span>Little reminders, everyday spaces<i>✦</i></span><span>The kettle's on<i>✦</i></span></div></div>
 
   <div class="wrap sec-tight">
     <div class="sec-head">
@@ -1429,7 +1418,6 @@ if(!reduce && matchMedia('(hover:hover)').matches){
 }
 
 /* moving banner: tap or click to pause */
-document.querySelectorAll('.band').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('paused')));
 
 /* bookshelf: Rebecca's reading list, one spine per series */
 (function(){

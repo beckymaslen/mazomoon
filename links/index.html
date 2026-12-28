@@ -39,7 +39,7 @@ a{color:inherit}
   clip-path:inset(-10% 100% -10% 0);animation:write 1.4s .2s cubic-bezier(.55,0,.35,1) forwards}
 @keyframes write{to{clip-path:inset(-10% 0 -10% 0)}}
 .tag{position:absolute;left:0;right:0;top:184px;text-align:center;font:500 21px/28px var(--display);color:var(--muted);opacity:0;animation:fade .8s 1.4s forwards}
-.where{position:absolute;left:0;right:0;top:218px;text-align:center;font:500 11px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);opacity:0;animation:fade .8s 1.6s forwards}
+.where{position:absolute;left:0;right:0;top:218px;text-align:center;font:400 15px/20px var(--sans);color:var(--muted);opacity:0;animation:fade .8s 1.6s forwards}
 @keyframes fade{to{opacity:1}}
 .stk{position:absolute;left:0;top:0;width:var(--w);padding:0;border:0;background:none;cursor:grab;touch-action:none;
   transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s,1));transition:transform .5s cubic-bezier(.3,1.45,.5,1);
@@ -48,9 +48,9 @@ a{color:inherit}
 .stk.drag{cursor:grabbing;transition:none;--s:1.12}
 .stk.drag img{filter:drop-shadow(0 12px 14px rgba(38,35,35,.22))}
 @keyframes pop{from{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(0)}}
-.hint{text-align:center;font-size:12px;line-height:18px;color:var(--muted);margin:10px 0 0}
+.hint{text-align:center;font-size:14px;line-height:20px;color:var(--muted);margin:10px 0 0}
 .sec{margin:0 0 30px}
-.sec>h2,.rem h2,.shelf h2{font:500 11px/16px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px;text-align:center}
+.sec>h2,.rem h2,.shelf h2{font:500 22px/28px var(--display);color:var(--text);margin:0 0 12px;text-align:center}
 
 /* featured: matches the latest post (?f=key) */
 .feat{display:flex;align-items:center;gap:16px;padding:14px 16px;margin:0 0 30px;background:var(--feature);color:var(--on-feature);text-decoration:none;
@@ -58,7 +58,7 @@ a{color:inherit}
 .feat:hover,.feat:focus-visible{transform:translateY(-3px)}
 .feat img{flex:none;width:92px;height:92px;object-fit:cover;background:var(--paper)}
 .feat img.cover{object-fit:contain;padding:4px 0}
-.feat .k{display:block;font:500 10px/14px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--honey)}
+.feat .k{display:block;font:500 14px/18px var(--sans);color:var(--honey)}
 .feat b{display:block;font:600 22px/26px var(--display);margin:2px 0}
 .feat small{display:block;font-size:13px;line-height:18px;color:rgba(255,255,255,.82)}
 .feat .go{display:inline-block;margin-top:8px;font:500 13px/18px var(--sans);border-bottom:1px solid currentColor}
