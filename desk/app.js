@@ -17,22 +17,24 @@ const SCENE = {
     puzzle:[[398,676],[556,668],[574,752],[382,762]], piece:[[592,706],[624,701],[630,729],[596,735]],
     book:{ body:[[398,487],[586,486],[589,512],[580,641],[562,652],[331,653],[319,641],[316,616],[388,488]],
       pages:[[323,617],[556,615],[556,642],[325,644]], side:[[556,615],[561,606],[563,639],[556,642]], ribbon:[[337,630],[352,631],[339,677],[325,676]] },
+    radio:[76.2,39.6,10.7],
     hot: {
       laptop:[78,51,22,18.5,'in'], journal:[20,56,18,20], books:[39,34,19.5,20], lamp:[81,9,18,41.5,'in'], mug:[64,41,12.5,15.5],
-      notebook:[39,58,30.5,16.5,'in'], stickers:[3,65,16.5,14], puzzle:[25,77,15.5,12,'in'], pens:[15,42,7.5,13], envelope:[57,77.5,18.5,14,'in'], scrapbook:[76,71,23,20,'in'] } },
+      notebook:[39,58,30.5,16.5,'in'], stickers:[3,65,16.5,14], puzzle:[25,77,15.5,12,'in'], pens:[15,42,7.5,13], envelope:[57,77.5,18.5,14,'in'], scrapbook:[76,71,23,20,'in'], radio:[76.2,39.6,10.7,12.6] } },
   phone: { day:'/desk/img/scene/day-phone.webp', night:'/desk/img/scene/night-phone.webp', steam:[73.8,40.5,13], size:[788,1400], nb:.6,
     cover:[[23,606],[207,580],[287,727],[66,766]], shade:[13,576,280,257],
     spines:[[[142,410],[350,433],[350,461],[142,437]],[[136,442],[348,467],[348,495],[136,470]],[[136,474],[346,500],[346,524],[136,498]]],
     puzzle:[[205,1138],[392,1122],[416,1240],[214,1258]], piece:[[432,1262],[466,1255],[474,1284],[438,1292]],
     book:{ body:[[15,607],[26,598],[207,578],[214,581],[289,728],[291,744],[281,752],[70,793],[60,787],[17,624]],
       pages:[[66,766],[276,735],[279,753],[69,782]], side:[[276,735],[287,728],[289,743],[279,753]], ribbon:[[84,769],[96,768],[110,828],[99,831]] },
+    radio:[54.3,31.1,19.3],
     hot: {
       lamp:[1,6,36,20], books:[16,26.5,37,12], journal:[2,41,35,16], mug:[63,38,21,12], pens:[85,33,14,16,'rt'],
-      notebook:[38,50.5,53,16.5], stickers:[0,62,30,15,'l'], envelope:[31,68,29,10.5], puzzle:[31,79,26,9], scrapbook:[61,69,38,24] } }
+      notebook:[38,50.5,53,16.5], stickers:[0,62,30,15,'l'], envelope:[31,68,29,10.5], puzzle:[31,79,26,9], scrapbook:[61,69,38,24], radio:[54.3,31.1,19.3,7.2] } }
 };
 const PRI = ['laptop', 'journal', 'books'];
 // shorter labels on a phone, so neighbours don't run into each other
-const PHONE_LAB = { mug:'Becky’s desk', pens:'Pens', stickers:'Stickers', envelope:'Letters', puzzle:'Moon & stars', notebook:'Doodle', scrapbook:'My story', lamp:'Day or moonlight' };
+const PHONE_LAB = { mug:'Becky’s desk', pens:'Pens', stickers:'Stickers', envelope:'Letters', puzzle:'Moon & stars', notebook:'Doodle', scrapbook:'My story', lamp:'Day or moonlight', radio:'Stories' };
 const OBJ = {
   journal:  ['Journals & colouring', 'Journals'],
   books:    ['The Reading Corner', 'Reading Corner'],
@@ -44,7 +46,8 @@ const OBJ = {
   notebook: ['Try a little doodle', 'Doodle'],
   pens:     ['Pens & stationery', 'Pens'],
   scrapbook:['My story', 'Story'],
-  puzzle:   ['Moon & stars game', 'Puzzle']
+  puzzle:   ['Moon & stars game', 'Puzzle'],
+  radio:    ['Bedtime stories radio', 'Radio']
 };
 
 const root = document.documentElement, room = $('#room'), stage = $('#stage'), layer = $('#layer');
@@ -66,6 +69,7 @@ function build(){
   const loadNight = ensureNight = () => { if ($('#imgN').getAttribute('src') !== S.night) { $('#imgN').src = S.night; document.querySelector('.blur.n').style.backgroundImage = `url(${S.night})`; } };
   if (root.classList.contains('night')) loadNight(); else $('#imgD').addEventListener('load', () => setTimeout(loadNight, 1500), { once: true });
   document.querySelector('.blur.d').style.backgroundImage = `url(${day})`;
+  const rd = $('#radio'); rd.style.cssText = `--x:${S.radio[0]}%;--y:${S.radio[1]}%;--w:${S.radio[2]}%`;
   const st = $('#steam'); st.style.cssText = `--x:${S.steam[0]}%;--y:${S.steam[1]}%;--w:${S.steam[2]}%`;
   // the shop, the journals and the Reading Corner lead; the little activities have quieter labels
   $('#hots').innerHTML = Object.entries(S.hot).map(([k,[x,y,w,h,lp]]) =>
@@ -132,7 +136,7 @@ function openObj(k, el){
   if (k === 'lamp') { toggleLamp(); return; }
   lastOpener = el || null; push(el); room.classList.add('soft');
   const run = () => ({ journal:openJournals, books:openLibrary, laptop:openShop, mug:openMug, envelope:openLetter,
-    stickers:openStickers, notebook:openDoodle, pens:f=>{ shopCat='pens'; openShop(f); }, scrapbook:openStory, puzzle:openPuzzle }[k] || openShop)(el);
+    stickers:openStickers, notebook:openDoodle, radio:openRadio, pens:f=>{ shopCat='pens'; openShop(f); }, scrapbook:openStory, puzzle:openPuzzle }[k] || openShop)(el);
   reduce || layout !== 'desk' ? run() : setTimeout(run, 380);
 }
 
@@ -673,6 +677,78 @@ function openMug(){
   slip.showModal();
 }
 
+/* ---------- the little radio: Mazo Moon Bedtime Stories, read live from the podcast feed on RSS.com ----------
+   New episodes appear on their own: the feed is fetched each time the radio is opened (RSS.com allows this from any site). */
+const POD = { feed: 'https://media.rss.com/mazomoon/feed.xml', page: 'https://rss.com/podcasts/mazomoon', eps: null, info: null, cur: -1 };
+const audio = $('#podAudio'), onair = $('#onair');
+const ICON = { play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z" fill="currentColor"/></svg>' };
+const mmss = t => { t = Math.max(0, Math.round(+t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2,'0')}:${sec}` : `${m}:${sec}`; };
+const textOf = html => { const d = new DOMParser().parseFromString('<body>' + (html || ''), 'text/html'); d.body.querySelectorAll('a[href*="/voicemail"]').forEach(x => (x.closest('p') || x).remove());   // RSS.com adds a voicemail plug to each episode
+  return [...d.body.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).concat(d.body.querySelector('p') ? [] : [d.body.textContent.trim()]).filter(Boolean); };
+function loadFeed(){
+  if (POD.eps) return Promise.resolve();
+  return fetch(POD.feed, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(x => {
+    const doc = new DOMParser().parseFromString(x, 'application/xml'), IT = 'http://www.itunes.com/dtds/podcast-1.0.dtd';
+    const ch = doc.querySelector('channel'); if (!ch) throw 0;
+    const it = (el, n) => el.getElementsByTagNameNS(IT, n)[0];
+    POD.info = { title: ch.querySelector(':scope > title')?.textContent || 'Mazo Moon Bedtime Stories',
+      about: textOf(ch.querySelector(':scope > description')?.textContent), image: it(ch, 'image')?.getAttribute('href') || '' };
+    POD.eps = [...doc.querySelectorAll('item')].map(i => ({ title: i.querySelector('title')?.textContent || 'Story',
+      src: i.querySelector('enclosure')?.getAttribute('url') || '', date: new Date(i.querySelector('pubDate')?.textContent || ''),
+      dur: +(it(i, 'duration')?.textContent || 0), image: it(i, 'image')?.getAttribute('href') || POD.info.image,
+      text: textOf(i.querySelector('description')?.textContent) })).filter(e => /^https:\/\//.test(e.src));
+  });
+}
+function epHtml(e, i){
+  const on = i === POD.cur, playing = on && !audio.paused, d = isNaN(e.date) ? '' : e.date.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+  return `<li class="ep${on ? ' playing' : ''}" data-i="${i}">
+    <div class="thumb">${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : ''}<button class="pbtn" type="button" data-play="${i}" aria-label="${playing ? 'Pause' : 'Play'} ${esc(e.title)}">${playing ? ICON.pause : ICON.play}</button></div>
+    <div><h3>${esc(e.title)}</h3><p class="meta">${[d, e.dur ? Math.round(e.dur / 60) + ' minutes' : ''].filter(Boolean).map(esc).join(' · ')}</p>
+      <p class="clamp">${esc(e.text[0] || '')}</p>
+      ${e.text.length ? `<details><summary>More about this story</summary>${e.text.map(t => `<p>${esc(t)}</p>`).join('')}</details>` : ''}
+      ${on ? `<div class="prog"><span data-t>${mmss(audio.currentTime)}</span><input type="range" min="0" max="${Math.round(audio.duration || e.dur || 0)}" step="1" value="${Math.round(audio.currentTime)}" aria-label="Position in ${esc(e.title)}" data-seek><span>${mmss(audio.duration || e.dur)}</span></div>` : ''}
+    </div></li>`;
+}
+function drawEps(){ const ul = $('#eps'); if (!ul || !POD.eps) return; const f = document.activeElement?.closest?.('#eps [data-play]')?.dataset.play;
+  ul.innerHTML = POD.eps.map(epHtml).join(''); if (f != null) ul.querySelector(`[data-play="${f}"]`)?.focus(); }
+function openRadio(from){
+  showSheet('Bedtime stories', `<h2 class="t">Mazo Moon Bedtime Stories</h2><div id="podBody" style="margin-top:18px"><p class="muted">Tuning in…</p></div>`, '', from);
+  loadFeed().then(() => {
+    const I = POD.info, host = $('#podBody'); if (!host) return;
+    host.innerHTML = `<div class="pod"><div class="art">${I.image ? `<img src="${esc(I.image)}" alt="Mazo Moon Bedtime Stories cover" loading="lazy">` : ''}
+        <p class="small muted" style="margin:0">Little stories, big imaginations. Each one is told twice: once for listening, then again a little slower for drifting off.</p></div>
+      <div><div class="about"><p class="lead">${esc(I.about[0] || '')}</p></div>
+        <ul class="eps" id="eps"></ul>
+        <p class="podlinks"><a class="ext" href="${POD.page}" target="_blank" rel="noopener">All episodes on RSS.com</a><a class="ext" href="${POD.feed}" target="_blank" rel="noopener">Podcast feed for your app</a></p></div></div>`;
+    drawEps();
+  }).catch(() => { const host = $('#podBody'); if (host) host.innerHTML = `<p class="lead">The radio can’t find the signal just now.</p><p><a class="btn" href="${POD.page}" target="_blank" rel="noopener">Listen on RSS.com</a></p>`; });
+}
+function playEp(i){
+  const e = POD.eps && POD.eps[i]; if (!e) return;
+  if (i === POD.cur) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); return; }
+  POD.cur = i; audio.src = e.src; audio.play().catch(() => {});
+  window.mmTrack && mmTrack('podcast_play', { episode_title: e.title });
+  if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: e.title, artist: 'Mazo Moon Bedtime Stories', artwork: e.image ? [{ src: e.image, sizes: '1400x1400' }] : [] });
+}
+function onAirDraw(){
+  const e = POD.eps && POD.eps[POD.cur], playing = !audio.paused;
+  $('#radio').classList.toggle('on', playing);
+  if (!e) { onair.hidden = true; return; }
+  onair.hidden = false;
+  if (!onair.firstChild) onair.innerHTML = `<button class="pbtn" type="button" data-pp></button><button class="t" type="button" data-open><small></small><span></span></button>`;
+  const pp = onair.querySelector('[data-pp]'); pp.innerHTML = playing ? ICON.pause : ICON.play; pp.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the story');
+  onair.querySelector('small').textContent = playing ? 'On the radio' : 'Paused'; onair.querySelector('.t span').textContent = e.title;
+  drawEps();
+}
+['play', 'pause', 'ended'].forEach(ev => audio.addEventListener(ev, onAirDraw));
+audio.addEventListener('loadedmetadata', drawEps);
+audio.addEventListener('timeupdate', () => { const t = $('#eps [data-t]'), r = $('#eps [data-seek]'); if (t) t.textContent = mmss(audio.currentTime); if (r && document.activeElement !== r) r.value = Math.round(audio.currentTime); });
+sheet.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b) playEp(+b.dataset.play); });
+sheet.addEventListener('input', e => { if (e.target.matches('[data-seek]')) audio.currentTime = +e.target.value; });
+onair.addEventListener('click', e => { if (e.target.closest('[data-pp]')) { audio.paused ? audio.play().catch(() => {}) : audio.pause(); }
+  else if (e.target.closest('[data-open]')) openObj('radio', layout === 'desk' ? $('.hot[data-k="radio"]') : null); });
+
 /* ---------- envelope: letters and contact ---------- */
 /* Mailchimp sign-up. The thank-you only shows once Mailchimp itself says the sign-up worked. If the page can't talk to
    Mailchimp directly (for example inside this private preview), the sign-up opens on Mailchimp's own page in a new tab instead. */
@@ -1096,7 +1172,7 @@ function openMenu(){
     <nav class="mgrp mshop mext" aria-label="My shops on Amazon and Etsy"><h3 class="eyebrow">Shop on Amazon &amp; Etsy</h3><ul>
       ${SHOPS.map(([href, t, d]) => `<li><a href="${href}" target="_blank" rel="noopener" data-where="menu">${esc(t)}<small>${esc(d)}</small></a></li>`).join('')}</ul></nav>
     <nav class="mgrp mread" aria-label="Read and discover"><h3 class="eyebrow">Read &amp; Discover</h3><ul>
-      ${link(['/reading/','The Reading Corner'])}<li><button type="button" class="row-btn" data-k="mug">What’s on Becky’s Desk</button></li></ul></nav>
+      ${link(['/reading/','The Reading Corner'])}<li><button type="button" class="row-btn" data-k="mug">What’s on Becky’s Desk</button></li><li><button type="button" class="row-btn" data-k="radio">Bedtime Stories Podcast</button></li></ul></nav>
     <section class="mgrp mplay" aria-label="Take a little break"><h3 class="eyebrow">Take a Little Break</h3><ul>
       ${[['notebook','Doodle'], ['stickers','Sticker Playground'], ['puzzle','Moon & Stars']].map(pill).join('')}</ul></section>
     <nav class="mgrp mabout" aria-label="About Mazo Moon"><h3 class="eyebrow">About Mazo Moon</h3><ul>
