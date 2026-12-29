@@ -684,7 +684,8 @@ const audio = $('#podAudio'), onair = $('#onair');
 const ICON = { play:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5v13l11-6.5z" fill="currentColor"/></svg>',
   pause:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h3.6v13H5zM11.4 3.5H15v13h-3.6z" fill="currentColor"/></svg>' };
 const mmss = t => { t = Math.max(0, Math.round(+t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), sec = String(t % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2,'0')}:${sec}` : `${m}:${sec}`; };
-const textOf = html => { const d = new DOMParser().parseFromString('<body>' + (html || ''), 'text/html'); return [...d.body.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).concat(d.body.querySelector('p') ? [] : [d.body.textContent.trim()]).filter(Boolean); };
+const textOf = html => { const d = new DOMParser().parseFromString('<body>' + (html || ''), 'text/html'); d.body.querySelectorAll('a[href*="/voicemail"]').forEach(x => (x.closest('p') || x).remove());   // RSS.com adds a voicemail plug to each episode
+  return [...d.body.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).concat(d.body.querySelector('p') ? [] : [d.body.textContent.trim()]).filter(Boolean); };
 function loadFeed(){
   if (POD.eps) return Promise.resolve();
   return fetch(POD.feed, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.text(); }).then(x => {
@@ -702,10 +703,10 @@ function loadFeed(){
 function epHtml(e, i){
   const on = i === POD.cur, playing = on && !audio.paused, d = isNaN(e.date) ? '' : e.date.toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
   return `<li class="ep${on ? ' playing' : ''}" data-i="${i}">
-    <button class="pbtn" type="button" data-play="${i}" aria-label="${playing ? 'Pause' : 'Play'} ${esc(e.title)}">${playing ? ICON.pause : ICON.play}</button>
+    <div class="thumb">${e.image ? `<img src="${esc(e.image)}" alt="" loading="lazy">` : ''}<button class="pbtn" type="button" data-play="${i}" aria-label="${playing ? 'Pause' : 'Play'} ${esc(e.title)}">${playing ? ICON.pause : ICON.play}</button></div>
     <div><h3>${esc(e.title)}</h3><p class="meta">${[d, e.dur ? Math.round(e.dur / 60) + ' minutes' : ''].filter(Boolean).map(esc).join(' · ')}</p>
-      <p>${esc(e.text[0] || '')}</p>
-      ${e.text.length > 1 ? `<details><summary>More about this story</summary>${e.text.slice(1).map(t => `<p>${esc(t)}</p>`).join('')}</details>` : ''}
+      <p class="clamp">${esc(e.text[0] || '')}</p>
+      ${e.text.length ? `<details><summary>More about this story</summary>${e.text.map(t => `<p>${esc(t)}</p>`).join('')}</details>` : ''}
       ${on ? `<div class="prog"><span data-t>${mmss(audio.currentTime)}</span><input type="range" min="0" max="${Math.round(audio.duration || e.dur || 0)}" step="1" value="${Math.round(audio.currentTime)}" aria-label="Position in ${esc(e.title)}" data-seek><span>${mmss(audio.duration || e.dur)}</span></div>` : ''}
     </div></li>`;
 }
