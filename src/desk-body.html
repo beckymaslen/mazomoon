@@ -150,6 +150,58 @@ a{color:inherit}
 .btn.line:hover{background:#efe8df}
 .quiet{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink-soft);text-decoration:underline;text-underline-offset:4px;font-size:15px}
 
+/* ---------- the little radio: Mazo Moon Bedtime Stories (live from the podcast feed) ---------- */
+.radio{position:absolute;left:var(--x);top:var(--y);width:var(--w);pointer-events:none;transition:filter 1.2s ease}
+.radio img{display:block;width:100%;height:auto;filter:saturate(.86) brightness(.97);user-select:none}
+.radio::before{content:"";position:absolute;left:3%;right:3%;bottom:-5%;height:16%;border-radius:50%;background:radial-gradient(closest-side,rgba(40,24,10,.55),rgba(40,24,10,0));filter:blur(2px)}
+:root.night .radio{filter:brightness(.36) saturate(.8)}
+/* the dial glows warm while a story plays, with little notes drifting up */
+.radio .glow{position:absolute;left:69%;top:46%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.75),rgba(255,190,100,.25) 60%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .8s}
+.radio.on .glow{opacity:1;animation:dialglow 3s ease-in-out infinite}
+:root.night .radio.on{filter:brightness(.6) saturate(.9)}
+@keyframes dialglow{50%{opacity:.7}}
+.radio .notes{position:absolute;left:20%;top:-6%;width:40%;height:60%;overflow:visible}
+.radio .notes i{position:absolute;bottom:0;left:var(--l);font:600 clamp(12px,1.3vw,22px)/1 var(--sans);font-style:normal;color:rgba(255,246,228,.95);text-shadow:0 1px 4px rgba(60,30,10,.5);opacity:0}
+.radio.on .notes i{animation:note 4.2s ease-out infinite;animation-delay:var(--dl)}
+@keyframes note{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}15%{opacity:.95}100%{opacity:0;transform:translate(var(--sx),-260%) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.radio.on .notes i{animation:none}.radio.on .glow{animation:none}}
+.mobile .radio .notes i{font-size:12px}
+
+/* radio sheet */
+.pod{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:start;margin-top:4px}
+@media (max-width:760px){.pod{grid-template-columns:1fr}}
+.pod .art{display:grid;gap:14px;justify-items:start}
+.pod .art img{width:100%;max-width:300px;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 18px 40px -20px rgba(0,0,0,.55)}
+@media (max-width:760px){.pod .art{grid-template-columns:110px 1fr;align-items:center;gap:16px}.pod .art img{max-width:110px}}
+.pod .about p{margin:0 0 10px;color:var(--ink-soft)}
+.eps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.ep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--cream)}
+.ep.playing{border-color:var(--rose-soft);background:#f6efe9}
+.ep h3{font-size:23px}
+.ep .meta{margin:4px 0 6px;font-size:13px;color:var(--ink-soft);letter-spacing:.02em}
+.ep p{margin:0;color:var(--ink-soft);font-size:15px}
+.ep details{margin-top:8px;font-size:14px;color:var(--ink-soft)}
+.ep details summary{cursor:pointer;color:var(--rose);font-size:13px;letter-spacing:.04em}
+.ep details p{margin-top:8px;font-size:14px}
+.pbtn{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);cursor:pointer;flex:none}
+.pbtn:hover{background:var(--rose)}
+.pbtn svg{width:20px;height:20px}
+.prog{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.prog input{flex:1;accent-color:var(--rose);min-width:0}
+.podlinks{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px;font-size:14px}
+
+/* now playing: a small pill that stays while a story plays and the sheet is closed */
+.onair{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:25;display:flex;align-items:center;gap:10px;max-width:min(360px,calc(100vw - 32px));
+  padding:6px 14px 6px 6px;border-radius:999px;background:var(--bar-bg);color:var(--bar-fg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5);transition:background .8s,color .8s}
+.onair[hidden]{display:none}
+.onair .pbtn{width:38px;height:38px;background:var(--pill);color:var(--pill-fg)}
+.onair .pbtn svg{width:15px;height:15px}
+.onair button.t{border:0;background:none;padding:0;cursor:pointer;text-align:left;min-width:0;display:grid;line-height:1.25}
+.onair .t small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.onair .t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mobile .onair{bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+@media (min-width:701px){.hint{transition:background .8s,color .8s,transform .3s}}
+
 /* ---------- sheets ---------- */
 dialog.sheet{border:0;padding:0;margin:auto;width:min(1120px,calc(100vw - 48px));max-width:none;height:min(820px,calc(100svh - 96px));max-height:none;background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.7)}
 dialog.sheet::backdrop{background:rgba(20,16,14,.35)}
@@ -757,6 +809,7 @@ dialog.sheet.night-sheet{background:#1b1834;color:#f1e8dc;width:min(820px,calc(1
     <div class="layer" id="layer">
       <img class="scene d" id="imgD" alt="" decoding="async">
       <img class="scene n" id="imgN" alt="" decoding="async">
+      <div class="radio" id="radio" aria-hidden="true"><img src="/desk/img/radio.webp" alt="" width="640" height="422" decoding="async"><span class="glow"></span><span class="notes"><i style="--l:10%;--dl:0s;--sx:-40%">&#9834;</i><i style="--l:55%;--dl:-1.4s;--sx:50%">&#9835;</i><i style="--l:30%;--dl:-2.8s;--sx:20%">&#9834;</i></span></div>
       <div class="steam" id="steam" aria-hidden="true"><i style="--l:14%;--d:5.2s;--dl:0s;--sx:-30%;--rt:-6deg"></i><i style="--l:36%;--d:4.6s;--dl:-1.3s;--sx:26%;--rt:5deg"></i><i style="--l:26%;--d:5.8s;--dl:-2.7s;--sx:-22%;--rt:4deg"></i><i style="--l:44%;--d:5s;--dl:-3.9s;--sx:32%;--rt:-5deg"></i><i style="--l:20%;--d:6.2s;--dl:-4.6s;--sx:18%;--rt:3deg"></i></div>
       <div class="season" aria-hidden="true"></div>
       <div id="hots"></div>
@@ -765,6 +818,8 @@ dialog.sheet.night-sheet{background:#1b1834;color:#f1e8dc;width:min(820px,calc(1
 </main>
 
 <div class="hint" id="hint"><span class="hand" id="hintText">Choose an object to explore.</span><button type="button" id="aroundBtn" aria-pressed="false">Show labels</button></div>
+<div class="onair" id="onair" hidden></div>
+<audio id="podAudio" preload="none"></audio>
 <div class="mbar"><button type="button" id="mExplore" aria-pressed="false">Show labels</button><button type="button" class="solid" id="mShop">Shop</button></div>
 
 <div class="welcome" id="welcome" role="img" aria-label="Welcome to Mazo Moon" hidden>
