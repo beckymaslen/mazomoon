@@ -544,6 +544,34 @@ button.pill:hover{border-color:var(--border-strong)}
 footer.site .giant .wordmark{width:100%;max-width:none;background:var(--text-on-inverse);opacity:.12;transform:translateY(40%);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
 footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
+/* category pages (28 Dec 2026, DESIGN.md): books stand on a shelf at true scale, products sit as a contact sheet */
+.grid{--g:24px}
+.card .art.shelfbk{background:none;aspect-ratio:4/5;overflow:visible;margin-bottom:24px}
+.art.shelfbk img{position:absolute;z-index:1;inset:auto;max-width:none;width:166.667%;height:auto;left:-33.333%;top:-14.667%;object-fit:fill;padding:0;filter:none;pointer-events:none;clip-path:inset(11% 20% 14% 20%);transition:transform .25s ease}
+.art.shelfbk::after{content:"";position:absolute;z-index:0;top:97.6%;height:12px;left:calc(var(--g) / -2 - 1px);right:calc(var(--g) / -2 - 1px);background:var(--text)}
+.card:hover .art.shelfbk img{transform:translateY(-6px)}
+.card > .t{min-height:0;font-size:23px;line-height:1.2;font-weight:500}
+.card .strong-s{font-size:16px;line-height:23px}
+.card .small,.card .more-link{font-size:15px;line-height:23px}
+.card .caption{font-size:14px;line-height:20px}
+.card .price{font-size:17px}
+.peek{display:none}
+.art .tag{letter-spacing:0;text-transform:none;font-size:13px;border-radius:2px}
+#stickerGrid,#penGrid{--g:14px;gap:44px 14px}
+#stickerGrid>.card:first-child,#penGrid>.card:first-child{grid-column:span 2;grid-row:span 2}
+#stickerGrid>.card:first-child .t,#penGrid>.card:first-child .t{font-size:clamp(28px,2.6vw,36px)}
+#stickerGrid>.card:first-child .meta,#penGrid>.card:first-child .meta{margin-top:10px!important;max-width:420px}
+#stickerGrid>.card:first-child .btn,#penGrid>.card:first-child .btn{max-width:420px}
+@media (max-width:820px){#stickerGrid>.card:first-child,#penGrid>.card:first-child{grid-row:auto}}
+@media (max-width:520px){
+  .grid{--g:12px}
+  .card > .t{font-size:19px!important;min-height:0!important}
+  .card .strong-s{font-size:15px!important;line-height:21px}
+  .card .btn{font-size:14px!important;letter-spacing:0!important}
+  .card .caption{font-size:13px}
+  #stickerGrid>.card:first-child .t,#penGrid>.card:first-child .t{font-size:26px!important}
+}
+
 @media (prefers-reduced-motion:reduce){
   .stk,.journal,.spine,.card .art,.turn{transition:none!important}
   .colourin{height:auto}.colourin .sticky{position:static}
@@ -1012,7 +1040,7 @@ const AMZ = a => 'https://www.amazon.co.uk/dp/' + a + '?' + MAAS;
 const SALES = {};
 const SP = x => SALES[x.a] || SALES[x.n];
 const T = x => SP(x) ? `<h3 class="t"><a class="t-link" href="${SP(x)}">${x.n}</a></h3>` : `<h3 class="t">${x.n}</h3>`;
-const MORE = x => SP(x) ? `<a class="more-link" href="${SP(x)}">Look inside and read more</a>` : '';
+const MORE = x => SP(x) ? `<a class="more-link" href="${SP(x)}">Look inside</a>` : '';
 /* main listing image straight from Amazon; falls back to our own art if Amazon sends nothing */
 const AIMG = a => 'https://ws-eu.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=' + a + '&Format=_SL500_&ID=AsinImage&MarketPlace=GB&ServiceVersion=20070822&WS=1';
 const amzImg = (a,n) => `<img class="amz" src="${AIMG(a)}" alt="${n}" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<20)this.remove()" onerror="this.remove()">`;
@@ -1139,7 +1167,7 @@ const price = p => '£' + p.toFixed(2);
 const AR={'storymakers-comic':.707,'storymakers-football-club':.703,'storymakers-video-game':.703,'storymakers-theme-park':.708,'storymakers-video-channel':.708,'cup-of-somewhere-else':.773,'little-everyday-magic':.773,'just-one-more-chapter':.773,'cosy-little-lines':.773,'cosy-little-christmas-lines':.773,'my-literary-wonderland':.667};
 // standing-book mockups (img/mockups/<key>.jpg) and the open book shown on hover (<key>-open.jpg)
 const MOCK=new Set(["year-of-being-7", "year-of-being-8", "year-of-being-9", "year-of-being-10", "year-of-being-11", "year-of-being-12", "little-words", "adventure-travel-journal", "our-journey-together", "started-secondary", "my-literary-wonderland", "cup-of-somewhere-else", "little-everyday-magic", "just-one-more-chapter", "cosy-little-lines", "cosy-little-christmas-lines", "storymakers-journal", "storymakers-comic", "storymakers-football-club", "storymakers-video-game", "storymakers-theme-park", "storymakers-video-channel"]);
-const artFor = x => (x.img && x.cover && MOCK.has(x.img)) ? `<div class="art shopimg mock"><img class="m" src="img/mockups/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><img class="h" src="img/mockups/${x.img}-open.jpg" alt="" loading="lazy" aria-hidden="true"><span class="peek">Peek inside</span></div>` : x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
+const artFor = x => (x.img && x.cover && MOCK.has(x.img)) ? `<div class="art shelfbk"><img src="img/mockups/${x.img}.webp" alt="${x.n} cover" loading="lazy" width="1000" height="1000"></div>` : x.pic ? `<div class="art shopimg"><img class="m" src="img/products/${x.pic}.jpg?v=2" alt="${x.n}" loading="lazy"></div>` : x.shop ? `<div class="art shopimg"><img class="m" src="img/shop/${x.shop}.jpg?v=2" alt="${x.n}" loading="lazy"><img class="h" src="img/shop/${x.shop}-hover.jpg?v=2" alt="" loading="lazy" aria-hidden="true"></div>` : (x.img && x.cover) ? `<div class="art cover book3d"><div class="bk" style="--ar:${AR[x.img]||.667}"><img class="inside" src="img/inside-${x.inside||x.img}.jpg" alt="" loading="lazy"><span class="pages" aria-hidden="true"></span><span class="front"><img src="img/${x.img}.jpg" alt="${x.n} cover" loading="lazy"><span class="crease" aria-hidden="true"></span></span></div><span class="peek">Peek inside</span></div>` : x.img ? `<div class="art tilt"><img src="img/${x.img}.jpg" alt="${x.n}" loading="lazy">${x.a?amzImg(x.a,x.n):''}</div>` : `<div class="art tilt" data-art="${x.art}" data-c="${x.c}">${x.a?amzImg(x.a,x.n):''}</div>`;
 function productCard(x){
   return `<article class="card" data-cat="${GROUP[x.cat]||x.cat}">
     ${artFor(x)}
@@ -1178,7 +1206,7 @@ document.getElementById('bookGrid').innerHTML = books.filter(x=>!x.colour&&!x.cr
 document.getElementById('colourGrid').innerHTML = books.filter(x=>x.colour).map(bookCard).join('');
 const printCard = x=>`<article class="card" data-cat="printables">
     <a class="art shopimg" href="${ETSY(x.e)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="m" src="img/etsy/${x.e}.jpg" alt="" loading="lazy"><span class="tag">${x.age}</span></a>
-    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${SALES[x.e]?`<a class="more-link" href="${SALES[x.e]}">Look inside and read more</a>`:''}
+    <h3 class="t">${x.n}</h3><p class="strong-s">${x.l}</p><p class="small muted">${x.d}</p>${SALES[x.e]?`<a class="more-link" href="${SALES[x.e]}">Look inside</a>`:''}
     <div class="meta"><span class="price">${price(x.p)}</span><span class="caption">Instant download</span></div>
     <a class="btn btn-primary" href="${ETSY(x.e)}" target="_blank" rel="noopener">Buy on Etsy</a>
   </article>`;
