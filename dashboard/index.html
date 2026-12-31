@@ -575,6 +575,32 @@ html { scroll-behavior: smooth; }
 .kgrid .spk { height: 26px; margin-top: 8px; }
 .kgrid .s { color: var(--ink-2); opacity: .8; }
 
+/* 2027 goals */
+.goals { display: grid; gap: 10px; }
+.goal { border-radius: 18px; background: var(--line-2); padding: 14px 16px 12px; min-width: 0; }
+.goal .gh { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.goal .gk { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.goal .chip { margin-left: auto; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--total-wash); color: var(--total-ink); white-space: nowrap; }
+.goal .chip.behind { background: var(--warn-wash); color: var(--warn); }
+.goal .chip.wait { background: var(--raise); color: var(--muted); }
+.goal .gv { font: 400 30px/1.1 var(--serif); margin-top: 4px; }
+.goal .gv small { font: 500 13px var(--sans); color: var(--muted); margin-left: 6px; }
+.goal .gbar { position: relative; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 9%, transparent); margin: 12px 0 6px; }
+.goal .gbar > i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 99px; background: var(--total); transition: width .9s var(--ease); }
+.goal .gbar > i.behind { background: var(--warn); }
+.goal .gbar > b { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+.goal .gs { font-size: 12.5px; color: var(--ink-2); }
+.goal .qs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.goal .qs > div { background: var(--raise); border-radius: 12px; padding: 6px 8px; font-size: 11.5px; color: var(--muted); }
+.goal .qs > div b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
+.goal .qs > div.now { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.goal .qs > div.hit b { color: var(--total-ink); } .goal .qs > div.miss b { color: var(--warn); }
+.goal .gl { margin-top: 10px; display: grid; gap: 4px; font-size: 12.5px; }
+.goal .gl > div { display: flex; gap: 8px; align-items: center; }
+.goal .gl span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.goal .gl em { font-style: normal; font-weight: 600; } .goal .gl em.behind { color: var(--warn); } .goal .gl em.ok { color: var(--total-ink); }
+@media (min-width: 900px) { .goals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* KPI chapters */
 .kpnav { position: sticky; top: 62px; z-index: 15; display: flex; gap: 6px; margin: 14px -18px 0; padding: 6px 18px; overflow-x: auto; scrollbar-width: none;
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -1204,8 +1230,19 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
   <!-- KPI -->
   <main id="v-kpi" class="view" hidden>
     <nav class="kpnav" id="kpNav" aria-label="KPI sections">
-      <button type="button" data-kp="kp-profit"><span class="ico tot"><svg aria-hidden="true"><use href="#i-profit"/></svg></span>Profit</button><button type="button" data-kp="kp-stock"><span class="ico fba"><svg aria-hidden="true"><use href="#i-stock"/></svg></span>Inventory</button><button type="button" data-kp="kp-mkt"><span class="ico ads"><svg aria-hidden="true"><use href="#i-ads"/></svg></span>Marketing</button><button type="button" data-kp="kp-fin"><span class="ico kdp"><svg aria-hidden="true"><use href="#i-cash"/></svg></span>Finances</button>
+      <button type="button" data-kp="kp-goals"><span class="ico tot"><svg aria-hidden="true"><use href="#i-profit"/></svg></span>2027 goals</button><button type="button" data-kp="kp-profit"><span class="ico tot"><svg aria-hidden="true"><use href="#i-profit"/></svg></span>Profit</button><button type="button" data-kp="kp-stock"><span class="ico fba"><svg aria-hidden="true"><use href="#i-stock"/></svg></span>Inventory</button><button type="button" data-kp="kp-mkt"><span class="ico ads"><svg aria-hidden="true"><use href="#i-ads"/></svg></span>Marketing</button><button type="button" data-kp="kp-fin"><span class="ico kdp"><svg aria-hidden="true"><use href="#i-cash"/></svg></span>Finances</button>
     </nav>
+
+    <section class="chapter" id="kp-goals">
+      <header class="chap"><span class="ico tot lg"><svg aria-hidden="true"><use href="#i-profit"/></svg></span><div><div class="kicker">2027</div><h2>Goals for the year</h2></div><span class="cmeta num" id="kpGoalsMeta"></span></header>
+      <div class="cgrid">
+        <section class="panel">
+          <p class="sub" id="goalsLead" style="margin:-2px 0 14px"></p>
+          <div class="goals" id="goals"></div>
+          <details class="why"><summary>How these are worked out</summary><p id="goalsWhy"></p></details>
+        </section>
+      </div>
+    </section>
 
     <section class="chapter" id="kp-profit">
       <header class="chap"><span class="ico tot lg"><svg aria-hidden="true"><use href="#i-profit"/></svg></span><div><div class="kicker">01</div><h2>Profit</h2></div><span class="cmeta num" id="kpProfitMeta"></span></header>
@@ -1409,10 +1446,10 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
   const span = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY) + 1;
   const num = (r, k) => { const x = Number(r && r[k]); return Number.isFinite(x) ? x : 0; };
   const asDate = (d) => new Date(d + 'T00:00:00Z');
-  let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, fin = {}, ety = {}, stock = null;   // days[date] = per-day sums; first[source] = earliest date with data
+  let days = {}, first = {}, soc = {}, web = {}, att = {}, gsc = {}, kbk = {}, fin = {}, ety = {}, stock = null, sday = {}, gman = null;   // days[date] = per-day sums; first[source] = earliest date with data
   function blank(d) { return { date: d, fba: 0, fu: 0, fo: 0, ff: 0, fv: 0, fpr: 0, fr: 0, frn: 0, fp: 0, fn: 0, fsa: 0, fot: 0, kdp: 0, ku: 0, kp: 0, fs: 0, fsl: 0, fso: 0, fc: 0, fi: 0, ks: 0, ksl: 0, kso: 0, kc: 0, ki: 0, etsy: 0, eu: 0, eo: 0, ef: 0, ea: 0, er: 0, ep: 0, en: 0 }; }
   function index() {
-    days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; fin = {}; ety = {}; stock = null;
+    days = {}; first = {}; soc = {}; web = {}; att = {}; gsc = {}; kbk = {}; fin = {}; ety = {}; stock = null; sday = {}; gman = null;
     for (const r of data.daily || []) {
       if (!r || typeof r.date !== 'string') continue;
       if (r.source === 'social') { soc[r.date] = r; continue; }
@@ -1420,6 +1457,8 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
       if (r.source === 'attr') { att[r.date] = r; continue; }
       if (r.source === 'search') { gsc[r.date] = r; continue; }
       if (r.source === 'stock') { stock = r; continue; }
+      if (r.source === 'stockday') { sday[r.date] = r; continue; }
+      if (r.source === 'goals') { gman = r; continue; }
       const x = days[r.date] || (days[r.date] = blank(r.date));
       if (!first[r.source] || r.date < first[r.source]) first[r.source] = r.date;
       if (r.source === 'fba') { x.fba += num(r, 'sales'); x.fu += num(r, 'units'); x.fo += num(r, 'orders'); }
@@ -2227,9 +2266,104 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
       per ? [s.ks / s.ku / per, s.ks / s.ku > per ? 'var(--warn)' : 'var(--kdp-ink)', null, 'Ad spend per book as a share of the royalty per book'] : null);
     tile(bk, 'KDP cost per click', s.kc > 0 ? gbp.format(s.ks / s.kc) : '–', `${intf.format(s.kc)} clicks`);
     tile(bk, 'Clicks per book', s.kso > 0 ? (s.kc / s.kso).toFixed(0) : '–', 'ad clicks ÷ ad orders');
-    social(a, b); website(a, b); titles(a, b); stockPanel();
+    goals(); social(a, b); website(a, b); titles(a, b); stockPanel();
     amazonMoney(a, b, s, lab, fc);
     monthly();
+  }
+
+  // ---------- 2027 goals (Becky's plan, 31 Dec 2026): running totals from 1 January, checked at each quarter end ----------
+  // Fixed to the year, not the range picker. Targets from the plan's "How we'll know it's working" table.
+  const GOAL_YEAR = 2027;
+  const QEND = ['03-31', '06-30', '09-30', '12-31'], QNAME = ['End of March', 'End of June', 'End of September', 'End of December'], QSHORT = ['Mar', 'Jun', 'Sep', 'Dec'], QMONTH = ['March', 'June', 'September', 'December'];
+  const GOALS = [
+    { k: 'fba', name: 'FBA sales so far', t: [10000, 21000, 33000, 50000], fmt: (v) => gbp0.format(v) },
+    { k: 'books', name: 'Books sold so far', t: [450, 1000, 1600, 2400], fmt: (v) => intf.format(v) },
+    { k: 'reviews', name: 'Reviews on the top 6 books (each)', t: [3, 6, 10, 15], fmt: (v) => intf.format(v) },
+    { k: 'adpct', name: 'Total ad spend as % of sales', t: [0.25, 0.25, 0.25, 0.28], max: true, fmt: (v) => pc1.format(v) },
+    { k: 'oos', name: 'Hero products out of stock', t: [0, 0, 0, 0], max: true, fmt: (v) => intf.format(v) + (v === 1 ? ' day' : ' days') },
+    { k: 'email', name: 'Email subscribers', t: [300, 450, 650, 1000], fmt: (v) => intf.format(v) },
+  ];
+  const HERO_NAMES = { B0FY439TS9: 'Metallic Brush Pens', B0FY7V22J1: 'Positive Affirmation stickers', B0FQ43L496: 'Dark Romance stickers', B0FQ42GN9B: 'Holographic stickers', B0HNR845Q3: 'Pink Holo stickers', B0FY4B2PTR: 'Pattern Line Pens' };
+  function goals() {
+    const el = $('goals'); el.replaceChildren();
+    const y0 = GOAL_YEAR + '-01-01', y1 = GOAL_YEAR + '-12-31', t = today(), started = t >= y0, end = t < y1 ? t : y1;
+    const ends = QEND.map((q) => GOAL_YEAR + '-' + q);
+    const qi = Math.max(0, ends.findIndex((d) => d >= end));   // the quarter we're in (or the last one)
+    const s = started ? sum(y0, end) : sum(t, shift(t, -1));
+    const sales = s.fba + s.kdp + s.etsy, spend = s.fs + s.ks + s.ea;
+    // days a hero product hit 0 in stock (lowest count seen that day), and which ones
+    const oos = {}; let oosDays = 0, lastSd = null;
+    for (const d in sday) { if (d < y0 || d > end) continue; const hh = sday[d].heroes || {}; let any = false;
+      for (const a in hh) if (num(hh, a) <= 0) { any = true; oos[a] = (oos[a] || 0) + 1; } if (any) oosDays++; if (!lastSd || d > lastSd) lastSd = d; }
+    const todaySd = sday[t] && sday[t].heroes ? sday[t].heroes : null;
+    const books = gman && gman.books && typeof gman.books === 'object' ? gman.books : {};
+    const counts = Object.values(books).map((b) => (b && Number.isFinite(Number(b.count)) && b.count !== null ? Number(b.count) : null));
+    const known = counts.filter((x) => x != null), minRev = known.length ? Math.min(...known) : null;
+    const em = gman && Number.isFinite(Number(gman.emailSubs)) && gman.emailSubs !== null ? Number(gman.emailSubs) : null;
+    const val = { fba: s.fba, books: s.ku, reviews: minRev, adpct: sales > 0 ? spend / sales : null, oos: started ? oosDays : 0, email: em };
+    const q0 = Date.parse(qi ? ends[qi - 1] : shift(y0, -1)), q1 = Date.parse(ends[qi]);
+    const frac = started ? Math.max(0, Math.min(1, (Date.parse(end) - q0) / (q1 - q0))) : 0;
+    const daysLeft = Math.round((q1 - Date.parse(t)) / DAY);
+    $('kpGoalsMeta').textContent = started ? (t > y1 ? 'Year finished' : QNAME[qi] + ' check in ' + intf.format(Math.max(0, daysLeft)) + (daysLeft === 1 ? ' day' : ' days')) : 'Counting starts 1 January';
+    $('goalsLead').textContent = started
+      ? 'Running totals since 1 January, compared with where you need to be today to hit the ' + QMONTH[qi] + ' target. The line on each bar marks today\u2019s pace.'
+      : 'Counting starts on 1 January ' + GOAL_YEAR + '. From then on each bar fills up towards the next quarter\u2019s target, with a line showing where you should be by today.';
+    let onTrack = 0, total = 0;
+    for (const g of GOALS) {
+      const v = val[g.k], tgt = g.t[qi], prev = qi ? g.t[qi - 1] : 0;
+      const card = h('div', 'goal'), hd = h('div', 'gh'); hd.append(h('span', 'gk', g.name));
+      let chip = '', cls = 'wait', bar = null, pace = null, line = '';
+      if (v == null) { chip = !started ? 'Starts 1 Jan' : g.k === 'email' ? 'Needs a figure' : 'No figures yet'; }
+      else if (g.max) {   // keep under a limit
+        const ok = g.k === 'oos' ? v <= tgt : v < tgt;
+        cls = ok ? '' : 'behind'; chip = ok ? (g.k === 'oos' ? 'None so far' : 'Under ' + pct.format(tgt)) : (g.k === 'oos' ? 'Missed' : 'Over ' + pct.format(tgt));
+        if (g.k === 'adpct') { bar = Math.min(1, v / (tgt * 1.6)); pace = 1 / 1.6; line = gbp0.format(spend) + ' on ads out of ' + gbp0.format(sales) + ' in sales (FBA sales, KDP royalties and Etsy).'; }
+        else { const outNow = todaySd ? Object.keys(todaySd).filter((a) => num(todaySd, a) <= 0).map((a) => HERO_NAMES[a] || a) : null;
+          line = !outNow ? 'Waiting for today\u2019s stock check.' : outNow.length ? 'Out of stock today: ' + outNow.join(', ') + '.' : 'All six are in stock today.';
+          if (todaySd && Object.keys(todaySd).some((a) => num(todaySd, a) <= 0) && !started) { cls = 'behind'; chip = 'Out now'; }
+          else if (started && todaySd && Object.keys(todaySd).some((a) => num(todaySd, a) <= 0)) { cls = 'behind'; chip = 'Out now'; } }
+      } else {   // build up to a target
+        const need = started ? prev + (tgt - prev) * frac : 0, ok = !started || v >= need - 1e-9;
+        bar = tgt > 0 ? v / tgt : 0; pace = tgt > 0 ? need / tgt : 0; cls = ok ? '' : 'behind';
+        chip = !started ? 'Starts 1 Jan' : v >= tgt ? 'Target hit' : ok ? 'On track' : 'Behind by ' + g.fmt(Math.ceil(need - v));
+        if (!started) cls = 'wait';
+        line = (v >= tgt ? 'Already past the ' : g.fmt(Math.max(0, tgt - v)) + ' to go for the ') + QMONTH[qi] + ' target of ' + g.fmt(tgt) + (started && v < tgt ? ' (by today: ' + g.fmt(Math.ceil(need)) + ')' : '') + '.';
+        if (g.k === 'reviews') line = 'Lowest of the six books: ' + (v == null ? '–' : intf.format(v)) + '. Each book needs ' + g.fmt(tgt) + ' by the end of ' + QMONTH[qi] + '.';
+        if (g.k === 'email' && gman && gman.asOf) line += ' Figure as of ' + dDay.format(asDate(gman.asOf)) + '.';
+      }
+      if (started && v != null) { total++; if (cls === '') onTrack++; }
+      hd.append(h('span', 'chip ' + cls, chip)); card.append(hd);
+      const gv = h('div', 'gv num', v == null ? '–' : g.fmt(v)); gv.append(h('small', null, (g.max ? (g.k === 'oos' ? 'target 0 days' : 'limit ' + pct.format(tgt)) : 'of ' + g.fmt(tgt) + ' by ' + QSHORT[qi])));
+      card.append(gv);
+      if (bar != null) { const b = h('div', 'gbar'), i = h('i', cls === 'behind' ? 'behind' : null); b.append(i); grow(i, bar);
+        if (pace != null && started && pace > 0 && pace < 1.001) { const m = h('b'); m.style.left = (Math.min(1, pace) * 100).toFixed(1) + '%'; m.title = g.k === 'adpct' ? 'Limit' : 'Where you need to be today'; b.append(m); }
+        else if (pace != null && g.k === 'adpct') { const m = h('b'); m.style.left = (pace * 100).toFixed(1) + '%'; m.title = 'Limit'; b.append(m); }
+        card.append(b); }
+      if (line) card.append(h('div', 'gs', line));
+      if (g.k === 'reviews' && Object.keys(books).length) {
+        const gl = h('div', 'gl');
+        for (const a in books) { const b = books[a] || {}, c = b.count == null ? null : Number(b.count), r = h('div');
+          r.append(h('span', null, b.name || a), h('em', c == null ? '' : c >= tgt ? 'ok' : 'behind', c == null ? '–' : intf.format(c) + ' / ' + intf.format(tgt))); gl.append(r); }
+        card.append(gl);
+      }
+      if (g.k === 'oos' && Object.keys(oos).length) {
+        const gl = h('div', 'gl');
+        for (const [a, n] of Object.entries(oos).sort((x, y) => y[1] - x[1])) { const r = h('div'); r.append(h('span', null, HERO_NAMES[a] || a), h('em', 'behind', intf.format(n) + (n === 1 ? ' day' : ' days'))); gl.append(r); }
+        card.append(gl);
+      }
+      const qs = h('div', 'qs');
+      g.t.forEach((x, n) => { const c = h('div'); c.append(QSHORT[n] + ' ', h('b', null, g.max ? (g.k === 'oos' ? '0 days' : 'under ' + pct.format(x)) : g.fmt(x)));
+        if (n === qi && started && t <= y1) c.classList.add('now');
+        if (started && ends[n] < t && v != null && !g.max) c.classList.add(v >= x ? 'hit' : 'miss');
+        qs.append(c); });
+      card.append(qs);
+      el.append(card);
+    }
+    if (started && total) $('goalsLead').textContent = onTrack + ' of ' + total + ' goals on track. ' + $('goalsLead').textContent;
+    $('goalsWhy').textContent = 'FBA sales are ordered sales and books sold are KDP paperback sales, both added up from 1 January. Ad spend % is all ad spend (FBA, KDP and Etsy Ads) divided by FBA sales + KDP royalties + Etsy sales, the same as the All ads TACoS. '
+      + 'Hero products are Metallic Brush Pens, Positive Affirmation, Dark Romance, Holographic and Pink Holo stickers, and Pattern Line Pens; a day counts as out of stock if any of them showed 0 available at any refresh that day. '
+      + 'Reviews and email subscribers have no live feed yet, so they show the last figures saved for the dashboard'
+      + (gman && gman.asOf ? ' (' + dDay.format(asDate(gman.asOf)) + ')' : '') + '. The top 6 books are the Storymaker\u2019s Comic Book, Storymaker\u2019s Journal, A Cup of Somewhere Else, the Video Game Book, A Little Everyday Magic and Cosy Little Lines.';
   }
 
   // ---------- Amazon money (Finances API: fees, refunds, payouts) ----------
@@ -2546,7 +2680,7 @@ h2.sec { font: 600 22px/1.15 var(--serif); letter-spacing: 0; }
     document.querySelectorAll('#kpNav [data-kp]').forEach((c) => c.setAttribute('aria-current', String(c.dataset.kp === id)));
     try { sessionStorage.setItem('sd-kp', id); } catch (e) {}
   }
-  showKp((() => { try { return sessionStorage.getItem('sd-kp'); } catch (e) { return null; } })() || 'kp-profit');
+  showKp((() => { try { return sessionStorage.getItem('sd-kp'); } catch (e) { return null; } })() || 'kp-goals');
   for (const id of ['from', 'to']) $(id).addEventListener('change', () => { prefs.from = $('from').value; prefs.to = $('to').value; savePrefs(); render(); });
   $('from').value = prefs.from; $('to').value = prefs.to;
   let rt, lastW = innerWidth; window.addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(() => data && render(), 150); });   // width only: phones resize height as the address bar hides
