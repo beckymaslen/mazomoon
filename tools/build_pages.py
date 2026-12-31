@@ -153,7 +153,7 @@ def main():
     urls.append(SITE + '/desk/')
     # unknown addresses show the home page, marked so search engines don't index them
     open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8').write(page.replace('<!--meta-start-->', '<meta name="robots" content="noindex">\n<!--meta-start-->', 1))
-    for p in ('privacy', 'cookies', 'terms', 'comic'):  # comic/ is a hand-written landing page
+    for p in ('privacy', 'cookies', 'terms', 'comic', 'free'):  # comic/ and free/ are hand-written pages
         urls.append(f'{SITE}/{p}/')
     mod = {u: (lm, im) for u, (lm, im) in posts.items()}
     if b.reviews:
