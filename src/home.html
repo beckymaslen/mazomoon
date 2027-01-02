@@ -80,7 +80,7 @@ html.mlock{overflow:hidden}
 /* 1. campaign: a real pen on real paper, bleeding off the left edge, with a book cover laid over it */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch;border-bottom:1px solid var(--line)}
 .hero .shot{position:relative;margin:0;min-height:min(78vh,720px);overflow:hidden}
-.hero .shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.hero .shot picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero .shot .book{position:absolute;right:7%;bottom:7%;width:30%;max-width:240px;text-decoration:none;transform:rotate(3deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.4))}
 .hero .shot figcaption{position:absolute;left:var(--pad);bottom:20px;font-size:14px;line-height:1.4;background:var(--white);padding:8px 12px;max-width:60%}
 .hero .shot figcaption a{text-decoration:underline}
@@ -365,9 +365,13 @@ footer.site .legal a{text-decoration:underline}
 
 <section class="hero" aria-labelledby="heroT">
   <figure class="shot">
-    <img src="/img/shop/metallic-brush-pens-hover.jpg" alt="Lettering ‘Brainstorm ideas’ in gold with a Mazo Moon metallic brush pen" width="800" height="800" fetchpriority="high">
-    <a class="book" href="/products/little-everyday-magic/"><!--bookimg:little-everyday-magic|A Little Everyday Magic, a colouring book for adults--></a>
-    <figcaption><a href="/products/metallic-brush-pens/">Metallic Brush Pens</a>, <!--price:metallic-brush-pens--> and <a href="/products/little-everyday-magic/">A Little Everyday Magic</a>, <!--price:little-everyday-magic--></figcaption>
+    <picture>
+      <source media="(min-width:1500px)" type="image/avif" srcset="/img/hero/home-desktop-1600.avif">
+      <source media="(min-width:1500px)" type="image/webp" srcset="/img/hero/home-desktop-1600.webp">
+      <source type="image/avif" srcset="/img/hero/home-square-720.avif 720w, /img/hero/home-square-1080.avif 1080w" sizes="(max-width:900px) 100vw, 58vw">
+      <img src="/img/hero/home-square-1080.webp" srcset="/img/hero/home-square-720.webp 720w, /img/hero/home-square-1080.webp 1080w" sizes="(max-width:900px) 100vw, 58vw" alt="A Little Everyday Magic colouring book and My Literary Wonderland reading journal with Mazo Moon pens and stickers" width="1080" height="1080" fetchpriority="high">
+    </picture>
+    <figcaption><a href="/products/little-everyday-magic/">A Little Everyday Magic</a>, <!--price:little-everyday-magic--> and <a href="/products/my-literary-wonderland/">My Literary Wonderland</a>, <!--price:my-literary-wonderland--></figcaption>
   </figure>
   <div class="words">
     <!--hello-->
