@@ -143,6 +143,11 @@ section.page{display:block}
 .hero > div{min-width:0;display:grid;gap:22px;align-content:center}
 @media (max-width:820px){.hero{grid-template-columns:1fr;gap:36px;padding-block:44px}}
 .page-hero{padding-block:64px 40px;display:grid;gap:16px;max-width:760px}
+.page-hero.has-shot{max-width:none;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.page-hero .ph-words{display:grid;gap:16px;min-width:0}
+.page-hero .ph-shot{margin:0;min-width:0}
+.page-hero .ph-shot img{display:block;width:100%;height:auto}
+@media (max-width:1000px){.page-hero.has-shot{grid-template-columns:1fr}}
 
 /* still life stage */
 .stage{background:var(--surface-sunken);aspect-ratio:5/4;max-width:100%;position:relative;overflow:hidden}
@@ -741,10 +746,18 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- STICKERS -->
 <section class="page" data-page="stickers" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">Stickers</span>
     <h1 class="d-xl">Little notes, stuck where you’ll see them.</h1>
     <p class="lead">Affirmations, vintage quotes, cats, witches and flowers in waterproof vinyl, for journals, laptops, bottles and book boxes.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/stickers-square-720.avif 720w, img/hero/stickers-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/stickers-square-720.webp 720w, img/hero/stickers-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/stickers-desktop-960.avif 960w, img/hero/stickers-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/stickers-desktop-1600.webp" srcset="img/hero/stickers-desktop-960.webp 960w, img/hero/stickers-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="Mazo Moon stickers arranged around an open reading journal" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight">
     <div class="grid g3" id="stickerGrid"></div>
@@ -754,10 +767,18 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- PENS &AMP; HIGHLIGHTERS -->
 <section class="page" data-page="pens" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">Pens &amp; Highlighters</span>
     <h1 class="d-xl">Something nice to write with.</h1>
     <p class="lead">Gel pens, metallic brush pens, pattern line pens and the little bits of stationery that make a page feel finished.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/pens-square-720.avif 720w, img/hero/pens-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/pens-square-720.webp 720w, img/hero/pens-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/pens-desktop-960.avif 960w, img/hero/pens-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/pens-desktop-1600.webp" srcset="img/hero/pens-desktop-960.webp 960w, img/hero/pens-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="Mazo Moon needle tip gel pens, metallic brush pens and pattern line pens with examples of their ink" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight">
     <div class="grid g3" id="penGrid"></div>
@@ -790,10 +811,18 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- CREATE YOUR OWN -->
 <section class="page" data-page="create" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">Create your own</span>
     <h1 class="d-xl">Every hero, club and game starts with a pencil.</h1>
     <p class="lead">Comics to draw, football clubs to run, video games to design, theme parks to build and video channels to plan. Every page is a blank start for their ideas, and the book is done when they say it is.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/create-square-720.avif 720w, img/hero/create-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/create-square-720.webp 720w, img/hero/create-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/create-desktop-960.avif 960w, img/hero/create-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/create-desktop-1600.webp" srcset="img/hero/create-desktop-960.webp 960w, img/hero/create-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="The Storymaker’s Comic Book and Video Game Book with open pages to draw in" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight">
     <div class="grid g3" id="createGrid"></div>
@@ -803,10 +832,18 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- COLOURING BOOKS -->
 <section class="page" data-page="colouring" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">Colouring books</span>
     <h1 class="d-xl">Somewhere cosy to wander for ten minutes.</h1>
     <p class="lead">Colouring for grown-ups, for when you'd rather not think at all. Little cafés, everyday magic and bookish corners, one page at a time.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/colouring-square-720.avif 720w, img/hero/colouring-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/colouring-square-720.webp 720w, img/hero/colouring-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/colouring-desktop-960.avif 960w, img/hero/colouring-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/colouring-desktop-1600.webp" srcset="img/hero/colouring-desktop-960.webp 960w, img/hero/colouring-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="A Cup of Somewhere Else colouring book beside an open colouring page and pens" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight">
     <div class="grid g3" id="colourGrid"></div>
@@ -829,10 +866,18 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- JOURNALS -->
 <section class="page" data-page="journals" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">Journals</span>
     <h1 class="d-xl">Pages to plan, fill and keep.</h1>
     <p class="lead">Keepsake journals for the things you swear you'll remember, then forget by teatime. And planners for the everyday.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/journals-square-720.avif 720w, img/hero/journals-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/journals-square-720.webp 720w, img/hero/journals-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/journals-desktop-960.avif 960w, img/hero/journals-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/journals-desktop-1600.webp" srcset="img/hero/journals-desktop-960.webp 960w, img/hero/journals-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="Our Journey Together and The Little Words Archive journals beside open journal pages" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight">
     <div class="sec-head"><span class="label">Keepsake journals</span><h2 class="h">Big adventures. Little things worth remembering.</h2></div>
@@ -882,11 +927,19 @@ footer.site .giant.in .wordmark{transform:none;opacity:.22}
 
 <!-- READING CORNER -->
 <section class="page" data-page="reading" hidden>
-  <div class="wrap page-hero rise">
+  <div class="wrap page-hero has-shot rise">
+    <div class="ph-words">
     <span class="label">The Reading Corner</span>
     <h1 class="d-xl">Books I've read, loved and occasionally ranted about.</h1>
     <p class="lead">I've read 140+ books across 52 series (and a couple of standalones) in the last 2-3 years. Mostly fantasy and romance, with a questionable number of fictional men I'm far too invested in.</p>
     <p class="lead">This is where I am beginning to keep track of everything, including the books I couldn't put down, the ones that broke my heart and the ones I probably wouldn’t recommend. I’m going through each one to remember the read and write a blog on each. Spoilers are marked, because I'm not a monster.</p>
+    </div>
+    <figure class="ph-shot"><picture>
+      <source media="(max-width:700px)" type="image/avif" srcset="img/hero/reading-square-720.avif 720w, img/hero/reading-square-1080.avif 1080w" sizes="100vw">
+      <source media="(max-width:700px)" type="image/webp" srcset="img/hero/reading-square-720.webp 720w, img/hero/reading-square-1080.webp 1080w" sizes="100vw">
+      <source type="image/avif" srcset="img/hero/reading-desktop-960.avif 960w, img/hero/reading-desktop-1600.avif 1600w" sizes="(max-width:1000px) 100vw, 56vw">
+      <img src="img/hero/reading-desktop-1600.webp" srcset="img/hero/reading-desktop-960.webp 960w, img/hero/reading-desktop-1600.webp 1600w" sizes="(max-width:1000px) 100vw, 56vw" alt="My Literary Wonderland reading journal and Just One More Chapter with a reading light" width="1600" height="1000" loading="lazy" decoding="async">
+    </picture></figure>
   </div>
   <div class="wrap sec-tight" style="padding-top:0">
     <div class="libroom">
